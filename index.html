@@ -7,241 +7,237 @@
 <meta name="description" content="Juwelen, objecten en kunstwerken van Veerle De Pauw. Atelier in Hasselt, op afspraak.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Studio Pauw: een catalogus, geen show.
-   Wit, zwart en grijs. De werken staan op een grijze plaat zoals in een museumcatalogus.
-   Eén lettertype voor alles; het logo is de enige uitzondering. Beweging alleen waar iemand iets aanklikt. */
-:root{--bg:#ffffff;--plate:#f1f1ef;--ink:#151515;--grey:#737373;--rule:#e3e3e0;--gold:#a8823a;
---sans:"Instrument Sans",system-ui,sans-serif;--logo:Cormorant,Georgia,serif;--pad:max(4vw,20px);--gap:clamp(16px,2vw,32px)}
+/* Studio Pauw: redactioneel, Zwitsers raster.
+   Grote, strakke letters; kleine labels tussen haken; zwart-witbeelden die pas kleur krijgen als je ze bekijkt.
+   Geen verkooptaal, geen iconen, geen kleurvlakken. */
+:root{--bg:#f2f1ed;--ink:#141414;--grey:#7a7975;--rule:#cfcdc7;--gold:#a8823a;
+--f:"Inter Tight","Helvetica Neue",Arial,sans-serif;--pad:max(3vw,16px);--g:clamp(12px,1.6vw,24px)}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:72px;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:56px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--f);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 :focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 h1,h2,h3,p{margin:0}
-h2{font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1.1;letter-spacing:-.015em}
-h3{font-weight:400;font-size:15px;line-height:1.35}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{padding:0 var(--pad);max-width:1680px;margin:0 auto}
-.grey{color:var(--grey)}
-.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s ease;padding-bottom:2px}
+.w{padding:0 var(--pad)}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}
+.lab{font-size:11px;line-height:1.3;letter-spacing:.02em;text-transform:uppercase}
+.lab.b::before{content:"[ "}.lab.b::after{content:" ]"}
+.big{font-weight:600;text-transform:uppercase;letter-spacing:-.035em;line-height:.88;font-size:clamp(52px,8.4vw,150px)}
+.mid{font-weight:500;letter-spacing:-.03em;line-height:.95;font-size:clamp(40px,5.6vw,96px)}
+.copy{font-size:13px;line-height:1.45;max-width:36ch}
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s ease}
 .ul:hover,.ul[aria-current="true"]{background-size:100% 1px}
+.rule{border:0;border-top:1px solid var(--rule);margin:0}
 
-/* logo */
-.logo{font-family:var(--logo);font-weight:300;display:inline-flex;align-items:flex-end;letter-spacing:-.02em;line-height:.9;white-space:nowrap}
-.logo .sl{position:relative;width:.9em;align-self:stretch}
-.logo .sl::before{content:"";position:absolute;left:50%;top:-6%;bottom:-6%;width:1px;background:var(--gold);transform:rotate(18deg)}
-.logo small{position:absolute;left:50%;bottom:30%;font:400 .15em/1 var(--sans);letter-spacing:.04em}
+/* logo met het gouden streepje */
+.logo{font-family:Cormorant,Georgia,serif;font-weight:300;display:inline-flex;align-items:flex-end;letter-spacing:-.02em;line-height:.9;white-space:nowrap;font-size:24px}
+.logo i{position:relative;width:.55em;align-self:stretch}
+.logo i::before{content:"";position:absolute;left:50%;top:-8%;bottom:-8%;width:1px;background:var(--gold);transform:rotate(18deg)}
 
-/* kopbalk */
-.top{position:fixed;inset:0 0 auto;z-index:30;height:64px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
-.top.line{border-bottom-color:var(--rule)}
-.top .wrap{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
-.top .logo{font-size:26px;justify-self:start}
-.top .logo .sl{width:.55em}
-.top nav{display:flex;gap:clamp(18px,2.2vw,34px)}
-.top .act{justify-self:end;display:flex;gap:24px;align-items:center}
+/* kopregel */
+.top{position:fixed;inset:0 0 auto;z-index:30;background:rgba(242,241,237,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.top .g12{height:56px;align-items:center}
+.top .logo{grid-column:1/4}
+.top nav{grid-column:4/10;display:flex;gap:clamp(14px,2vw,28px)}
+.top .rt{grid-column:10/13;justify-self:end;display:flex;gap:18px}
 #mb{display:none}
-@media(max-width:860px){.top nav{display:none}.top .wrap{grid-template-columns:1fr auto}#mb{display:block}}
-#mm{position:fixed;inset:64px 0 0;z-index:29;background:#fff;padding:24px var(--pad);display:none;flex-direction:column}
+@media(max-width:860px){.top nav{display:none}.top .logo{grid-column:1/7}.top .rt{grid-column:7/13}#mb{display:block}#clock{display:none}}
+#mm{position:fixed;inset:56px 0 0;z-index:29;background:var(--bg);padding:20px var(--pad);display:none;flex-direction:column}
 #mm.open{display:flex}
-#mm a{font-size:28px;letter-spacing:-.015em;padding:12px 0;border-bottom:1px solid var(--rule)}
+#mm a{font-weight:600;text-transform:uppercase;letter-spacing:-.03em;font-size:44px;line-height:1;padding:8px 0}
 
 /* opening */
-.hero{padding:clamp(110px,15vh,160px) 0 clamp(70px,10vh,120px)}
-.hero .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:end}
-.hero .lt{grid-column:1/6;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;gap:60px}
-.hero h1{font-size:clamp(64px,8.6vw,150px)}
-.hero .intro{font-size:clamp(19px,1.6vw,24px);line-height:1.35;letter-spacing:-.01em;max-width:24ch}
-.hero .intro + p{margin-top:18px;max-width:38ch}
-.hero .rt{grid-column:7/13}
-.hero figure{margin:0}
-.hero figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:14px}
-@media(max-width:860px){.hero .lt,.hero .rt{grid-column:1/-1}.hero .lt{gap:28px}}
+.hero{min-height:100vh;min-height:100svh;padding:96px 0 0;display:flex;flex-direction:column}
+.hero .head{flex:1;align-content:center;padding-top:6vh;padding-bottom:6vh}
+.hero h1{grid-column:6/13}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span b{display:block;font-weight:inherit;transform:translateY(100%);animation:rise 1s cubic-bezier(.2,.75,.2,1) forwards}
+.hero h1 span:nth-child(2) b{animation-delay:.07s}.hero h1 span:nth-child(3) b{animation-delay:.14s}.hero h1 span:nth-child(4) b{animation-delay:.21s}
+@keyframes rise{to{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero h1 span b{animation:none;transform:none}}
+.about{padding-bottom:4vh}
+.about .lab{grid-column:1/6}
+.about .copy{grid-column:6/10}
+@media(max-width:860px){.hero h1{grid-column:1/-1}.about .lab,.about .copy{grid-column:1/-1}}
 
-/* platen: elk werk op dezelfde grijze ondergrond */
-.plate{position:relative;background:var(--plate);aspect-ratio:var(--r,1);display:grid;place-items:center;padding:var(--in,9%);overflow:hidden}
-.plate img{width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.plate img.ld{opacity:1}
-.plate.full{padding:0}.plate.full img{object-fit:cover}
-.work:hover .plate img{transform:scale(1.025)}
+/* beelden: zwart-wit, kleur als je kijkt */
+.ph{position:relative;overflow:hidden;background:#e4e3df;aspect-ratio:var(--r,4/3)}
+.ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.04);opacity:0;transition:filter .7s ease,opacity .7s ease,transform 1.2s cubic-bezier(.2,.75,.2,1)}
+.ph img.ld{opacity:1}
+.work:hover .ph img,.work:focus-visible .ph img{filter:none;transform:scale(1.02)}
 .work{display:block;width:100%}
-.work .cap{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:14px;line-height:1.4}
-.work .cap span:last-child{color:var(--grey);text-align:right}
-.work:hover h3{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.work .cap{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+.work .cap .lab:last-child{color:var(--grey);text-align:right}
+.trio{padding:var(--g) 0 0}
+.trio .work:nth-child(1){grid-column:1/5}.trio .work:nth-child(2){grid-column:5/9}.trio .work:nth-child(3){grid-column:9/13}
+@media(max-width:860px){.trio .work{grid-column:1/-1!important}}
 
 /* afdelingen */
-.sec{padding:clamp(70px,10vh,120px) 0;border-top:1px solid var(--rule)}
-.sec .hd{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin-bottom:clamp(36px,5vh,56px);align-items:baseline}
-.sec .hd h2{grid-column:1/5}
-.sec .hd p{grid-column:5/10;max-width:52ch;color:var(--grey)}
-.sec .hd .n{grid-column:10/13;justify-self:end;color:var(--grey);font-size:14px}
-@media(max-width:860px){.sec .hd h2,.sec .hd p,.sec .hd .n{grid-column:1/-1;justify-self:start}}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5vh,64px) var(--gap)}
-.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.grid.two .plate{--r:5/4;--in:7%}
-@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}}
+.sec{padding:clamp(80px,14vh,160px) 0 clamp(40px,6vh,70px)}
+.sec .intro{margin-bottom:clamp(40px,8vh,90px);align-items:start}
+.sec .intro .lab{grid-column:1/4;padding-top:.6em}
+.sec .intro .count{grid-column:4/6}
+.sec .intro .ttl{grid-column:6/13}
+.sec .intro .copy{grid-column:6/10;margin-top:22px}
+@media(max-width:860px){.sec .intro .lab,.sec .intro .count,.sec .intro .ttl,.sec .intro .copy{grid-column:1/-1}.sec .intro{row-gap:14px}}
+.list{row-gap:clamp(40px,7vh,80px)}
+.list .work{grid-column:span 4}
+.list .work:nth-child(6n+4){grid-column:2/6}
+.list .work:nth-child(6n+5){grid-column:span 4}
+.list.art .work{grid-column:span 6}
+.list.art .work:nth-child(3n+3){grid-column:4/10}
+.list.art .ph{--r:5/4}
+@media(max-width:860px){.list .work,.list .work:nth-child(n),.list.art .work:nth-child(n){grid-column:span 6}}
+@media(max-width:520px){.list .work,.list .work:nth-child(n),.list.art .work:nth-child(n){grid-column:1/-1}}
+
+/* model-band: plaats voor redactionele beelden */
+.band{padding:var(--g) 0}
+.band .ph{--r:3/4}
+.band .a{grid-column:1/5}.band .b{grid-column:7/10;align-self:end}.band .c{grid-column:11/13}
+.band .c .ph{--r:2/3}
+@media(max-width:860px){.band .a{grid-column:1/8}.band .b{grid-column:8/13}.band .c{display:none}}
 
 /* atelier */
-.at{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
-.at .tx{grid-column:1/6;display:flex;flex-direction:column;gap:18px;max-width:46ch}
-.at .tx p{color:#3d3d3d}
-.at .pic{grid-column:7/13}
-@media(max-width:860px){.at .tx,.at .pic{grid-column:1/-1}}
-
-/* diensten */
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
-.svc div{border-top:1px solid var(--ink);padding-top:16px}
-.svc b{display:block;font-weight:500;margin-bottom:6px}
-.svc p{color:#3d3d3d;font-size:14px;max-width:34ch}
-@media(max-width:860px){.svc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}}
-@media(max-width:480px){.svc{grid-template-columns:minmax(0,1fr)}}
+.at .lab{grid-column:1/4}
+.at .copy{grid-column:6/9}
+.at .copy+.copy{grid-column:9/12}
+.at .pic{grid-column:6/12;margin-top:40px}
+@media(max-width:860px){.at .lab,.at .copy,.at .copy+.copy,.at .pic{grid-column:1/-1}}
 
 /* contact */
-.ct{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
-.ct .lf{grid-column:1/6;display:flex;flex-direction:column;gap:20px}
-.ct form{grid-column:7/13}
-@media(max-width:860px){.ct .lf,.ct form{grid-column:1/-1}}
-.dl{display:grid;grid-template-columns:auto 1fr;gap:8px 28px;font-size:14px;margin-top:10px}
-.dl dt{color:var(--grey)}.dl dd{margin:0}
-form{display:grid;gap:18px}
-label{font-size:13px;color:var(--grey);display:grid;gap:6px}
-input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:0;padding:12px 14px;min-height:48px;transition:border-color .2s}
-input:focus,textarea:focus,select:focus{outline:0;border-color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;transition:background .2s}
-.btn:hover{background:#3a3a3a}
-.btn.ln{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.btn.ln:hover{background:var(--plate)}
-#ok{display:none;border-left:2px solid var(--ink);padding:6px 14px}
+.reach .lab{grid-column:1/6}
+.reach .links{grid-column:6/13;display:flex;flex-direction:column}
+.reach .links a,.reach .links button{font-weight:600;text-transform:uppercase;letter-spacing:-.035em;line-height:.9;font-size:clamp(46px,7.4vw,130px)}
+.reach .links a:hover,.reach .links button:hover{color:var(--grey)}
+@media(max-width:860px){.reach .lab,.reach .links{grid-column:1/-1}}
+#formwrap{display:none;margin-top:50px}
+#formwrap.open{display:block}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px var(--g);grid-column:6/13}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:8px 0;min-height:42px}
+input:focus,textarea:focus,select:focus{outline:0;border-bottom-width:2px}
+@media(max-width:860px){form{grid-column:1/-1;grid-template-columns:minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;background:var(--ink);color:var(--bg);font-size:11px;letter-spacing:.02em;text-transform:uppercase;transition:opacity .2s}
+.btn:hover{opacity:.8}
+.btn.ln{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+#ok{display:none}
 
-footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:13px;color:var(--grey)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer{padding:60px 0 22px}
+footer .g12 .lab:last-child{grid-column:10/13;justify-self:end}
+footer .g12 .lab:first-child{grid-column:1/7}
 
 /* detail */
-dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain;opacity:0;transition:opacity .3s ease}
+dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;opacity:0;transition:opacity .3s ease}
 dialog.in{opacity:1}
-dialog::backdrop{background:rgba(0,0,0,.25)}
-dialog .pd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:100%}
-dialog .im{position:sticky;top:0;height:100vh;height:100dvh;background:var(--plate);display:grid;place-items:center;padding:6vw}
-dialog .im img{max-width:100%;max-height:100%;object-fit:contain}
-dialog .tx{padding:96px clamp(22px,4vw,64px) 56px;display:flex;flex-direction:column;gap:4px}
-dialog .k{font-size:13px;color:var(--grey)}
-dialog h3{font-size:clamp(28px,2.6vw,38px);letter-spacing:-.015em;line-height:1.1;margin:6px 0 2px}
-dialog .mat{color:var(--grey)}
-dialog .price{display:flex;align-items:baseline;gap:10px;margin:28px 0 6px;font-size:22px}
-dialog .price small{font-size:13px;color:var(--grey)}
-dialog .ds{max-width:48ch;color:#3d3d3d;margin:12px 0}
-dialog .spec{display:grid;grid-template-columns:auto 1fr;gap:8px 28px;margin:16px 0 24px;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:14px}
-dialog dt{color:var(--grey)}dialog dd{margin:0}
-dialog .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-dialog .nav2{display:flex;gap:6px;margin-left:auto}
-.sq{width:44px;height:44px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--rule);background:#fff}
-.sq:hover{box-shadow:inset 0 0 0 1px var(--ink)}
-dialog .x{position:fixed;top:14px;right:14px;z-index:2}
-dialog .paynote{font-size:13px;color:var(--grey);margin-top:10px;min-height:1em}
-dialog .trust{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--grey);margin:18px 0}
-dialog .rel{margin-top:24px}
-dialog #prel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
-dialog #prel button{font-size:13px;color:var(--grey);display:grid;gap:6px}
-dialog #prel img{aspect-ratio:1;object-fit:contain;width:100%;background:var(--plate);padding:10%}
-@media(max-width:860px){dialog .pd{grid-template-columns:minmax(0,1fr)}dialog .im{position:relative;height:56vh;padding:8vw}dialog .tx{padding-top:28px}}
+dialog::backdrop{background:rgba(0,0,0,.2)}
+dialog .pd{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);padding:64px var(--pad) 40px;min-height:100%}
+dialog .im{grid-column:1/7;align-self:start;position:sticky;top:64px}
+dialog .im img{width:100%;max-height:calc(100vh - 110px);object-fit:contain;object-position:left top}
+dialog .tx{grid-column:8/13;display:flex;flex-direction:column;gap:6px}
+dialog h3{font-weight:600;text-transform:uppercase;letter-spacing:-.035em;line-height:.9;font-size:clamp(38px,4.4vw,72px);margin:14px 0 8px}
+dialog .price{display:flex;align-items:baseline;gap:10px;margin:22px 0 4px;font-size:18px;font-weight:500}
+dialog .price small{font-size:11px;color:var(--grey);text-transform:uppercase}
+dialog .ds{max-width:42ch;margin:10px 0;font-size:14px}
+dialog .spec{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin:14px 0 20px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+dialog dt{color:var(--grey);font-size:11px;text-transform:uppercase;letter-spacing:.02em;padding-top:2px}dialog dd{margin:0;font-size:13px}
+dialog .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+dialog .nav2{display:flex;gap:16px;margin-left:auto}
+dialog .x{position:fixed;top:18px;right:var(--pad);z-index:2}
+dialog .paynote{color:var(--grey);font-size:12px;margin-top:10px;min-height:1em}
+dialog #ptrust{display:none}
+dialog .rel{margin-top:30px}
+dialog #prel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+dialog #prel button{display:grid;gap:6px;font-size:11px;text-transform:uppercase}
+dialog #prel img{aspect-ratio:1;object-fit:cover;width:100%;filter:grayscale(1);transition:filter .5s}
+dialog #prel button:hover img{filter:none}
+@media(max-width:860px){dialog .im,dialog .tx{grid-column:1/-1}dialog .im{position:relative;top:0}dialog .im img{max-height:60vh}}
 </style>
 </head>
 <body>
 
-<header class="top" id="top">
-<div class="wrap">
-<a class="logo" href="#" aria-label="Studio Pauw, naar boven">Pau<span class="sl"></span>w</a>
-<nav aria-label="Collectie"><a class="ul" href="#juwelen">Juwelen</a><a class="ul" href="#objecten">Objecten</a><a class="ul" href="#edities">Edities</a><a class="ul" href="#kunstwerken">Kunstwerken</a><a class="ul" href="#atelier">Atelier</a></nav>
-<div class="act"><a class="ul" href="#contact">Afspraak</a><button id="mb" aria-expanded="false" aria-controls="mm">Menu</button></div>
-</div>
-</header>
-<div id="mm"><a href="#juwelen">Juwelen</a><a href="#objecten">Objecten</a><a href="#edities">Edities</a><a href="#kunstwerken">Kunstwerken</a><a href="#atelier">Atelier</a><a href="#contact">Afspraak</a></div>
+<header class="top" id="top"><div class="w g12">
+<a class="logo" href="#" aria-label="Studio Pauw, naar boven">Pau<i></i>w</a>
+<nav aria-label="Collectie"><a class="lab ul" href="#juwelen">Juwelen</a><a class="lab ul" href="#objecten">Objecten</a><a class="lab ul" href="#edities">Edities</a><a class="lab ul" href="#kunstwerken">Kunstwerken</a><a class="lab ul" href="#atelier">Atelier</a></nav>
+<div class="rt"><span class="lab" id="clock">Hasselt</span><a class="lab ul" href="#contact">Contact</a><button class="lab" id="mb" aria-expanded="false" aria-controls="mm">Menu</button></div>
+</div></header>
+<div id="mm"><a href="#juwelen">Juwelen</a><a href="#objecten">Objecten</a><a href="#edities">Edities</a><a href="#kunstwerken">Kunstwerken</a><a href="#atelier">Atelier</a><a href="#contact">Contact</a></div>
 
 <main>
-<section class="hero" id="start"><div class="wrap">
-<div class="lt">
-<h1 class="logo"><span class="sr">Studio Pauw</span><span aria-hidden="true">Pau</span><span class="sl" aria-hidden="true"><small>studio</small></span><span aria-hidden="true">w</span></h1>
-<div><p class="intro">Juwelen, objecten en kunstwerken van Veerle De Pauw.</p><p class="grey">Elk stuk wordt met de hand gemaakt in het atelier in Hasselt en bestaat maar één keer. Bezoek op afspraak.</p></div>
-</div>
-<div class="rt" id="heroPick"></div>
+<section class="hero" id="start">
+<div class="w g12 head"><h1 class="big"><span><b>Studio Pauw</b></span><span><b>Juwelen</b></span><span><b>Objecten</b></span><span><b>Kunst</b></span></h1></div>
+<div class="w g12 about"><span class="lab b">Over</span><p class="copy">Veerle De Pauw maakt juwelen, objecten en kunstwerken in haar atelier in Hasselt. Alles met de hand, alles één keer.</p></div>
+<div class="w"><hr class="rule"></div>
+<div class="w g12 trio" id="trio"></div>
+</section>
+
+<section class="sec" id="juwelen"><div class="w">
+<div class="g12 intro"><span class="lab b">Juwelen</span><span class="lab" id="nJ"></span><h2 class="mid ttl">Ringen en oorbellen in zilver, goud, porselein en steen</h2></div>
+<div class="g12 list" id="gJ"></div>
 </div></section>
 
-<section class="sec" id="juwelen"><div class="wrap">
-<div class="hd"><h2>Juwelen</h2><p>Ringen en oorbellen in zilver, goud, porselein en steen. Elk juweel vertrekt in een eiken etui.</p><span class="n" id="nJ"></span></div>
-<div class="grid" id="gJ"></div>
+<section class="band" aria-label="Beelden"><div class="w g12" id="band"></div></section>
+
+<section class="sec" id="objecten"><div class="w">
+<div class="g12 intro"><span class="lab b">Objecten</span><span class="lab" id="nP"></span><h2 class="mid ttl">Porselein voor elke dag, spiegels met een print</h2></div>
+<div class="g12 list" id="gP"></div>
 </div></section>
 
-<section class="sec" id="objecten"><div class="wrap">
-<div class="hd"><h2>Objecten</h2><p>Porselein voor elke dag en spiegels met een print, waarin de kijker zelf deel van het beeld wordt.</p><span class="n" id="nP"></span></div>
-<div class="grid" id="gP"></div>
+<section class="sec" id="edities"><div class="w">
+<div class="g12 intro"><span class="lab b">Edities</span><span class="lab" id="nE"></span><h2 class="mid ttl">Gesigneerde prints in een eiken kader</h2></div>
+<div class="g12 list" id="gE"></div>
 </div></section>
 
-<section class="sec" id="edities"><div class="wrap">
-<div class="hd"><h2>Edities</h2><p>Gesigneerde prints in beperkte oplage, in een eiken kader en klaar om op te hangen.</p><span class="n" id="nE"></span></div>
-<div class="grid" id="gE"></div>
+<section class="sec" id="kunstwerken"><div class="w">
+<div class="g12 intro"><span class="lab b">Kunstwerken</span><span class="lab" id="nW"></span><h2 class="mid ttl">Sculpturen, tekeningen en installaties</h2></div>
+<div class="g12 list art" id="gW"></div>
 </div></section>
 
-<section class="sec" id="kunstwerken"><div class="wrap">
-<div class="hd"><h2>Kunstwerken</h2><p>Sculpturen, tekeningen en installaties. Werken zijn te bezichtigen in het atelier.</p><span class="n" id="nW"></span></div>
-<div class="grid two" id="gW"></div>
+<section class="sec" id="atelier"><div class="w g12 at">
+<span class="lab b">Atelier</span>
+<p class="copy">Veerle De Pauw werkt alleen. Elk stuk gaat door haar handen, van de eerste schets tot de laatste polijstbeurt.</p>
+<p class="copy">De oplages zijn klein en de stukken uniek. Bezoek aan het atelier in Hasselt kan op afspraak, ook voor onderhoud van een juweel.</p>
+<div class="pic"><div class="ph" style="--r:16/9"><img src="img/workbench.jpg" alt="De werkbank in het atelier" loading="lazy"></div></div>
 </div></section>
 
-<section class="sec" id="atelier"><div class="wrap at">
-<div class="tx"><h2>Atelier</h2>
-<p>Veerle De Pauw werkt alleen. Elk juweel, elk object en elk werk gaat door haar handen, van de eerste schets tot de laatste polijstbeurt.</p>
-<p>Daarom zijn de oplages klein en de stukken uniek. Wat verkocht is, wordt niet opnieuw gemaakt.</p>
-<dl class="dl"><dt>Adres</dt><dd>Hasselt, op afspraak</dd><dt>Instagram</dt><dd><a class="ul" href="https://www.instagram.com/studio_pauw">@studio_pauw</a></dd></dl>
-</div>
-<div class="pic"><div class="plate full" style="--r:4/3"><img src="img/workbench.jpg" alt="De werkbank in het atelier" loading="lazy"></div></div>
+<section class="sec" id="archief" hidden><div class="w">
+<div class="g12 intro"><span class="lab b">Archief</span><span></span><h2 class="mid ttl">Eerder werk</h2></div>
+<div class="g12 list" id="arch"></div>
 </div></section>
 
-<section class="sec" id="archief" hidden><div class="wrap">
-<div class="hd"><h2>Archief</h2><p>Stukken die verkocht zijn. Ze tonen wat het atelier eerder maakte.</p></div>
-<div class="grid" id="arch"></div>
-</div></section>
-
-<section class="sec" id="diensten"><div class="wrap">
-<div class="hd"><h2>Diensten</h2></div>
-<div class="svc">
-<div><b>Bezichtiging</b><p>Bekijk en pas de stukken in alle rust in het atelier in Hasselt.</p></div>
-<div><b>Videoconsult</b><p>Veerle De Pauw toont de stukken van dichtbij, waar u ook bent.</p></div>
-<div><b>Onderhoud</b><p>Uw juweel kan altijd terug naar het atelier om te reinigen of na te kijken.</p></div>
-<div><b>Geschenk</b><p>In een eiken etui, verzekerd verstuurd, met een handgeschreven kaart.</p></div>
-</div>
-</div></section>
-
-<section class="sec" id="contact"><div class="wrap ct">
-<div class="lf"><h2>Afspraak</h2><p class="grey" style="max-width:40ch">Vraag een bezichtiging of videoconsult aan. U krijgt persoonlijk antwoord van Veerle De Pauw.</p></div>
-<form id="f" novalidate>
-<label>Naam<input id="n" autocomplete="name" required></label>
-<label>E-mail<input id="e" type="email" autocomplete="email" required></label>
-<label>Soort afspraak<select id="t"><option>In het atelier, Hasselt</option><option>Videoconsult</option></select></label>
-<label>Stuk<select id="s"></select></label>
-<label>Bericht<textarea id="m" rows="4"></textarea></label>
-<button class="btn" type="submit" style="justify-self:start">Afspraak aanvragen</button>
-<p id="ok" role="status"></p>
-</form>
+<section class="sec" id="contact"><div class="w">
+<div class="g12 reach"><span class="lab b">Contact</span>
+<div class="links"><button id="openForm" aria-expanded="false" aria-controls="formwrap">Afspraak</button><a href="https://www.instagram.com/studio_pauw">Instagram</a><a href="mailto:info@studiopauw.be">E-mail</a></div></div>
+<div class="g12" id="formwrap"><form id="f" novalidate>
+<label class="lab">Naam<input id="n" autocomplete="name" required></label>
+<label class="lab">E-mail<input id="e" type="email" autocomplete="email" required></label>
+<label class="lab">Soort afspraak<select id="t"><option>In het atelier, Hasselt</option><option>Videoconsult</option></select></label>
+<label class="lab">Stuk<select id="s"></select></label>
+<label class="lab full">Bericht<textarea id="m" rows="3"></textarea></label>
+<div class="full"><button class="btn" type="submit">Verstuur</button></div>
+<p id="ok" class="full" role="status"></p>
+</form></div>
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>Studio Pauw, Hasselt</span><span>Voorbeeldsite: prijzen en teksten zijn voorbeelden</span></div></footer>
+<footer><div class="w g12"><span class="lab">Studio Pauw, Hasselt '26. Voorbeeldsite: prijzen en teksten zijn voorbeelden</span><span class="lab">Alle rechten voorbehouden</span></div></footer>
 
-<dialog id="lb" aria-label="Detail"><button class="sq x" id="lbx" aria-label="Sluiten">✕</button>
+<dialog id="lb" aria-label="Detail"><button class="lab x ul" id="lbx">Sluiten</button>
 <div class="pd"><div class="im"><img id="pi" alt=""></div>
-<div class="tx"><span class="k" id="pk"></span><h3 id="pt"></h3><span class="mat" id="pm"></span>
+<div class="tx"><span class="lab b" id="pk"></span><h3 id="pt"></h3><span class="lab" id="pm" style="color:var(--grey)"></span>
 <div class="price"><span id="pp"></span><small id="pa"></small></div>
 <p class="ds" id="pdsc"></p>
 <dl class="spec" id="pspec"></dl>
-<div class="acts"><a class="btn buy" id="pbuy" href="#" target="_blank" rel="noopener">Online kopen</a><button class="btn ln" id="pask">Afspraak voor dit stuk</button><div class="nav2"><button class="sq" id="pprev" aria-label="Vorig stuk">←</button><button class="sq" id="pnext" aria-label="Volgend stuk">→</button></div></div>
+<div class="acts"><a class="btn buy" id="pbuy" href="#" target="_blank" rel="noopener">Online kopen</a><button class="btn ln" id="pask">Afspraak voor dit stuk</button><div class="nav2"><button class="lab ul" id="pprev">Vorige</button><button class="lab ul" id="pnext">Volgende</button></div></div>
 <p class="paynote" id="pnote"></p>
-<p class="trust" id="ptrust"></p>
-<div class="rel"><span class="k">Ook in deze afdeling</span><div id="prel"></div></div>
+<p id="ptrust"></p>
+<div class="rel"><span class="lab b">Ook in deze afdeling</span><div id="prel"></div></div>
 </div></div></dialog>
 
 <script>
@@ -282,25 +278,31 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const TY={p20:'ring',pli:'ring',ligne:'ring',drape:'ring',lune:'oor',hexa:'oor'};
 const $=id=>document.getElementById(id);
 const live=a=>a.filter(x=>!SOLD.includes(x[0]));
-const yr=m=>(m.match(/\d{4}/)||[''])[0];
-const card=(x,big)=>{const [id,f,t,m]=x;return`<button class="work" data-id="${id}"><div class="plate"${big?'':''}><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy" decoding="async"></div><div class="cap"><h3>${esc(t)}</h3><span>${esc(m)}</span></div></button>`};
-const fill=(g,n,arr,big)=>{const a=live(arr);$(g).innerHTML=a.map(x=>card(x,big)).join('');$(n).textContent=a.length+(a.length===1?' stuk':' stukken')};
-fill('gJ','nJ',J);fill('gP','nP',P);fill('gE','nE',E);fill('gW','nW',W,1);
+const card=(x,r)=>{const [id,f,t,m]=x;return`<button class="work" data-id="${id}"><div class="ph"${r?` style="--r:${r}"`:''}><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy" decoding="async"></div><div class="cap"><span class="lab b">${esc(t)}</span><span class="lab">${esc(m.split(',')[0])}</span></div></button>`};
+const ratios=['4/5','4/5','4/5','5/4','4/5','1/1'];
+const fill=(g,n,arr)=>{const a=live(arr);$(g).innerHTML=a.map((x,i)=>card(x,g==='gW'?'':ratios[i%6])).join('');$(n).textContent=String(a.length).padStart(2,'0')+(a.length===1?' stuk':' stukken')};
+fill('gJ','nJ',J);fill('gP','nP',P);fill('gE','nE',E);fill('gW','nW',W);
 for(const [arr,id] of [[P,'objecten'],[E,'edities']])if(!live(arr).length)$(id).hidden=true;
-// opening: één werk, groot en rustig
-const pick=ALL.find(x=>x[0]==='p20'&&!SOLD.includes(x[0]))||live(J)[0]||ALL[0];
-$('heroPick').innerHTML=`<button class="work" data-id="${pick[0]}" style="width:100%"><figure><div class="plate" style="--r:4/3;--in:8%"><img src="img/${pick[1]}.jpg" alt="${esc(pick[2])}" fetchpriority="high"></div><figcaption><span>${esc(pick[2])}</span><span class="grey">${esc(pick[3])}</span></figcaption></figure></button>`;
+// drie werken onder de opening
+const T=['p20','lune','sp-blauw'].map(i=>ALL.find(x=>x[0]===i&&!SOLD.includes(x[0]))).filter(Boolean);
+$('trio').innerHTML=T.map(x=>card(x,'4/3')).join('');
+// beeldband: vervang deze bestanden door redactionele beelden (bv. model met juweel) met dezelfde naam
+const BAND=[['earrings-porcelain','Oorbellen Lune','lune'],['ring-quartz','Ring Pli','pli'],['cups','Bekers','']];
+$('band').innerHTML=BAND.map(([f,t,id],i)=>`<${id?'button':'div'} class="work ${'abc'[i]}"${id?` data-id="${id}"`:''}><div class="ph"><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy"></div><div class="cap"><span class="lab b">${esc(t)}</span></div></${id?'button':'div'}>`).join('');
 // archief
 const sold=ALL.filter(x=>SOLD.includes(x[0]));
-if(sold.length){$('archief').hidden=false;$('arch').innerHTML=sold.map(x=>card(x).replace(esc(x[3]),'Verkocht')).join('')}
+if(sold.length){$('archief').hidden=false;$('arch').innerHTML=sold.map(x=>card(x,'4/5')).join('')}
 $('s').innerHTML='<option>Nog geen keuze</option>'+ALL.filter(x=>!SOLD.includes(x[0])).map(x=>`<option>${esc(x[2])}</option>`).join('');
-// beelden zacht laten verschijnen zodra ze geladen zijn
-document.querySelectorAll('.plate img').forEach(im=>{const on=()=>im.classList.add('ld');im.complete&&im.naturalWidth?on():im.addEventListener('load',on,{once:true});im.addEventListener('error',on,{once:true})});
-// kopbalk
-const bar=$('top');const tl=()=>bar.classList.toggle('line',scrollY>8);addEventListener('scroll',tl,{passive:true});tl();
+// beelden zacht laten verschijnen
+document.querySelectorAll('.ph img').forEach(im=>{const on=()=>im.classList.add('ld');im.complete&&im.naturalWidth?on():im.addEventListener('load',on,{once:true});im.addEventListener('error',on,{once:true})});
+// klok
+const ck=$('clock');const tick=()=>{ck.textContent='Hasselt [ '+new Intl.DateTimeFormat('nl-BE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Brussels'}).format(new Date())+' ]'};tick();setInterval(tick,20000);
+// menu op de telefoon
 const mb=$('mb'),mm=$('mm');mb.addEventListener('click',()=>{const o=!mm.classList.contains('open');mm.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Sluiten':'Menu'});
 mm.addEventListener('click',e=>{if(e.target.closest('a')){mm.classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='Menu'}});
-// actieve afdeling in de balk
+// afspraakformulier openen
+$('openForm').addEventListener('click',()=>{const o=$('formwrap').classList.toggle('open');$('openForm').setAttribute('aria-expanded',o);if(o)$('n').focus({preventScroll:true})});
+// actieve afdeling
 const links=[...document.querySelectorAll('.top nav a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
@@ -332,6 +334,8 @@ f.addEventListener('submit',e=>{e.preventDefault();const n=$('n').value.trim(),m
 if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.textContent='Vul uw naam en een geldig e-mailadres in.';return}
 ok.textContent='Dank u, '+n+'. Dit is een voorbeeldformulier: op de echte site komt uw aanvraag rechtstreeks bij het atelier terecht.';f.reset()});
 new MutationObserver(()=>{if(lb.open)requestAnimationFrame(()=>lb.classList.add('in'));else lb.classList.remove('in')}).observe(lb,{attributes:true,attributeFilter:['open']});
+// "Afspraak voor dit stuk" opent ook het formulier
+$('pask').addEventListener('click',()=>{$('formwrap').classList.add('open');$('openForm').setAttribute('aria-expanded',true)});
 </script>
 </body>
 </html>
