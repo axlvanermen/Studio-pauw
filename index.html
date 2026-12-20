@@ -17,6 +17,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:300;line-height:1.02;text-wrap:balance;margin:0}
 h2{font-size:clamp(40px,6vw,78px);letter-spacing:-.01em}h2 em{color:var(--gold)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 a{color:inherit}img{display:block;width:100%;height:100%;object-fit:cover}
 .band{padding:clamp(70px,10vw,140px) max(5vw,18px)}.wrap{max-width:1240px;margin:0 auto}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -75,7 +76,7 @@ header.dark{background:rgba(22,21,20,.88);color:var(--dink);border-color:var(--d
 </style>
 <section class="hero" id="top"><div class="wrap">
 <div>
-<h1 class="bigmark" aria-label="Studio Pauw"><span aria-hidden="true">Pau<span class="gap"><i></i><small>studio</small></span>w</span></h1>
+<h1 class="bigmark"><span class="sr">Studio Pauw</span><span aria-hidden="true">Pau<span class="gap"><i></i><small>studio</small></span>w</span></h1>
 <p>Juwelen en kunstwerken van Veerle De Pauw. Elk stuk ontstaat met de hand in haar atelier in Hasselt.</p>
 <a class="cta" href="#zalen">Ontdek de collectie <span aria-hidden="true">→</span></a>
 </div>
