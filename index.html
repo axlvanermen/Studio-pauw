@@ -244,6 +244,46 @@ dialog #prel button:hover img{transform:scale(1.04)}
 }
 .rmlist{display:none}
 @media(prefers-reduced-motion:reduce){.rmlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:40px}}
+
+/* menu over het hele scherm */
+.mbtn{display:flex;align-items:center;gap:10px}
+.mbtn i{display:block;width:22px;height:1px;background:currentColor;position:relative}
+.mbtn i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:1px;background:currentColor}
+#menu{position:fixed;inset:0;z-index:60;background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--ease),visibility 0s 1.1s}
+#menu.open{visibility:visible;clip-path:inset(0);transition:clip-path 1.1s var(--ease)}
+#menu nav{display:flex;flex-direction:column;justify-content:center;padding:100px var(--pad) 60px;gap:4px}
+#menu nav a{font:300 clamp(40px,5vw,76px)/1.08 var(--serif);letter-spacing:-.01em;display:block;overflow:hidden}
+#menu nav a span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease),color .5s}
+#menu.open nav a span{transform:none}
+#menu nav a:nth-child(2) span{transition-delay:.05s}#menu nav a:nth-child(3) span{transition-delay:.1s}#menu nav a:nth-child(4) span{transition-delay:.15s}#menu nav a:nth-child(5) span{transition-delay:.2s}#menu nav a:nth-child(6) span{transition-delay:.25s}
+#menu nav:hover a span{color:var(--line)}#menu nav a:hover span{color:var(--ink)}
+#menu .mimg{position:relative;overflow:hidden;background:var(--paper2)}
+#menu .mimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s var(--ease),transform 1.6s var(--ease)}
+#menu .mimg img.on{opacity:1;transform:none}
+#menu .mfoot{position:absolute;left:var(--pad);bottom:30px;font-size:13px;color:var(--mute)}
+#mclose{position:fixed;top:14px;right:var(--pad);z-index:61;font-size:14px;padding:6px 0;visibility:hidden}
+#menu.open~#mclose{visibility:visible}
+@media(max-width:800px){#menu{grid-template-columns:minmax(0,1fr)}#menu .mimg{display:none}}
+
+/* collectie-overzicht */
+.coll .bar2{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,7vh,70px)}
+.coll h2{font-size:clamp(48px,7vw,110px);max-width:none}
+.tabs{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
+.tabs button{color:var(--mute);padding:6px 0;position:relative}
+.tabs button[aria-pressed="true"]{color:var(--ink)}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.tabs button[aria-pressed="true"]::after{transform:none}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,6vh,70px) clamp(16px,2.4vw,36px)}
+.cgrid .obj{transition:opacity .6s var(--ease),transform .9s var(--ease)}
+.cgrid .obj.hide{display:none}
+.cgrid .obj .pic{aspect-ratio:4/5}
+.cgrid .kind{font-size:12px;color:var(--mute);margin-top:4px;display:block}
+@media(max-width:900px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* trage zoom op beelden */
+.obj .pic img,.piece .pic{transition:transform 1.6s var(--ease)}
+.obj:hover .pic img{transform:scale(1.045)}
+.obj .pic.unveil.on img{transition:transform 1.6s var(--ease)}
 </style>
 </head>
 <body>
@@ -251,9 +291,14 @@ dialog #prel button:hover img{transform:scale(1.04)}
 <div id="intro" aria-hidden="true"><div class="mk"><span class="ch"><span>P</span></span><span class="ch"><span>a</span></span><span class="ch"><span>u</span></span><span class="sl"><i></i><small>studio</small></span><span class="ch"><span>w</span></span></div></div>
 
 <header class="nav">
-<nav aria-label="Collectie"><a href="#juwelen" class="keep">Juwelen</a><a href="#objecten">Objecten</a><a href="#kunst">Kunst</a><a href="#atelier">Atelier</a></nav>
-<a href="#contact" class="keep">Afspraak</a>
+<nav aria-label="Collectie"><a href="#juwelen" class="keep">Juwelen</a><a href="#objecten">Objecten</a><a href="#kunst">Kunst</a><a href="#collectie">Collectie</a></nav>
+<div style="display:flex;gap:28px;align-items:center"><a href="#contact" class="keep">Afspraak</a><button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu">Menu<i></i></button></div>
 </header>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+<nav><a href="#juwelen" data-img="ring-quartz"><span>Juwelen</span></a><a href="#objecten" data-img="spiegel-blauw"><span>Objecten en edities</span></a><a href="#kunst" data-img="sculpt-blue"><span>Galerie</span></a><a href="#collectie" data-img="earrings-porcelain"><span>Alle stukken</span></a><a href="#atelier" data-img="workbench"><span>Atelier</span></a><a href="#contact" data-img="rings-box"><span>Afspraak</span></a></nav>
+<div class="mimg" id="mimg"></div>
+<p class="mfoot">Atelier Hasselt, uitsluitend op afspraak, @studio_pauw</p>
+</div><button id="mclose">Sluiten</button>
 <div id="cur" aria-hidden="true"><span>Bekijk</span></div>
 
 <main>
@@ -300,6 +345,12 @@ dialog #prel button:hover img{transform:scale(1.04)}
 <div class="rmlist" id="rmlist"></div>
 </div></div>
 </section>
+
+<section class="band coll" id="collectie"><div class="wrap">
+<div class="bar2" data-rv><h2><span class="ln"><span>Alle stukken</span></span></h2>
+<div class="tabs" role="group" aria-label="Toon"><button aria-pressed="true" data-f="">Alles</button><button aria-pressed="false" data-f="Juwelen">Juwelen</button><button aria-pressed="false" data-f="Objecten">Objecten</button><button aria-pressed="false" data-f="Edities">Edities</button><button aria-pressed="false" data-f="Kunstwerken">Kunstwerken</button></div></div>
+<div class="cgrid" id="cgrid"></div>
+</div></section>
 
 <section class="band" id="archief" hidden><div class="wrap" data-rv>
 <h2><span class="ln"><span>Archief</span></span></h2>
@@ -485,6 +536,19 @@ function mix(a,b,t){const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const
 measure();addEventListener('resize',()=>{measure();last=-1});addEventListener('load',()=>{measure();last=-1});
 if(document.fonts)document.fonts.ready.then(()=>{measure();last=-1});
 requestAnimationFrame(frame);
+
+// menu
+const menu=$('menu'),mb=$('mbtn'),mimg=$('mimg');
+menu.querySelectorAll('a').forEach((a,i)=>{mimg.insertAdjacentHTML('beforeend',`<img src="img/${a.dataset.img}.jpg" alt="" loading="lazy"${i?'':' class="on"'}>`);
+a.addEventListener('mouseenter',()=>mimg.querySelectorAll('img').forEach((im,j)=>im.classList.toggle('on',j===i)));a.addEventListener('click',()=>setMenu(false))});
+const setMenu=o=>{menu.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);if(o)menu.querySelector('a').focus({preventScroll:true})};
+mb.addEventListener('click',()=>setMenu(true));$('mclose').addEventListener('click',()=>setMenu(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))setMenu(false)});
+// collectie
+$('cgrid').innerHTML=ALL.filter(x=>!SOLD.includes(x[0])).map(([id,f,t,m,,,,k])=>`<button class="obj" data-id="${id}" data-k="${k}"><div class="pic"><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy" decoding="async"></div><div class="t"><h3>${esc(t)}</h3></div><span class="kind">${esc(k)}, ${esc(m.split(',')[0])}</span></button>`).join('');
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;
+document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+$('cgrid').querySelectorAll('.obj').forEach(o=>o.classList.toggle('hide',!!b.dataset.f&&o.dataset.k!==b.dataset.f));measure();last=-1});
 
 // cursor
 if(fine&&!RM){const c=$('cur');let mx=-100,my=-100,cx=-100,cy=-100;
