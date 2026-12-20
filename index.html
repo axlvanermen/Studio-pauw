@@ -50,7 +50,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1;margin:0;letter-
 #intro .ch{display:block;overflow:hidden}
 #intro .ch span{display:block;transform:translateY(105%);animation:up 1.3s var(--ease) forwards}
 #intro .ch:nth-child(1) span{animation-delay:.55s}#intro .ch:nth-child(2) span{animation-delay:.62s}#intro .ch:nth-child(3) span{animation-delay:.69s}#intro .ch:nth-child(5) span{animation-delay:.83s}
-#intro .sl{position:relative;width:.42em;align-self:stretch}
+#intro .sl{position:relative;width:.9em;align-self:stretch}
 #intro .sl i{position:absolute;left:50%;top:-6%;bottom:-6%;width:1px;background:var(--gold);transform:rotate(18deg) scaleY(0);transform-origin:50% 100%;animation:draw 1s var(--ease) .15s forwards}
 #intro small{position:absolute;left:50%;bottom:30%;font:300 .16em/1 var(--sans);letter-spacing:.06em;opacity:0;animation:fi 1s ease 1.05s forwards;white-space:nowrap}
 #intro.out{animation:lift 1.25s var(--ease) forwards}
@@ -67,25 +67,22 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1;margin:0;letter-
 .nav a:hover::after{transform:scaleX(1);transform-origin:left}
 @media(max-width:700px){.nav nav a:not(.keep){display:none}}
 
-/* scène 1: het venster */
-.hero{height:230vh;position:relative}
-.hero .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.hero .win{position:absolute;inset:0;clip-path:inset(var(--t,40%) var(--s,36%) var(--b,7%) var(--s,36%));will-change:clip-path}
-.hero .win img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.35));will-change:transform}
-.hero .mark{position:absolute;left:50%;top:clamp(70px,13vh,130px);transform:translateX(-50%);display:flex;align-items:flex-end;font:300 clamp(64px,10vw,160px)/.9 var(--serif);letter-spacing:-.02em;pointer-events:none;white-space:nowrap}
-.hero .mark .a,.hero .mark .b{display:block;will-change:transform}
-.hero .mark .sl{position:relative;width:.42em;align-self:stretch;opacity:var(--slo,1)}
+/* scène 1: opening met vitrine */
+.hero{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:clamp(90px,12vh,130px) var(--pad) clamp(28px,5vh,48px);gap:clamp(22px,4vh,44px);position:relative}
+.hero .mark{display:flex;align-items:flex-end;font:300 clamp(60px,9vw,150px)/.9 var(--serif);letter-spacing:-.02em;white-space:nowrap;will-change:transform}
+.hero .mark .sl{position:relative;width:.9em;align-self:stretch}
 .hero .mark .sl::before{content:"";position:absolute;left:50%;top:-6%;bottom:-6%;width:1px;background:var(--gold);transform:rotate(18deg)}
 .hero .mark small{position:absolute;left:50%;bottom:30%;font:300 .16em/1 var(--sans);letter-spacing:.06em}
-.hero .cap{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(24px,6vh,60px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#fff;opacity:var(--co,0);transform:translateY(calc((1 - var(--co,0)) * 30px))}
-.hero .cap p{margin:0;font:300 clamp(26px,3.2vw,46px)/1.08 var(--serif);max-width:20ch}
-.hero .cap a{font-size:14px;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:4px;white-space:nowrap}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,18,15,.55),transparent 55%);opacity:var(--co,0)}
-.hero .hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:13px;color:var(--mute);opacity:calc(1 - var(--p,0)*6)}
-.hero .hint i{display:block;width:1px;height:38px;margin:10px auto 0;background:var(--line);position:relative;overflow:hidden}
-.hero .hint i::after{content:"";position:absolute;inset:0;background:var(--gold);animation:drip 2.2s var(--ease) infinite}
-@keyframes drip{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
-@media(max-width:700px){.hero .cap{flex-direction:column;align-items:flex-start}.piece .t{flex-direction:column;gap:2px}.hero .mark{font-size:clamp(60px,19vw,110px);top:16vh}.hero .win{clip-path:inset(var(--t,40%) var(--s,12%) var(--b,10%) var(--s,12%))}}
+.hero .vt{position:relative;width:min(440px,72vw);height:100%;min-height:300px;max-height:560px;overflow:hidden;background:var(--paper2);will-change:transform}
+.hero .vt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.8s ease,transform 7s linear}
+.hero .vt img.on{opacity:1;transform:scale(1)}
+.hero .foot{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:20px;font-size:14px}
+.hero .foot p{margin:0;color:var(--mute);max-width:30ch}
+.hero .foot .now{text-align:center;font:300 22px/1.2 var(--serif);min-height:1.2em}
+.hero .foot .now span{display:inline-block;transition:opacity .8s ease,transform 1s var(--ease)}
+.hero .foot .now span.out{opacity:0;transform:translateY(8px)}
+.hero .foot a{justify-self:end;border-bottom:1px solid var(--ink);padding-bottom:4px}
+@media(max-width:700px){.hero .foot{grid-template-columns:1fr;justify-items:center;text-align:center}.hero .foot a{justify-self:center}.hero .foot p{display:none}.hero .vt{width:78vw}}
 
 /* scène 2: tekst die zich vult */
 .say{padding:clamp(120px,22vh,240px) 0}
@@ -235,9 +232,9 @@ dialog #prel button:hover img{transform:scale(1.04)}
 
 /* minder beweging */
 @media(prefers-reduced-motion:reduce){
-#intro,#cur,.hero .hint{display:none}
+#intro,#cur{display:none}
 .ln>span,.fade,.unveil,.unveil img,dialog .im,dialog .im img,dialog .tx>*{transform:none!important;opacity:1!important;clip-path:none!important;transition:none!important}
-.hero{height:auto}.hero .stage{position:relative}
+
 .vit .stage{position:relative;height:auto;padding:100px 0;overflow-x:auto}.vit .track{transform:none!important}.vit .bar,.vit .count{display:none}
 .gal{height:auto!important}.gal .stage{position:relative;height:auto;display:block;padding:40px var(--pad)}.gal .frames,.gal .cart,.gal .num{display:none}
 .say .w{color:var(--ink)}
@@ -303,12 +300,9 @@ dialog #prel button:hover img{transform:scale(1.04)}
 
 <main>
 <section class="hero" id="top" aria-label="Studio Pauw">
-<div class="stage">
-<div class="win"><img src="img/ring-p20.jpg" alt="Ring P-20 in verguld zilver met natuursteen" fetchpriority="high"></div>
-<div class="shade"></div>
-<h1 class="mark"><span class="sr">Studio Pauw</span><span class="a" aria-hidden="true">Pau</span><span class="sl" aria-hidden="true"><small>studio</small></span><span class="b" aria-hidden="true">w</span></h1>
-<div class="cap"><p>Juwelen, objecten en kunst uit het atelier van Veerle De Pauw</p><a href="#juwelen">Ontdek de collectie</a></div>
-</div>
+<h1 class="mark" id="mark"><span class="sr">Studio Pauw</span><span aria-hidden="true">Pau</span><span class="sl" aria-hidden="true"><small>studio</small></span><span aria-hidden="true">w</span></h1>
+<div class="vt" id="vt"></div>
+<div class="foot"><p>Juwelen, objecten en kunst uit het atelier van Veerle De Pauw in Hasselt.</p><div class="now" aria-live="off"><span id="now"></span></div><a href="#juwelen">Ontdek de collectie</a></div>
 </section>
 
 <section class="say" aria-label="Over de stukken"><div class="wrap"><p id="say">Elk stuk bestaat maar één keer. Het ontstaat aan één werkbank in Hasselt, in zilver, goud, porselein en steen, en het blijft van wie het draagt.</p></div></section>
@@ -452,6 +446,15 @@ let seen=false;try{seen=sessionStorage.getItem('sp-in')==='1';sessionStorage.set
 const killIntro=()=>{intro&&intro.remove()};
 if(RM||seen)killIntro();else{setTimeout(()=>intro.classList.add('out'),1900);setTimeout(killIntro,3300)}
 
+// vitrine in de opening: stukken die zacht in elkaar overvloeien
+const VS=['ring-p20','earrings-porcelain','spiegel-blauw','ring-quartz','sculpt-blue','cups'].map(f=>ALL.find(x=>x[1]===f)).filter(x=>x&&!SOLD.includes(x[0]));
+const vt=$('vt'),now=$('now');
+vt.innerHTML=VS.map((x,i)=>`<img src="img/${x[1]}.jpg" alt="${esc(x[2])}" ${i?'loading="lazy"':'fetchpriority="high"'} data-id="${x[0]}">`).join('');
+const vimgs=[...vt.children];let vi=0;
+const showV=i=>{vimgs.forEach((im,j)=>im.classList.toggle('on',j===i));now.classList.add('out');setTimeout(()=>{now.textContent=VS[i][2];now.classList.remove('out')},RM?0:500)};
+showV(0);now.textContent=VS[0][2];now.classList.remove('out');
+if(!RM&&vimgs.length>1)setInterval(()=>{if(document.hidden)return;vi=(vi+1)%vimgs.length;showV(vi)},5200);
+
 // vitrine
 const track=$('track');
 live(J).forEach(([id,f,t,m])=>track.insertAdjacentHTML('beforeend',`<button class="piece" data-id="${id}"><div class="pic"><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy" decoding="async"></div><div class="t"><h3>${esc(t)}</h3><span class="m">${esc(m.split(',')[0])}</span></div></button>`));
@@ -485,14 +488,13 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('[data-rv],.unveil').forEach(el=>RM?el.classList.add('on'):io.observe(el));
 
 // scroll-scènes met nazweef
-const hero=document.querySelector('.hero'),hs=hero.querySelector('.stage'),ha=hero.querySelector('.mark .a'),hb=hero.querySelector('.mark .b');
 const vit=$('juwelen'),gal=$('gal'),craft=$('craftpic'),colB=$('colB'),colA=$('colA');
 let H={},trackW=0;
 const offY=el=>{let y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y};
 function measure(){
  trackW=track.scrollWidth-innerWidth;
  if(!RM){vit.style.height=(trackW+vh())+'px';gal.style.height=(works.length*vh()*.9+vh())+'px'}
- H={hero:offY(hero),heroH:hero.offsetHeight,vit:offY(vit),vitH:vit.offsetHeight,gal:offY(gal),galH:gal.offsetHeight,say:offY(say),craft:offY(craft),cols:offY(colA)};
+ H={vit:offY(vit),vitH:vit.offsetHeight,gal:offY(gal),galH:gal.offsetHeight,say:offY(say),craft:offY(craft),cols:offY(colA)};
 }
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const ease=t=>1-Math.pow(1-t,3);
@@ -500,15 +502,7 @@ let sy=scrollY,last=-1,gi=-1,lit=-1;
 function frame(){
  const ty=scrollY;sy+=(ty-sy)*(RM?1:.11);if(Math.abs(ty-sy)<.1)sy=ty;
  if(sy!==last){last=sy;const V=vh();
-  // venster
-  const p=cl((sy-H.hero)/(H.heroH-V));const e=ease(p);
-  const mob=innerWidth<=700;
-  hs.style.setProperty('--p',p.toFixed(4));
-  hs.style.setProperty('--t',(40*(1-e)).toFixed(2)+'%');hs.style.setProperty('--b',((mob?10:7)*(1-e)).toFixed(2)+'%');hs.style.setProperty('--s',((mob?12:36)*(1-e)).toFixed(2)+'%');
-  hs.style.setProperty('--z',(1.35-.35*e).toFixed(4));
-  hs.style.setProperty('--slo',(1-cl(p*2.4)).toFixed(3));
-  hs.style.setProperty('--co',cl((p-.62)/.3).toFixed(3));
-  const spread=e*innerWidth*.5,lift=-e*V*.25;ha.style.transform=`translate3d(${-spread}px,${lift}px,0)`;hb.style.transform=`translate3d(${spread}px,${lift}px,0)`;
+  const hp=cl(sy/V);$('mark').style.transform=`translate3d(0,${(hp*V*.12).toFixed(1)}px,0)`;$('vt').style.transform=`translate3d(0,${(hp*V*-.06).toFixed(1)}px,0)`;
   // zin
   const sp=cl((sy+V*.75-H.say)/(say.offsetHeight+V*.25));const n=Math.round(sp*words.length);
   if(n!==lit){words.forEach((w,i)=>w.classList.toggle('lit',i<n));lit=n}
