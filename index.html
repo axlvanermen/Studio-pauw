@@ -287,7 +287,7 @@ for(const [arr,id] of [[P,'objecten'],[E,'edities']])if(!live(arr).length)$(id).
 const T=['p20','lune','sp-blauw'].map(i=>ALL.find(x=>x[0]===i&&!SOLD.includes(x[0]))).filter(Boolean);
 $('trio').innerHTML=T.map(x=>card(x,'4/3')).join('');
 // beeldband: vervang deze bestanden door redactionele beelden (bv. model met juweel) met dezelfde naam
-const BAND=[['earrings-porcelain','Oorbellen Lune','lune'],['ring-quartz','Ring Pli','pli'],['cups','Bekers','']];
+const BAND=[['model-1','Studio Pauw',''],['earrings-porcelain','Oorbellen Lune','lune'],['ring-quartz','Ring Pli','pli']];
 $('band').innerHTML=BAND.map(([f,t,id],i)=>`<${id?'button':'div'} class="work ${'abc'[i]}"${id?` data-id="${id}"`:''}><div class="ph"><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy"></div><div class="cap"><span class="lab b">${esc(t)}</span></div></${id?'button':'div'}>`).join('');
 // archief
 const sold=ALL.filter(x=>SOLD.includes(x[0]));
