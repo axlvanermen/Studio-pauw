@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Pauw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: luxemaison — stil, zeker, kostbaar; nooit verkopend, altijd uitnodigend.
+   IDEA: twee zalen van één huis — de witte juwelensalon en de donkere kunstgalerie — verbonden door de gouden schuine lijn.
+   PICTURE: de stukken zelf, groot; elk stuk opent als een vitrinekaart met prijs.
+   COLOUR+TYPE: salon = warm wit + goud; galerie = antraciet + steen + goud; Cormorant + Hanken Grotesk.
+   LAYOUT: hero, keuze tussen twee zalen, juwelensalon, galerie, atelier, bezichtiging. */
+:root{color-scheme:light;--bg:#fbfaf7;--bg2:#f2efe9;--ink:#141312;--mute:#77716a;--line:#e1ddd5;--gold:#a8823a;--gold2:#c9a86a;--dk:#e4ded3;--dk2:#f8f6f1;--dink:#1b1a18;--dmute:#6b655c;--dline:#cdc5b8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:300;line-height:1.02;text-wrap:balance;margin:0}
+h2{font-size:clamp(40px,6vw,78px);letter-spacing:-.01em}h2 em{color:var(--gold)}
+a{color:inherit}img{display:block;width:100%;height:100%;object-fit:cover}
+.band{padding:clamp(70px,10vw,140px) max(5vw,18px)}.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.1,1),transform .8s cubic-bezier(.2,.7,.1,1)}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--gold2);transform-origin:left;transform:scaleX(0);z-index:30}
+header{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .4s,border-color .4s,color .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(251,250,247,.88);backdrop-filter:blur(14px);border-color:var(--line)}
+header.dark{background:rgba(22,21,20,.88);color:var(--dink);border-color:var(--dline)}
+.nav{max-width:1240px;margin:0 auto;padding:14px max(5vw,18px);display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap}
+.mark{display:inline-flex;align-items:baseline;position:relative;font:400 28px Cormorant,serif;text-decoration:none;padding:0 4px}
+.mark small{position:absolute;font:400 9px "Hanken Grotesk";left:46%;top:-1px}
+.mark i{display:inline-block;width:1px;height:1.3em;background:var(--gold2);transform:rotate(14deg);margin:0 3px -.25em 1px}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:clamp(16px,2.8vw,36px);font-size:14px}
+.nav ul a{text-decoration:none;padding:10px 0;display:inline-block;position:relative;white-space:nowrap}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--gold2);transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+@media(max-width:600px){.nav{padding-block:8px;row-gap:0}.nav ul{gap:20px;overflow-x:auto;width:100%;scrollbar-width:none}.nav ul::-webkit-scrollbar{display:none}header{background:rgba(251,250,247,.9);backdrop-filter:blur(14px)}}
+</style>
+<div id="bar" aria-hidden="true"></div>
+<header id="hd"><nav class="nav" aria-label="Hoofdmenu">
+<ul><li><a href="#juwelen">Juwelen</a></li><li><a href="#objecten">Objecten</a></li><li><a href="#edities">Edities</a></li><li><a href="#kunst">Kunst</a></li><li><a href="#over">Atelier</a></li><li><a href="#contact">Afspraak</a></li></ul>
+</nav></header>
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:120px max(5vw,18px) 60px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:47%;top:-10%;width:1px;height:130%;background:var(--gold2);transform:rotate(14deg);opacity:.7}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:center;width:100%}
+.hero h1{font-size:clamp(70px,11vw,170px);letter-spacing:-.03em;line-height:.88}
+.hero h1 em{display:block;color:var(--gold);padding-left:.5em}
+.bigmark{font:400 clamp(110px,15vw,220px)/1 Cormorant,serif;letter-spacing:-.02em;padding-top:.35em;animation:up 1s cubic-bezier(.2,.7,.1,1) both}
+.bigmark .gap{position:relative;display:inline-block;width:.09em;height:.45em}
+.bigmark i{position:absolute;left:50%;bottom:-.32em;width:max(1.5px,.01em);height:1.35em;background:var(--gold2);transform:rotate(14deg) scaleY(0);transform-origin:bottom;animation:slash 1s .5s cubic-bezier(.2,.7,.1,1) forwards}
+.bigmark small{position:absolute;right:-.2em;bottom:5.6em;font:400 .13em "Hanken Grotesk",sans-serif;letter-spacing:.03em;white-space:nowrap}
+@keyframes slash{to{transform:rotate(14deg) scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.bigmark i{transform:rotate(14deg)}}
+.hero p{max-width:32ch;margin:30px 0 26px;font-size:clamp(17px,1.5vw,20px);color:#4c4842;animation:up 1s .25s cubic-bezier(.2,.7,.1,1) both}
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 26px;border:1px solid currentColor;text-decoration:none;font-size:15px;position:relative;overflow:hidden;z-index:0;transition:color .4s;background:none;color:inherit;font-family:inherit;cursor:pointer}
+.cta::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .4s cubic-bezier(.2,.7,.1,1);z-index:-1}
+.cta:hover{color:var(--bg)}.cta:hover::before{transform:none}
+.hero .cta{animation:up 1s .35s cubic-bezier(.2,.7,.1,1) both}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}
+.stage{position:relative;aspect-ratio:1/1.02}
+.stage button{position:absolute;margin:0;padding:0;border:0;overflow:hidden;background:var(--bg2);box-shadow:0 40px 70px -40px rgba(40,30,15,.45);will-change:transform;cursor:pointer;animation:fade 1.2s ease both}
+.s1{inset:4% 22% 14% 4%}.s2{width:42%;aspect-ratio:1;right:0;top:0;animation-delay:.25s!important}.s3{width:38%;aspect-ratio:1;right:6%;bottom:0;animation-delay:.4s!important}
+.s1 img{animation:kb 18s ease-in-out infinite alternate}@keyframes kb{to{transform:scale(1.12) translate(-2%,-2%)}}
+.stage button:focus-visible{outline:1px solid var(--gold);outline-offset:6px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero::before{left:70%}.stage{aspect-ratio:1/.9}}
+@media(max-width:600px){.hero{padding-top:130px}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+<div>
+<h1 class="bigmark" aria-label="Studio Pauw"><span aria-hidden="true">Pau<span class="gap"><i></i><small>studio</small></span>w</span></h1>
+<p>Juwelen en kunstwerken van Veerle De Pauw. Elk stuk ontstaat met de hand in haar atelier in Hasselt.</p>
+<a class="cta" href="#zalen">Ontdek de collectie <span aria-hidden="true">→</span></a>
+</div>
+<div class="stage" id="stage">
+<button class="s1" data-id="p20" data-d="14" aria-label="Bekijk Ring P-20"><img src="img/ring-p20.jpg" alt="" fetchpriority="high"></button>
+<button class="s2" data-id="pli" data-d="-22" aria-label="Bekijk Bekers Pli"><img src="img/cups.jpg" alt=""></button>
+<button class="s3" data-id="lune" data-d="30" aria-label="Bekijk Oorbellen Lune"><img src="img/earrings-porcelain.jpg" alt=""></button>
+</div>
+</div></section>
+
+<style>
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.door{position:relative;display:block;min-height:clamp(360px,62vh,620px);overflow:hidden;text-decoration:none}
+.door img{position:absolute;inset:0;transition:transform 1.4s cubic-bezier(.2,.7,.1,1)}
+.door:hover img{transform:scale(1.05)}
+.door .t{position:absolute;inset:auto 0 0 0;padding:clamp(24px,3vw,40px);padding-top:120px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 16px}
+.door .t>div{display:contents}.door small{grid-column:1;grid-row:1;margin:0!important}.door .go{grid-column:2;grid-row:1}.door h3{grid-column:1/-1;grid-row:2}
+.door h3{font-size:clamp(30px,3vw,46px);white-space:nowrap}.door small{display:block;font-size:14px;margin-bottom:8px}
+.door .go{width:54px;height:54px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:20px;transition:transform .4s}
+.door:hover .go{transform:translateX(6px)}
+.d1{background:var(--bg2);color:var(--ink)}.d1 .t{background:linear-gradient(transparent,rgba(251,250,247,.92) 55%)}
+.d2{background:var(--dk);color:var(--dink)}.d2 .t{background:linear-gradient(transparent,rgba(228,222,211,.94) 55%)}
+.d3{background:var(--bg2);color:var(--ink)}.d3 .t{background:linear-gradient(transparent,rgba(242,239,233,.94) 55%)}
+@media(max-width:900px){.doors{grid-template-columns:minmax(0,1fr)}.door{min-height:320px}}
+</style>
+<section class="doors" id="zalen" aria-label="Kies een zaal">
+<a class="door d1" href="#juwelen"><img loading="lazy" src="img/ring-wire.jpg" alt=""><div class="t"><div><small>De salon</small><h3>Juwelen</h3></div><span class="go" aria-hidden="true">→</span></div></a>
+<a class="door d3" href="#objecten"><img loading="lazy" src="img/cups.jpg" alt=""><div class="t"><div><small>Voor in huis</small><h3>Objecten &amp; edities</h3></div><span class="go" aria-hidden="true">→</span></div></a>
+<a class="door d2" href="#kunst"><img loading="lazy" src="img/sculpt-blue.jpg" alt=""><div class="t"><div><small>De galerie</small><h3>Kunstwerken</h3></div><span class="go" aria-hidden="true">→</span></div></a>
+</section>
+
+<style>
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:clamp(40px,6vw,76px)}
+.head p{margin:0;color:var(--mute);max-width:44ch}
+.num{display:block;font:400 13px "Hanken Grotesk";color:var(--gold);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2vw,28px);perspective:1200px}
+.card{margin:0;cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.card .ph{aspect-ratio:1;overflow:hidden;position:relative;background:var(--bg2);box-shadow:0 30px 50px -36px rgba(40,30,15,.5)}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-100%);transition:transform .9s}
+.card:hover .ph::after{transform:translateX(100%)}
+.card img{transition:transform 1s cubic-bezier(.2,.7,.1,1)}.card:hover img{transform:scale(1.06)}
+.card:focus-visible{outline:1px solid var(--gold);outline-offset:6px}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
+.card b{font:400 25px/1.15 Cormorant,serif}
+.card .pr{font-size:15px;white-space:nowrap}
+.card span.m{display:block;font-size:14px;color:var(--mute)}
+.w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}.w6{grid-column:1/-1}
+.tall .ph{aspect-ratio:4/5}.wide .ph{aspect-ratio:16/10}.w6 .ph{aspect-ratio:21/8}
+.off{margin-top:clamp(0px,7vw,100px)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:-30px 0 40px}
+.chips button{font:inherit;font-size:14px;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:all .3s}
+.chips button:hover{border-color:var(--gold)}.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid .card.hide{display:none}.grid.filtered .card{grid-column:span 2}.grid.filtered .off{margin-top:0}.grid.filtered .ph{aspect-ratio:4/5}
+@media(max-width:820px){.grid.filtered .card{grid-column:span 1}}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.w2,.w3{grid-column:span 1}.w4{grid-column:span 2}.head{grid-template-columns:minmax(0,1fr)}.off{margin-top:0}.w6 .ph{aspect-ratio:16/9}.card b{font-size:21px}.card .row{flex-wrap:wrap;gap:0 10px}}
+</style>
+<section class="band" id="juwelen"><div class="wrap">
+<div class="head rv"><h2><span class="num">De salon — Juwelen</span>Een lijn die <em>plooit</em>, een steen die zweeft</h2><p>Ringen en oorbellen als kleine architectuur in goud, zilver, natuursteen en porselein. Elk juweel wordt in het atelier met de hand afgewerkt.</p></div>
+<div class="chips rv" role="group" aria-label="Filter juwelen"><button class="on" data-f="all" aria-pressed="true">Alle juwelen</button><button data-f="ring" aria-pressed="false">Ringen</button><button data-f="oor" aria-pressed="false">Oorbellen</button></div>
+<div class="grid" data-g="juwelen"></div>
+</div></section>
+
+<style>
+.craft .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center}
+.craft figure{margin:0;aspect-ratio:1;overflow:hidden;box-shadow:0 40px 70px -40px rgba(40,30,15,.45)}
+.craft figure img{transition:transform 1.4s cubic-bezier(.2,.7,.1,1)}.craft figure:hover img{transform:scale(1.04)}
+.steps{list-style:none;padding:0;margin:34px 0 0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.steps b{font:400 26px/1.1 Cormorant,serif}.steps p{margin:0;color:#4c4842}
+@media(max-width:820px){.craft .wrap{grid-template-columns:minmax(0,1fr)}.craft figure{aspect-ratio:4/3}.steps li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band craft" id="maken" style="padding-top:0"><div class="wrap">
+<figure class="rv"><img loading="lazy" src="img/workbench.jpg" alt="Ring Pli op de werkbank in het atelier"></figure>
+<div class="rv">
+<h2><span class="num">Savoir-faire</span>Gemaakt aan <em>één</em> werkbank</h2>
+<p style="color:var(--mute);max-width:44ch;margin-top:18px">Elk juweel van Studio Pauw passeert door dezelfde handen, van de eerste lijn tot de laatste polijstbeurt.</p>
+<ol class="steps">
+<li><b>De lijn</b><p>Elk stuk begint als tekening: één lijn die zoekt waar ze kan plooien.</p></li>
+<li><b>De plooi</b><p>Goud en zilver worden met de hand gevouwen, gezaagd en gesoldeerd aan de werkbank in Hasselt.</p></li>
+<li><b>De afwerking</b><p>De steen wordt gezet, het metaal gepolijst en elk stuk nagekeken voor het in zijn etui gaat.</p></li>
+</ol>
+</div>
+</div></section>
+
+<style>
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;white-space:nowrap;background:var(--bg)}
+.mq div{display:inline-flex;gap:44px;animation:mq 34s linear infinite;font:300 italic clamp(26px,3.4vw,42px) Cormorant,serif;color:#5c5750}
+.mq div span::after{content:"/";color:var(--gold2);margin-left:44px;font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div id="mqd"></div></div>
+
+<style>
+.gal{background:var(--dk);color:var(--dink)}
+.gal h2 em,.gal .num{color:var(--gold)}.gal .head p,.gal span.m{color:var(--dmute)}
+.gal .card .ph{background:var(--dk2);padding:clamp(12px,1.8vw,24px);box-shadow:0 1px 0 rgba(60,50,35,.08),0 26px 44px -32px rgba(60,45,25,.55)}
+.gal .card .ph img{box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+.gal .card b{font-style:italic}
+.gal .card .ph::after{background:linear-gradient(115deg,transparent 35%,rgba(201,168,106,.18) 50%,transparent 65%)}
+
+.sub{font:300 italic clamp(28px,3vw,38px) Cormorant,serif;margin:0 0 28px;display:flex;align-items:center;gap:18px}
+.sub::after{content:"";flex:1;height:1px;background:var(--dline)}
+.feat{position:relative;height:clamp(360px,60vh,600px);overflow:hidden;margin:clamp(60px,8vw,110px) 0;display:block;width:100%;border:0;padding:0;cursor:pointer;background:var(--dk2);color:#fff;text-align:left;font:inherit}
+.feat img{position:absolute;inset:-12% 0;height:124%;will-change:transform;filter:brightness(.6)}
+.feat .t{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:clamp(30px,5vw,64px)}
+.feat blockquote{margin:0;font:300 italic clamp(34px,5vw,64px)/1.05 Cormorant,serif;max-width:16ch}
+.feat cite{display:block;margin-top:16px;font:400 14px "Hanken Grotesk";font-style:normal;color:var(--gold2)}
+.hs-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.hs-btn{display:flex;gap:10px}
+.hs-btn button{width:52px;height:52px;border-radius:50%;border:1px solid var(--dline);background:var(--dk2);color:var(--dink);font-size:19px;cursor:pointer;transition:border-color .3s,color .3s}
+.hs-btn button:hover{border-color:var(--gold);color:var(--gold)}
+.hs{display:flex;gap:clamp(16px,2.4vw,30px);overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(5vw,18px) 30px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.hs .card{flex:0 0 clamp(250px,32vw,440px);scroll-snap-align:start;scroll-margin-left:max(5vw,18px)}
+.hs .card .ph{aspect-ratio:4/5}
+</style>
+<style>
+.obj{background:var(--bg2)}
+.card.ph-only{cursor:default}
+.ph.empty{display:grid;place-items:center;background:transparent;border:1px dashed var(--line);box-shadow:none;color:var(--mute);font-size:14px;text-align:center;padding:16px}
+.ph.empty::after{display:none}
+.ph.empty i{display:block;width:1px;height:42px;background:var(--gold2);transform:rotate(14deg);margin:0 auto 14px}
+.ed-facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:-30px 0 40px;font-size:14px;color:var(--mute)}
+.ed-facts span::before{content:"";display:inline-block;width:1px;height:12px;background:var(--gold2);transform:rotate(14deg);margin-right:10px;vertical-align:-1px}
+</style>
+<section class="band obj" id="objecten"><div class="wrap">
+<div class="head rv"><h2><span class="num">Objecten</span>Porselein en spiegels voor <em>elke dag</em></h2><p>Objecten om te gebruiken en mee te leven: dunwandig porselein en spiegels met prints, elk met de hand afgewerkt in het atelier.</p></div>
+<div class="grid" data-g="objecten"></div>
+</div></section>
+
+<section class="band" id="edities"><div class="wrap">
+<div class="head rv"><h2><span class="num">Edities</span>Het werk van Veerle, <em>op papier</em></h2><p>Posters en prints van haar beeldend werk, in een beperkte oplage. Een eerste stuk Studio Pauw aan de muur, of een geschenk met verhaal.</p></div>
+<div class="ed-facts rv"><span>Beperkte oplage</span><span>Genummerd en gesigneerd</span><span>Los of ingelijst</span></div>
+<div class="grid" data-g="edities"></div>
+</div></section>
+
+<section class="gal" id="kunst">
+<div class="band" style="padding-bottom:0"><div class="wrap">
+<div class="head rv"><h2><span class="num">De galerie — Kunstwerken</span>Van object<br>naar <em>landschap</em></h2><p>Sculptuur, grafiek, tekening en ruimtelijk werk: de vrije praktijk van Veerle De Pauw, rond lijn, plooi en herhaling.</p></div>
+</div></div>
+<button class="feat" data-id="drawn" aria-label="Bekijk Drawn Through Time"><img data-px=".15" loading="lazy" src="img/sculpt-concrete.jpg" alt=""><span class="t rv"><blockquote>Een lijn die geen grens is, maar een verschuiving.</blockquote><cite>Drawn Through Time — bekijk het werk</cite></span></button>
+<div class="wrap" style="padding-inline:max(5vw,18px)"><div class="hs-top rv"><p class="sub" style="margin:0;flex:1">Sculptuur, grafiek &amp; installatie</p><div class="hs-btn"><button id="pv" aria-label="Vorige werk">←</button><button id="nx" aria-label="Volgende werk">→</button></div></div></div>
+<div class="hs" id="hs" data-g="werk" tabindex="0" aria-label="Galerij kunstwerken"></div>
+<div style="height:clamp(60px,8vw,110px)"></div>
+</section>
+
+<style>
+.over .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center}
+.over .card .ph{aspect-ratio:4/5}
+.over p{max-width:52ch;color:#4c4842}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;border-top:1px solid var(--line);padding-top:22px;font-size:14px;color:var(--mute)}
+.facts b{display:block;font:400 24px Cormorant,serif;color:var(--ink)}
+@media(max-width:820px){.over .wrap{grid-template-columns:minmax(0,1fr)}.over .card .ph{aspect-ratio:16/12}.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band over" id="over" style="background:var(--bg2)"><div class="wrap">
+<div class="rv" id="overcard"></div>
+<div class="rv">
+<h2 style="margin-bottom:28px"><span class="num">Het atelier</span>Veerle <em>De Pauw</em></h2>
+<p>Studio Pauw is het atelier van Veerle De Pauw, ontwerpster en beeldend kunstenares. Haar juwelen en kunstwerken delen één taal: een lijn die plooit, kantelt en zich herhaalt tot ze vorm wordt.</p>
+<p>Wie een stuk van Studio Pauw draagt of bezit, kiest voor werk dat met de hand en met tijd gemaakt is. Daarom ontvangt het atelier verzamelaars en liefhebbers bij voorkeur persoonlijk, voor een privébezichtiging in Hasselt.</p>
+<div class="facts"><div><b>Hasselt</b>Atelier</div><div><b>Goud · Zilver</b>Natuursteen, porselein</div><div><b>Privé</b>Bezichtiging op afspraak</div></div>
+</div>
+</div></section>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px)}
+.links{list-style:none;padding:0;margin:34px 0 0;border-top:1px solid var(--line)}
+.links li{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap;font-size:15px}
+.links span,.links a{color:var(--mute)}.links a:hover{color:var(--gold)}
+form{display:grid;gap:22px}
+label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+input,textarea,select{font:inherit;font-size:17px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;min-height:46px;transition:border-color .3s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--gold)}
+#ok{display:none;border-left:1px solid var(--gold);padding:8px 16px;color:#4c4842}
+footer{border-top:1px solid var(--line);padding:30px max(5vw,18px);font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,36px);border-top:1px solid var(--ink);padding-top:30px}
+.svc div{display:flex;flex-direction:column;gap:10px}
+.svc b{font:400 28px/1.1 Cormorant,serif}.svc p{margin:0;color:#4c4842;font-size:16px}
+.svc i{display:block;width:1px;height:38px;background:var(--gold2);transform:rotate(14deg);margin:0 0 8px 8px}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="archief" hidden style="background:var(--bg2)"><div class="wrap">
+<div class="head rv"><h2><span class="num">Archief</span>Stukken die een <em>thuis</em> vonden</h2><p>Elk stuk van Studio Pauw bestaat maar één keer. Deze werken zijn verkocht en tonen wat het atelier eerder maakte.</p></div>
+<div class="grid" data-g="archief"></div>
+</div></section>
+
+<section class="band" id="diensten"><div class="wrap">
+<div class="head rv"><h2><span class="num">Diensten</span>Een stuk van Studio Pauw <em>blijft</em> verzorgd</h2><p>Van de eerste kennismaking tot jaren later: het atelier blijft betrokken bij elk stuk.</p></div>
+<div class="svc rv">
+<div><i></i><b>Privébezichtiging</b><p>Bekijk en pas de stukken in alle rust in het atelier in Hasselt, uitsluitend op afspraak.</p></div>
+<div><i></i><b>Videoconsult</b><p>Een persoonlijke afspraak op afstand, waarbij Veerle De Pauw de stukken van dichtbij toont.</p></div>
+<div><i></i><b>Onderhoud</b><p>Uw juweel kan altijd terug naar het atelier om te reinigen, te polijsten of na te kijken.</p></div>
+<div><i></i><b>Als geschenk</b><p>Elk juweel vertrekt in een eiken etui, met verzekerde levering en een handgeschreven kaart.</p></div>
+</div>
+</div></section>
+
+<section class="band contact" id="contact" style="background:var(--bg2)"><div class="wrap">
+<div class="rv">
+<h2><span class="num">Afspraak</span>Een stuk dat u <em>niet loslaat</em>?</h2>
+<p style="color:var(--mute);max-width:42ch;margin-top:18px">Vraag een privébezichtiging aan in het atelier. U ontvangt persoonlijk antwoord van Veerle De Pauw.</p>
+<ul class="links">
+<li>Instagram <a href="https://www.instagram.com/studio_pauw">@studio_pauw</a></li>
+<li>Website <span>studiopauw.be</span></li>
+<li>Atelier <span>Hasselt — uitsluitend op afspraak</span></li>
+</ul>
+</div>
+<form id="f" class="rv" novalidate>
+<label>Naam<input id="n" autocomplete="name" required></label>
+<label>E-mail<input id="e" type="email" autocomplete="email" required></label>
+<label>Soort afspraak<select id="t"><option>In het atelier, Hasselt</option><option>Videoconsult</option></select></label>
+<label>Stuk<select id="s"></select></label>
+<label>Bericht<textarea id="m" rows="4"></textarea></label>
+<button class="cta" type="submit" style="justify-self:start;min-height:54px">Bezichtiging aanvragen</button>
+<p id="ok" role="status"></p>
+</form>
+</div></section>
+<footer><div class="wrap"><span>© Studio Pauw — Veerle De Pauw, Hasselt</span><span>Voorbeeldsite: prijzen en teksten zijn voorbeelden, af te stemmen met het atelier.</span></div></footer>
+
+<style>
+dialog{border:0;padding:0;width:min(94vw,1080px);max-width:none;max-height:92vh;background:var(--bg);color:var(--ink);overflow:auto}
+dialog.dk{background:var(--dk);color:var(--dink)}
+dialog[open]{animation:up .45s cubic-bezier(.2,.7,.1,1)}
+dialog::backdrop{background:rgba(20,19,18,.7);backdrop-filter:blur(6px)}
+.pd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.pd .im{background:var(--bg2);position:sticky;top:0;align-self:start;height:min(92vh,820px)}.dk .pd .im{background:var(--dk2)}
+.pd .im img{object-fit:contain}
+.pd .tx{padding:clamp(24px,4vw,52px);display:flex;flex-direction:column;gap:14px}
+.pd .k{font-size:13px;color:var(--gold)}.dk .pd .k{color:var(--gold)}
+.pd h3{font-size:clamp(38px,4.4vw,58px)}
+.pd .mat{color:var(--mute)}.dk .pd .mat,.dk .pd .ds{color:var(--dmute)}
+.pd .price{font:300 clamp(30px,3vw,40px) Cormorant,serif;border-block:1px solid var(--line);padding:14px 0;margin:6px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dk .pd .price{border-color:var(--dline)}
+.pd .price small{font:400 13px "Hanken Grotesk";color:var(--mute)}
+.pd .ds{color:#4c4842;margin:0}
+.pd .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.dk .cta::before{background:var(--dink)}.dk .cta:hover{color:var(--dk)}
+.pd .nav2{display:flex;gap:8px}
+.rb{min-height:46px;min-width:46px;background:none;border:1px solid var(--line);color:inherit;cursor:pointer;border-radius:50%;font-size:17px}.dk .rb{border-color:var(--dline)}
+.cta.buy{background:var(--ink);color:var(--bg);text-decoration:none}.cta.buy::before{background:var(--gold)}.cta.buy:hover{color:var(--ink)}
+.ol{color:var(--gold)}
+.paynote{margin:0;font-size:13px;color:var(--mute);min-height:0}
+.sold{position:absolute;top:12px;left:12px;z-index:2;background:var(--bg);color:var(--ink);font-size:12px;padding:4px 10px;border-radius:99px;letter-spacing:.02em}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:4px 0 0;font-size:14px}
+.spec dt{color:var(--mute)}.dk .spec dt{color:var(--dmute)}.spec dd{margin:0}
+.trust{margin:0;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}.dk .trust{color:var(--dmute)}
+.trust span::before{content:"";display:inline-block;width:1px;height:11px;background:var(--gold2);transform:rotate(14deg);margin-right:8px;vertical-align:-1px}
+.rel{border-top:1px solid var(--line);padding-top:16px;margin-top:6px}.dk .rel{border-color:var(--dline)}
+#prel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+#prel button{border:0;padding:0;background:none;color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer}
+#prel img{aspect-ratio:1;height:auto;margin-bottom:6px;transition:opacity .3s}#prel button:hover img{opacity:.8}
+.x{position:absolute;top:12px;right:12px;z-index:2;background:var(--bg)}.dk .x{background:var(--dk)}
+@media(max-width:760px){.pd{grid-template-columns:minmax(0,1fr)}.pd .im{position:static;height:auto;aspect-ratio:1;max-height:52vh;width:100%}}
+</style>
+<dialog id="lb" aria-label="Detail"><button class="rb x" id="lbx" aria-label="Sluiten">✕</button>
+<div class="pd"><div class="im"><img id="pi" alt=""></div>
+<div class="tx"><span class="k" id="pk"></span><h3 id="pt"></h3><span class="mat" id="pm"></span>
+<div class="price"><span id="pp"></span><small id="pa"></small></div>
+<p class="ds" id="pdsc"></p>
+<dl class="spec" id="pspec"></dl>
+<div class="acts"><a class="cta buy" id="pbuy" href="#" target="_blank" rel="noopener">Online kopen</a><button class="cta" id="pask">Afspraak voor dit stuk</button><div class="nav2"><button class="rb" id="pprev" aria-label="Vorig stuk">←</button><button class="rb" id="pnext" aria-label="Volgend stuk">→</button></div></div>
+<p class="paynote" id="pnote"></p>
+<p class="trust" id="ptrust"></p>
+<div class="rel"><span class="k">Ook in deze zaal</span><div id="prel"></div></div>
+</div></div></dialog>
+
+<script>
+{
+// BETAALLINKS: elk stuk in deze lijst krijgt een knop Online kopen. Plak per stuk de link uit Stripe of Mollie tussen de aanhalingstekens.
+const PAY={"groen-l":"","groen-s":"","sp-blauw":"","sp-rood":""};
+// VERKOCHT: zet hier de code van elk verkocht uniek stuk, bv. ["p20","pli"]. Het verdwijnt uit de collectie en komt in het Archief.
+const SOLD=[];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+// [id, img, titel, materiaal, prijs, beschrijving, layout]
+const J=[
+["p20","ring-p20","Ring P-20","Verguld zilver 14k, natuursteen",1450,"Een open gouden lijn die een natuursteen in balans houdt, alsof hij zweeft. Het sleutelstuk van de collectie P-20.","w2 tall"],
+["pli","ring-quartz","Ring Pli","Zilver, rutielkwarts",1280,"Gevouwen zilver rond een rutielkwarts vol fijne gouden naalden. Elke plooi wordt met de hand gezet.","w2 tall off"],
+["lune","earrings-porcelain","Oorbellen Lune","Porselein, zilver",420,"Twee schijven dun porselein met een tekening van steen, gedragen aan een lange zilveren lus.","w2 tall"],
+["ligne","ring-wire","Ring Ligne","Verguld zilverdraad",690,"Een cirkel en een rechte lijn, verder niets. Een ring die meer tekening is dan sieraad.","w3 wide"],
+["hexa","earrings-hex","Creolen Hexa","Massief zilver",540,"Een creool die niet rond wil zijn: een hoekige lijn in zilver, met een fijne sluiting.","w3 wide off"],
+["drape","rings-box","Ring Drapé","Verguld zilver, porselein",1650,"Een gouden band met een vel porselein dat erover lijkt te vallen als stof. Geleverd in een eiken etui.",""]];
+const P=[
+["pli2","cups","Bekers Pli","Porselein, set van vier",380,"Dunwandige bekers waarvan de rand naar binnen plooit, zoals gevouwen papier.","w3 wide"],
+["dentelle","lace-cup","Beker Dentelle","Porselein met reliëf",160,"Een conische beker met een reliëf van kant, enkel zichtbaar in strijklicht.","w3 wide off"],
+["sp-blauw","spiegel-blauw","Spiegel Cirkel, blauw","Print op spiegel",290,"Een blauwe cirkel die niet helemaal sluit, gedrukt op spiegel. Wie erin kijkt, staat zelf in het werk.","w3 wide"],
+["sp-rood","spiegel-rood","Spiegel Cirkel, rood","Print op spiegel",290,"Een rode ring die over de spiegel kantelt, met fijne cijfers langs de rand. De kamer wordt deel van de print.","w3 wide off"],
+["brisure","bowl","Schaal Brisure","Porselein",540,"Een schaal met een ruwe, gebroken rand: het contrast tussen breekbaar en sculpturaal.","w6"]];
+const W=[
+["apogee","sculpt-blue","Apogee Morphogenesis","Sculptuur, 2025",7800,"Herhaalde vormen die samen een nieuw lichaam bouwen. Herhaling zet dingen in beweging."],
+["horizon","reversed-horizon","Reversed Horizon","Installatie, 2025",4200,"De buitenwereld plooit naar binnen: een beeld dat kantelt, keert en vertraagt."],
+["drawn","sculpt-concrete","Drawn Through Time","Gips, eind 2024",5600,"Deze vormen groeien uit aanraking: een landschap dat met de hand getekend werd."],
+["pressure","print-green","Between pressure and breath","Grafiek op papier, 2025",950,"Een druk tussen kracht en adem: een vorm die door het vlak beweegt."],
+["unfolds","drawing-red","Time Unfolds Its Folds","Tekening, 2023",2400,"Lagen lijnen in grafiet en rood die over elkaar schuiven als de plooien van de tijd."],
+["folds","pink-3d","A line that folds into structure","Ingelijste digitale studie, 2025",1200,"Tussen digitaal spoor en ruimte: een lijn die zich plooit tot structuur."],
+["wand","walls","Wandobjecten","Keramiek en gaas, 2023",3900,"Een reeks wandobjecten in donker geglazuurde keramiek, aangevuld met fijn metalen gaas."]];
+const E=[
+["groen-l","ed-groen-liggend","Editie Groen, liggend","Druk op papier, eiken kader",450,"Groene en gele penseelstreken over gefragmenteerde cirkels: een beeld dat plooit en verschuift, ingelijst in licht eiken.","w3"],
+["groen-s","ed-groen-staand","Editie Groen, staand","Druk op papier, eiken kader",450,"Dezelfde beweging, rechtop gezet: groen dat opstijgt naar een grijze cirkel. Te combineren met de liggende versie.","w3 off"]];
+const ALL=[...J.map(x=>[...x,'Juwelen']),...P.map(x=>[...x,'Objecten']),...E.map(x=>[...x,'Edities']),...W.map(x=>[...x,'','Kunstwerken — galerie'])];
+const BY=Object.fromEntries(ALL.map((x,i)=>[x[0],i]));
+const eur=n=>'€ '+n.toLocaleString('nl-BE');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TY={p20:'ring',pli:'ring',ligne:'ring',drape:'ring',lune:'oor',hexa:'oor'};
+const card=([id,f,t,m,p,,c=''])=>`<button class="card rv ${c}" data-id="${id}" data-type="${TY[id]||''}"><div class="ph">${SOLD.includes(id)?'<span class="sold">Verkocht</span>':''}<img loading="lazy" decoding="async" src="img/${esc(f)}.jpg" alt="${esc(t)}"></div><div class="row"><b>${esc(t)}</b></div><span class="m">${esc(m)}${(id in PAY)?' · <span class="ol">Online te koop</span>':''}</span></button>`;
+const fill=(sel,list)=>document.querySelector(`[data-g="${sel}"]`).innerHTML=list.map(card).join('');
+const av=x=>!SOLD.includes(x[0]);
+fill('juwelen',J.slice(0,5).filter(av));fill('objecten',P.filter(av));fill('edities',E);fill('werk',W.filter(av));
+const arch=[...J,...P,...W].filter(x=>!av(x)).map(x=>[...x.slice(0,6),'w2']);
+if(arch.length){fill('archief',arch);document.getElementById('archief').hidden=false}
+document.getElementById('overcard').innerHTML=card(J[5]);
+document.getElementById('s').innerHTML='<option>Algemene vraag</option>'+ALL.map(x=>`<option>${esc(x[2])}</option>`).join('');
+const words=["Juwelen","Porselein","Spiegels","Edities","Sculptuur","Atelier Hasselt"];
+document.getElementById('mqd').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
+// reveal
+const all=[...document.querySelectorAll('.rv')];
+if(RM||!('IntersectionObserver' in window))all.forEach(e=>e.classList.add('in'));
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+all.forEach((el,i)=>{if(el.classList.contains('card'))el.style.transitionDelay=(i%3)*.08+'s';io.observe(el)});
+setTimeout(()=>all.forEach(e=>e.classList.add('in')),6000)}
+// scroll
+const hd=document.getElementById('hd'),bar=document.getElementById('bar'),px=[...document.querySelectorAll('[data-px]')],st=[...document.querySelectorAll('#stage button')],gal=document.getElementById('kunst');
+let mx=0,my=0,tick=false;
+const frame=()=>{tick=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+const g=gal.getBoundingClientRect(),hh=hd.offsetHeight,inG=g.top<hh+20&&g.bottom>hh;hd.classList.toggle('solid',y>30);bar.style.transform=`scaleX(${h>0?y/h:0})`;
+if(RM)return;
+for(const im of px){const r=im.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)im.style.transform=`translate3d(0,${(r.top+r.height/2-innerHeight/2)*-im.dataset.px}px,0)`}
+if(y<innerHeight)for(const f of st){const d=+f.dataset.d;f.style.transform=`translate3d(${mx*d}px,${my*d-y*d*.012}px,0)`}};
+const req=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',req,{passive:true});frame();
+if(fine&&!RM){addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(scrollY<innerHeight)req()},{passive:true});
+document.querySelectorAll('.grid .card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')})}
+// gallery
+const hs=document.getElementById('hs');const step=d=>{const c=hs.querySelector('.card');hs.scrollBy({left:d*(c.offsetWidth+24),behavior:RM?'auto':'smooth'})};
+document.getElementById('pv').addEventListener('click',()=>step(-1));document.getElementById('nx').addEventListener('click',()=>step(1));
+hs.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+// filter
+const jg=document.querySelector('[data-g="juwelen"]');
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.f;
+document.querySelectorAll('.chips button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+jg.classList.toggle('filtered',v!=='all');jg.querySelectorAll('.card').forEach(c=>{c.classList.toggle('hide',v!=='all'&&c.dataset.type!==v);c.classList.add('in')})}));
+// detail
+const lb=document.getElementById('lb');let cur=0;
+const $=id=>document.getElementById(id);
+const show=i=>{cur=(i+ALL.length)%ALL.length;const [id,f,t,m,p,d,,k]=ALL[cur];
+lb.classList.toggle('dk',k.startsWith('Kunst'));$('pi').src='img/'+f+'.jpg';$('pi').alt=t;$('pk').textContent=k;$('pt').textContent=t;$('pm').textContent=m;$('pp').textContent=eur(p);
+const jew=k==='Juwelen';$('pa').textContent='incl. btw';$('pdsc').textContent=d;
+const obj=k==='Objecten',ed=k==='Edities';const sp=ed?[['Techniek','Druk op papier'],['Kader','Eik, klaar om op te hangen'],['Oplage','Beperkt, genummerd en gesigneerd'],['Levering','Verzekerd']]:jew?[['Materiaal',m],['Gemaakt','Met de hand, atelier Hasselt'],['Levering','Verzekerd, in eiken etui'],['Afspraak','Te passen in het atelier']]:obj?[['Materiaal',m],['Gemaakt','Met de hand, atelier Hasselt'],['Levering','Zorgvuldig verpakt en verzekerd']]:[['Techniek',m.split(',')[0]],['Jaar',(m.match(/\d{4}/)||['—'])[0]],['Bij aankoop','Gesigneerd, met certificaat van echtheid'],['Levering','Verzekerd transport']];
+$('pspec').innerHTML=sp.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+$('ptrust').innerHTML=(ed?['Gesigneerd','Beperkte oplage','Verzekerde levering']:jew?['Handgemaakt','Verzekerde levering','Onderhoud in het atelier']:obj?['Handgemaakt','Uniek stuk','Verzekerde levering']:['Uniek werk','Certificaat van echtheid','Verzekerd transport']).map(x=>`<span>${x}</span>`).join('');
+const rel=ALL.map((x,i)=>[x,i]).filter(([x,i])=>x[7]===k&&i!==cur).slice(0,3);
+$('prel').innerHTML=rel.map(([x,i])=>`<button data-i="${i}"><img src="img/${esc(x[1])}.jpg" alt="">${esc(x[2])}</button>`).join('');
+$('prel').closest('.rel').style.display=rel.length?'':'none';
+const sold=SOLD.includes(id),canBuy=(id in PAY)&&!sold;$('pbuy').style.display=canBuy?'':'none';$('pbuy').href=PAY[id]||'#';
+$('pask').style.display=sold?'none':'';$('pp').textContent=sold?'Verkocht':eur(p);
+$('pnote').textContent=canBuy?(PAY[id]?'Veilig betalen met Bancontact of kaart. Je wordt doorgestuurd naar de betaalpagina.':'Online kopen is binnenkort mogelijk. Vraag intussen een afspraak aan.'):'';
+lb.scrollTop=0};
+$('pbuy').addEventListener('click',e=>{if(!PAY[ALL[cur][0]])e.preventDefault()});
+$('prel').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(!c||lb.contains(c))return;show(BY[c.dataset.id]);if(!lb.open){try{lb.showModal()}catch(_){lb.setAttribute('open','')}}});
+$('lbx').addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+$('pprev').addEventListener('click',()=>show(cur-1));$('pnext').addEventListener('click',()=>show(cur+1));
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+$('pask').addEventListener('click',()=>{$('s').value=ALL[cur][2];lb.close();document.getElementById('contact').scrollIntoView({behavior:RM?'auto':'smooth'})});
+// form
+const f=$('f'),ok=$('ok');
+f.addEventListener('submit',e=>{e.preventDefault();const n=$('n').value.trim(),m=$('e').value.trim();ok.style.display='block';
+if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.textContent='Vul uw naam en een geldig e-mailadres in.';return}
+ok.textContent='Dank u, '+n+'. Dit is een voorbeeldformulier: op de echte site komt uw aanvraag rechtstreeks bij het atelier terecht.';f.reset()});
+}
+</script>
+</body>
+</html>
