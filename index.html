@@ -43,6 +43,27 @@ header.dark{background:rgba(22,21,20,.88);color:var(--dink);border-color:var(--d
 .nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 @media(max-width:600px){.nav{padding-block:8px;row-gap:0}.nav ul{gap:20px;overflow-x:auto;width:100%;scrollbar-width:none}.nav ul::-webkit-scrollbar{display:none}header{background:rgba(251,250,247,.9);backdrop-filter:blur(14px)}}
 </style>
+<style>
+#curtain{position:fixed;inset:0;z-index:60;background:var(--bg2);pointer-events:none;animation:curOut 1s .95s cubic-bezier(.7,0,.2,1) forwards}
+#curtain i{position:absolute;left:50%;top:50%;width:1px;height:46vh;background:var(--gold2);transform:translate(-50%,-50%) rotate(14deg) scaleY(0);animation:curLine .8s .1s cubic-bezier(.2,.7,.1,1) forwards}
+#curtain b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:300 clamp(26px,3vw,36px) Cormorant,serif;letter-spacing:.3em;color:var(--ink);opacity:0;animation:fade .6s .35s forwards;padding-left:.3em}
+@keyframes curOut{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+@keyframes curLine{to{transform:translate(-50%,-50%) rotate(14deg) scaleY(1)}}
+.js .bigmark,.js .hero p,.js .hero .cta,.js .stage button{animation-delay:1.25s!important}
+.js .bigmark i{animation-delay:1.75s}
+#cur{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid var(--gold2);border-radius:50%;pointer-events:none;z-index:70;display:grid;place-items:center;transition:width .35s,height .35s,margin .35s,background .35s,opacity .3s;opacity:0}
+#cur span{font-size:11px;letter-spacing:.08em;color:var(--ink);opacity:0;transition:opacity .25s}
+#cur.on{opacity:1}#cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:rgba(251,250,247,.78);backdrop-filter:blur(4px)}#cur.big span{opacity:1}
+.js .card.rv .ph{clip-path:inset(14% 10% 14% 10%);transition:clip-path 1.3s cubic-bezier(.2,.7,.1,1)}
+.js .card.rv .ph img{transform:scale(1.18);transition:transform 1.8s cubic-bezier(.2,.7,.1,1)}
+.js .card.rv.in .ph{clip-path:inset(0)}.js .card.rv.in .ph img{transform:none}
+.js .card.rv.in:hover .ph img{transform:scale(1.06)}
+.card .ph .lite{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--lx,50%) var(--ly,30%),rgba(255,248,230,.55),transparent 45%);mix-blend-mode:soft-light;opacity:0;transition:opacity .5s;z-index:1}
+.card:hover .ph .lite{opacity:1}
+@media (prefers-reduced-motion:reduce){#curtain,#cur{display:none}.js .card.rv .ph{clip-path:none}.js .card.rv .ph img{transform:none}}
+</style>
+<div id="curtain" aria-hidden="true"><i></i><b>STUDIO PAUW</b></div>
+<div id="cur" aria-hidden="true"><span>Bekijk</span></div>
 <div id="bar" aria-hidden="true"></div>
 <header id="hd"><nav class="nav" aria-label="Hoofdmenu">
 <ul><li><a href="#juwelen">Juwelen</a></li><li><a href="#objecten">Objecten</a></li><li><a href="#edities">Edities</a></li><li><a href="#kunst">Kunst</a></li><li><a href="#over">Atelier</a></li><li><a href="#contact">Afspraak</a></li></ul>
@@ -184,6 +205,23 @@ header.dark{background:rgba(22,21,20,.88);color:var(--dink);border-color:var(--d
 .feat .t{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:clamp(30px,5vw,64px)}
 .feat blockquote{margin:0;font:300 italic clamp(34px,5vw,64px)/1.05 Cormorant,serif;max-width:16ch}
 .feat cite{display:block;margin-top:16px;font:400 14px "Hanken Grotesk";font-style:normal;color:var(--gold2)}
+#walk{position:relative;height:calc(var(--n,7) * 85svh + 100svh);margin-top:30px}
+.wstage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--wall,#e4ded3);transition:background 1.2s ease}
+.wstage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 50% -5%,rgba(255,250,238,.75),transparent 70%);pointer-events:none;z-index:1}
+.wstage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16svh;background:linear-gradient(rgba(60,50,35,0),rgba(60,50,35,.12));border-top:1px solid rgba(60,50,35,.08);pointer-events:none}
+.room{position:absolute;inset:0;display:grid;place-items:center;border:0;background:none;padding:88px 0 7svh;margin:0;cursor:pointer;opacity:0;pointer-events:none;font:inherit;color:var(--ink);will-change:transform,opacity;z-index:2}
+.room.on{pointer-events:auto}
+.room .art{display:block;width:min(46vw,54svh);aspect-ratio:4/5;background:#faf8f3;padding:clamp(12px,1.8vw,26px);box-shadow:0 60px 90px -50px rgba(50,38,20,.65),0 1px 0 rgba(0,0,0,.05);position:relative}
+.room .art img{width:100%;height:100%;object-fit:cover}
+.room .art::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--lx,50%) var(--ly,20%),rgba(255,250,235,.35),transparent 50%);pointer-events:none}
+.room .cartel{position:absolute;left:max(5vw,18px);bottom:max(7svh,40px);text-align:left;background:#fbfaf7;padding:16px 20px;max-width:min(320px,80vw);box-shadow:0 10px 30px -18px rgba(0,0,0,.4)}
+.room .cartel b{display:block;font:400 italic 26px/1.1 Cormorant,serif}
+.room .cartel span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.room .cartel em{display:block;font-style:normal;font-size:13px;color:var(--gold);margin-top:10px}
+.wtop{position:absolute;right:max(5vw,18px);top:calc(84px + 2svh);z-index:3;display:flex;align-items:center;gap:14px;font-size:13px;color:var(--mute)}
+.wbar{width:120px;height:1px;background:var(--dline);position:relative}.wbar i{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+@media(max-width:700px){.room{padding-bottom:22svh}.room .art{width:min(74vw,46svh)}.room .cartel{bottom:max(5svh,24px)}.wbar{width:70px}}
+.rmw #walk{height:auto}.rmw .wstage{position:static;height:auto;padding:20px 0}.rmw .room{position:relative;width:100%;opacity:1;height:auto;padding:40px 0 140px;pointer-events:auto}.rmw .wtop{display:none}
 .hs-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:28px}
 .hs-btn{display:flex;gap:10px}
 .hs-btn button{width:52px;height:52px;border-radius:50%;border:1px solid var(--dline);background:var(--dk2);color:var(--dink);font-size:19px;cursor:pointer;transition:border-color .3s,color .3s}
@@ -218,9 +256,8 @@ header.dark{background:rgba(22,21,20,.88);color:var(--dink);border-color:var(--d
 <div class="head rv"><h2><span class="num">De galerie — Kunstwerken</span>Van object<br>naar <em>landschap</em></h2><p>Sculptuur, grafiek, tekening en ruimtelijk werk: de vrije praktijk van Veerle De Pauw, rond lijn, plooi en herhaling.</p></div>
 </div></div>
 <button class="feat" data-id="drawn" aria-label="Bekijk Drawn Through Time"><img data-px=".15" loading="lazy" src="img/sculpt-concrete.jpg" alt=""><span class="t rv"><blockquote>Een lijn die geen grens is, maar een verschuiving.</blockquote><cite>Drawn Through Time — bekijk het werk</cite></span></button>
-<div class="wrap" style="padding-inline:max(5vw,18px)"><div class="hs-top rv"><p class="sub" style="margin:0;flex:1">Sculptuur, grafiek &amp; installatie</p><div class="hs-btn"><button id="pv" aria-label="Vorige werk">←</button><button id="nx" aria-label="Volgende werk">→</button></div></div></div>
-<div class="hs" id="hs" data-g="werk" tabindex="0" aria-label="Galerij kunstwerken"></div>
-<div style="height:clamp(60px,8vw,110px)"></div>
+<div class="wrap" style="padding-inline:max(5vw,18px)"><p class="sub rv" style="margin:0">De wandeling — scroll door de zaal</p></div>
+<div id="walk" aria-label="Wandeling door de kunstwerken"><div class="wstage" id="wstage"><div class="wtop"><span id="wcount"></span><span class="wbar"><i id="wprog"></i></span></div></div></div>
 </section>
 
 <style>
@@ -386,7 +423,13 @@ const TY={p20:'ring',pli:'ring',ligne:'ring',drape:'ring',lune:'oor',hexa:'oor'}
 const card=([id,f,t,m,p,,c=''])=>`<button class="card rv ${c}" data-id="${id}" data-type="${TY[id]||''}"><div class="ph">${SOLD.includes(id)?'<span class="sold">Verkocht</span>':''}<img loading="lazy" decoding="async" src="img/${esc(f)}.jpg" alt="${esc(t)}"></div><div class="row"><b>${esc(t)}</b></div><span class="m">${esc(m)}${(id in PAY)?' · <span class="ol">Online te koop</span>':''}</span></button>`;
 const fill=(sel,list)=>document.querySelector(`[data-g="${sel}"]`).innerHTML=list.map(card).join('');
 const av=x=>!SOLD.includes(x[0]);
-fill('juwelen',J.slice(0,5).filter(av));fill('objecten',P.filter(av));fill('edities',E);fill('werk',W.filter(av));
+fill('juwelen',J.slice(0,5).filter(av));fill('objecten',P.filter(av));fill('edities',E);
+const WT=['#e6e0d6','#dfe2e1','#e4ddd2','#dfe3da','#e8ddd8','#e7dfe1','#ddd9d2'];
+const WW=W.filter(av),wst=document.getElementById('wstage'),walk=document.getElementById('walk');
+walk.style.setProperty('--n',WW.length);
+wst.insertAdjacentHTML('beforeend',WW.map(([id,f,t,m],i)=>`<button class="room" data-id="${id}" data-i="${i}"><span class="art"><img loading="lazy" decoding="async" src="img/${esc(f)}.jpg" alt="${esc(t)}"></span><span class="cartel"><b>${esc(t)}</b><span>${esc(m)} · Veerle De Pauw</span><em>Bekijk het werk →</em></span></button>`).join(''));
+const rooms=[...wst.querySelectorAll('.room')];
+if(RM)document.documentElement.classList.add('rmw');
 const arch=[...J,...P,...W].filter(x=>!av(x)).map(x=>[...x.slice(0,6),'w2']);
 if(arch.length){fill('archief',arch);document.getElementById('archief').hidden=false}
 document.getElementById('overcard').innerHTML=card(J[5]);
@@ -405,16 +448,26 @@ let mx=0,my=0,tick=false;
 const frame=()=>{tick=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
 const g=gal.getBoundingClientRect(),hh=hd.offsetHeight,inG=g.top<hh+20&&g.bottom>hh;hd.classList.toggle('solid',y>30);bar.style.transform=`scaleX(${h>0?y/h:0})`;
 if(RM)return;
+{const r=walk.getBoundingClientRect(),span=r.height-innerHeight,pr=Math.min(Math.max(-r.top/span,0),1),pp=pr*(rooms.length-1)+(r.top>0?-Math.min(r.top/innerHeight,1)*.6:0);
+let near=0;rooms.forEach((el,i)=>{const d=pp-i,a=Math.abs(d);if(a<Math.abs(pp-near))near=i;
+const sc=d<0?Math.max(.62,1+d*.28):1+d*.9,o=Math.max(0,1-a*(d<0?1.5:2.2)),yy=d<0?-d*60:0;
+el.style.opacity=o.toFixed(3);el.style.transform=`translate3d(0,${yy}px,0) scale(${sc.toFixed(4)})`;el.classList.toggle('on',a<.5)});
+wst.style.setProperty('--wall',WT.at(near%WT.length));document.getElementById('wcount').textContent=`Werk ${near+1} van ${rooms.length}`;document.getElementById('wprog').style.transform=`scaleX(${pr})`}
 for(const im of px){const r=im.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)im.style.transform=`translate3d(0,${(r.top+r.height/2-innerHeight/2)*-im.dataset.px}px,0)`}
 if(y<innerHeight)for(const f of st){const d=+f.dataset.d;f.style.transform=`translate3d(${mx*d}px,${my*d-y*d*.012}px,0)`}};
 const req=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
 addEventListener('scroll',req,{passive:true});frame();
 if(fine&&!RM){addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(scrollY<innerHeight)req()},{passive:true});
 document.querySelectorAll('.grid .card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')})}
-// gallery
-const hs=document.getElementById('hs');const step=d=>{const c=hs.querySelector('.card');hs.scrollBy({left:d*(c.offsetWidth+24),behavior:RM?'auto':'smooth'})};
-document.getElementById('pv').addEventListener('click',()=>step(-1));document.getElementById('nx').addEventListener('click',()=>step(1));
-hs.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+// curtain fallback
+setTimeout(()=>{const c=document.getElementById('curtain');if(c)c.remove()},2600);
+// cursor + vitrine light
+if(fine&&!RM){const cu=document.getElementById('cur');let cx=-99,cy=-99,tx=-99,ty=-99;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cu.classList.add('on');cu.classList.toggle('big',!!e.target.closest('[data-id]'));
+const ph=e.target.closest('.ph,.art');if(ph){const r=ph.getBoundingClientRect();ph.style.setProperty('--lx',((e.clientX-r.left)/r.width*100)+'%');ph.style.setProperty('--ly',((e.clientY-r.top)/r.height*100)+'%')}},{passive:true});
+document.addEventListener('pointerleave',()=>cu.classList.remove('on'));
+const mv=()=>{cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cu.style.transform=`translate3d(${cx}px,${cy}px,0)`;requestAnimationFrame(mv)};mv();
+document.querySelectorAll('.card .ph').forEach(ph=>ph.insertAdjacentHTML('afterbegin','<i class="lite"></i>'))}
 // filter
 const jg=document.querySelector('[data-g="juwelen"]');
 document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.f;
