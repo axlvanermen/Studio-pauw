@@ -13,8 +13,8 @@
 <body>
 <header class="top"><div class="w g12">
 <a class="logo" href="index.html" aria-label="Studio Pauw, startpagina">Pau<i></i>w</a>
-<nav aria-label="Hoofdmenu"><a class="lab ul" href="collectie.html">Collectie</a><a class="lab ul" href="atelier.html">Atelier</a><a class="lab ul" href="contact.html">Contact</a></nav>
-<div class="rt"><span class="lab" id="clock">Hasselt</span><button class="lab" id="mb" aria-expanded="false" aria-controls="mm">Menu</button></div>
+<nav aria-label="Hoofdmenu"><a class="lab ul" href="collectie.html">Collectie</a><a class="lab ul" href="atelier.html">Atelier</a></nav>
+<div class="rt"><span class="lab" id="clock">Hasselt</span><a class="chip fill" href="contact.html">Afspraak</a><button class="chip" id="mb" aria-expanded="false" aria-controls="mm">Menu</button></div>
 </div></header>
 <div id="mm"><a href="index.html">Start</a><a href="collectie.html">Collectie</a><a href="atelier.html">Atelier</a><a href="contact.html">Contact</a></div>
 <main>
@@ -25,26 +25,26 @@
 </div></section>
 
 <section class="sel"><div class="w">
-<div class="g12 head"><span class="lab b">Selectie</span><a class="lab ul" href="collectie.html">Bekijk alle stukken</a></div>
+<div class="g12 head"><span class="lab b">Selectie</span><a class="chip" href="collectie.html">Bekijk alle stukken</a></div>
 <div class="g12 row" id="sel"></div>
 </div></section>
 
 <section class="say2"><div class="w g12"><p class="mid">Alles met de hand. Alles één keer. Wat verkocht is, komt niet terug.</p></div></section>
 
-<section class="bleed"><div class="w"><a href="atelier.html" class="work"><div class="ph"><img src="img/workbench.jpg" alt="De werkbank in het atelier" loading="lazy"></div><div class="cap"><span class="lab b">Atelier, Hasselt</span><span class="lab ul">Over het atelier</span></div></a></div></section>
+<section class="bleed"><div class="w"><a href="atelier.html" class="work"><div class="ph"><img src="img/workbench.jpg" alt="De werkbank in het atelier" loading="lazy"></div><div class="cap"><span class="lab b">Atelier, Hasselt</span><span class="chip">Over het atelier</span></div></a></div></section>
 
 <section class="index"><div class="w"><span class="lab b">Collectie</span><nav aria-label="Afdelingen" id="idx"></nav></div></section>
 <section class="sec"><div class="w g12 reach"><span class="lab b">Contact</span>
-<div class="links"><a href="contact.html">Afspraak</a><a href="https://www.instagram.com/studio_pauw">Instagram</a><a href="mailto:info@studiopauw.be">E-mail</a></div></div></section>
+<div class="links"><a href="contact.html"><span class="arr">Afspraak</span></a><a href="https://www.instagram.com/studio_pauw"><span class="arr">Instagram</span></a><a href="mailto:info@studiopauw.be"><span class="arr">E-mail</span></a></div></div></section>
 </main>
 <footer><div class="w g12"><span class="lab">Studio Pauw, Hasselt '26. Voorbeeldsite: prijzen en teksten zijn voorbeelden</span><span class="lab">Alle rechten voorbehouden</span></div></footer>
-<dialog id="lb" aria-label="Detail"><button class="lab x ul" id="lbx">Sluiten</button>
+<dialog id="lb" aria-label="Detail"><button class="chip x" id="lbx">Sluiten</button>
 <div class="pd"><div class="im"><img id="pi" alt=""></div>
 <div class="tx"><span class="lab b" id="pk"></span><h3 id="pt"></h3><span class="lab" id="pm" style="color:var(--grey)"></span>
 <div class="price"><span id="pp"></span><small id="pa"></small></div>
 <p class="ds" id="pdsc"></p>
 <dl class="spec" id="pspec"></dl>
-<div class="acts"><a class="btn buy" id="pbuy" href="#" target="_blank" rel="noopener">Online kopen</a><button class="btn ln" id="pask">Afspraak voor dit stuk</button><div class="nav2"><button class="lab ul" id="pprev">Vorige</button><button class="lab ul" id="pnext">Volgende</button></div></div>
+<div class="acts"><a class="btn buy" id="pbuy" href="#" target="_blank" rel="noopener">Online kopen</a><button class="btn ln" id="pask">Afspraak voor dit stuk</button><div class="nav2"><button class="chip" id="pprev">Vorige</button><button class="chip" id="pnext">Volgende</button></div></div>
 <p class="paynote" id="pnote"></p>
 <p id="ptrust"></p>
 <div class="rel"><span class="lab b">Ook in deze afdeling</span><div id="prel"></div></div>
@@ -54,7 +54,7 @@
 const pickIds=['p20','lune','sp-blauw'];const W0=live(W)[0];
 const picks=[...pickIds.map(i=>ALL.find(x=>x[0]===i)).filter(x=>x&&!SOLD.includes(x[0]))];if(W0)picks.push(W0);
 $('sel').innerHTML=picks.map((x,i)=>card(x,'',i===0?'color':'')).join('');
-$('idx').innerHTML=[['Juwelen',J],['Objecten',P],['Edities',E],['Kunstwerken',W]].map(([t,a])=>{const n=live(a).length;return n?`<a href="collectie.html?f=${KEY[t]}"><span class="mid">${t}</span><span class="lab">${String(n).padStart(2,'0')} ${n===1?'stuk':'stukken'}</span></a>`:''}).join('');
+$('idx').innerHTML=[['Juwelen',J],['Objecten',P],['Edities',E],['Kunstwerken',W]].map(([t,a])=>{const n=live(a).length;return n?`<a href="collectie.html?f=${KEY[t]}"><span class="mid arr">${t}</span><span class="lab">${String(n).padStart(2,'0')} ${n===1?'stuk':'stukken'}</span></a>`:''}).join('');
 fadeIn();
 </script>
 </body>

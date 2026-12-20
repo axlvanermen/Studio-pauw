@@ -13,8 +13,8 @@
 <body>
 <header class="top"><div class="w g12">
 <a class="logo" href="index.html" aria-label="Studio Pauw, startpagina">Pau<i></i>w</a>
-<nav aria-label="Hoofdmenu"><a class="lab ul" href="collectie.html" aria-current="true">Collectie</a><a class="lab ul" href="atelier.html">Atelier</a><a class="lab ul" href="contact.html">Contact</a></nav>
-<div class="rt"><span class="lab" id="clock">Hasselt</span><button class="lab" id="mb" aria-expanded="false" aria-controls="mm">Menu</button></div>
+<nav aria-label="Hoofdmenu"><a class="lab ul" href="collectie.html" aria-current="true">Collectie</a><a class="lab ul" href="atelier.html">Atelier</a></nav>
+<div class="rt"><span class="lab" id="clock">Hasselt</span><a class="chip fill" href="contact.html">Afspraak</a><button class="chip" id="mb" aria-expanded="false" aria-controls="mm">Menu</button></div>
 </div></header>
 <div id="mm"><a href="index.html">Start</a><a href="collectie.html">Collectie</a><a href="atelier.html">Atelier</a><a href="contact.html">Contact</a></div>
 <main>
@@ -29,13 +29,13 @@
 </div></section>
 </main>
 <footer><div class="w g12"><span class="lab">Studio Pauw, Hasselt '26. Voorbeeldsite: prijzen en teksten zijn voorbeelden</span><span class="lab">Alle rechten voorbehouden</span></div></footer>
-<dialog id="lb" aria-label="Detail"><button class="lab x ul" id="lbx">Sluiten</button>
+<dialog id="lb" aria-label="Detail"><button class="chip x" id="lbx">Sluiten</button>
 <div class="pd"><div class="im"><img id="pi" alt=""></div>
 <div class="tx"><span class="lab b" id="pk"></span><h3 id="pt"></h3><span class="lab" id="pm" style="color:var(--grey)"></span>
 <div class="price"><span id="pp"></span><small id="pa"></small></div>
 <p class="ds" id="pdsc"></p>
 <dl class="spec" id="pspec"></dl>
-<div class="acts"><a class="btn buy" id="pbuy" href="#" target="_blank" rel="noopener">Online kopen</a><button class="btn ln" id="pask">Afspraak voor dit stuk</button><div class="nav2"><button class="lab ul" id="pprev">Vorige</button><button class="lab ul" id="pnext">Volgende</button></div></div>
+<div class="acts"><a class="btn buy" id="pbuy" href="#" target="_blank" rel="noopener">Online kopen</a><button class="btn ln" id="pask">Afspraak voor dit stuk</button><div class="nav2"><button class="chip" id="pprev">Vorige</button><button class="chip" id="pnext">Volgende</button></div></div>
 <p class="paynote" id="pnote"></p>
 <p id="ptrust"></p>
 <div class="rel"><span class="lab b">Ook in deze afdeling</span><div id="prel"></div></div>
@@ -46,7 +46,7 @@ const ratios=['4/5','4/5','4/5','5/4','4/5','1/1'];
 const items=live(ALL);
 $('all').innerHTML=items.map((x,i)=>card(x,ratios[i%6])).join('');
 const T=[['','Alles',items.length],...['Juwelen','Objecten','Edities','Kunstwerken'].map(t=>[KEY[t],t,items.filter(x=>x[7]===t).length]).filter(x=>x[2])];
-$('tabs').innerHTML=T.map(([k,t,n])=>`<button class="lab ul" aria-pressed="false" data-f="${k}">${t}<span class="n">${String(n).padStart(2,'0')}</span></button>`).join('');
+$('tabs').innerHTML=T.map(([k,t,n])=>`<button class="chip" aria-pressed="false" data-f="${k}">${t}<span class="n">${String(n).padStart(2,'0')}</span></button>`).join('');
 const setF=k=>{document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));
  document.querySelectorAll('#all .work').forEach(w=>w.classList.toggle('hide',!!k&&w.dataset.k!==k));
  history.replaceState(null,'',k?'?f='+k:location.pathname)};

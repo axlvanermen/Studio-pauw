@@ -215,3 +215,23 @@ dialog #prel button:hover img{filter:none}
 
 .spec2{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin:28px 0 0;font-size:13px}.spec2 dd{margin:0}
 @media(max-width:860px){.ctl{grid-column:1/-1!important;margin-bottom:30px}}
+
+/* duidelijk verschil: labels zijn grijs, knoppen hebben een kader, grote links een pijltje */
+.lab.b{color:var(--grey)}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px;border:1px solid var(--ink);font-size:11px;letter-spacing:.02em;text-transform:uppercase;line-height:1;background:transparent;color:var(--ink);transition:background .2s,color .2s;white-space:nowrap;cursor:pointer}
+.chip:hover,.chip[aria-pressed="true"],.chip.fill{background:var(--ink);color:var(--bg)}
+.chip.fill:hover{background:transparent;color:var(--ink)}
+.chip .n{opacity:.6}
+.top nav a{font-weight:500}
+.arr::after{content:"\2197";display:inline-block;font-size:.42em;font-weight:500;vertical-align:top;margin-left:.15em;transform:translateY(.15em);transition:transform .25s}
+a:hover .arr::after,.arr:hover::after{transform:translate(.08em,.05em)}
+.work{cursor:pointer}
+.work .ph::after{content:"Bekijk";position:absolute;right:10px;bottom:10px;font-size:10px;letter-spacing:.02em;text-transform:uppercase;background:var(--bg);color:var(--ink);padding:5px 8px;opacity:0;transition:opacity .25s}
+.work:hover .ph::after{opacity:1}
+@media(hover:none){.work .ph::after{opacity:1}}
+a.work .ph::after{content:"Open"}
+.tabs{gap:8px}
+dialog .nav2{gap:8px}
+.spec2 a,.copy a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#mb{display:none}@media(max-width:860px){#mb{display:inline-flex}}
+.top .rt{align-items:center}
