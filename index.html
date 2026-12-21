@@ -52,7 +52,7 @@
 const pickIds=['p20','lune','sp-blauw'];const W0=live(W)[0];
 const picks=[...pickIds.map(i=>ALL.find(x=>x[0]===i)).filter(x=>x&&!SOLD.includes(x[0]))];if(W0)picks.push(ALL.find(x=>x[0]===W0[0]));
 // redactionele spreads: elke foto krijgt een eigen 'pagina' met titel over het beeld
-const RAT=['4/5','5/4','3/4','21/9'];
+const RAT=['4/5','5/4','3/4','16/10'];
 $('spreads').innerHTML=picks.map((x,i)=>{const [id,f,t,m,,d]=x;const v=i%4;
  return`<article class="spread v${v}"><div class="w g12">
  <button class="work sp-img${i===0?' color':''}" data-id="${id}" style="--r:${RAT[v]}"><div class="ph${i===0?' color':''}"><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy" decoding="async"><span class="see" aria-hidden="true"><span>Bekijk</span></span></div></button>

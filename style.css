@@ -393,3 +393,14 @@ dialog .nav2{gap:22px}
 .work:hover .ph .see span,.work:focus-visible .ph .see span{transform:none}
 .work:hover .ph::before,.work:focus-visible .ph::before{opacity:1}
 @media(hover:none){.work .ph .see{display:none}.work .ph::before{display:none}}
+/* 'Bekijk' altijd aan de andere kant dan de uitleg */
+.v0 .ph .see{left:auto;right:14px;text-align:right}
+.v1 .ph .see,.v2 .ph .see{left:14px;right:auto}
+/* Apogee Morphogenesis: foto links tot de rand, uitleg ernaast, 'Bekijk' rechtsboven, naam linksonder */
+.v3 .sp-img{grid-column:1/10;grid-row:1;margin:0 0 0 calc(-1 * var(--pad))}
+.v3 .sp-img .ph{max-width:none}
+.v3 .sp-t{grid-column:1/9;grid-row:1;align-self:end;margin-bottom:3vh}
+.v3 .sp-meta{grid-column:10/13;grid-row:1;align-self:end;margin-top:0}
+.v3 .sp-n{grid-column:12/13;grid-row:1;align-self:start;justify-self:end;margin-top:0}
+.v3 .ph .see{top:12px;bottom:auto;left:auto;right:14px}
+@media(max-width:860px){.v3 .ph .see{top:10px}}
