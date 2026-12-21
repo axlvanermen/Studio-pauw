@@ -447,3 +447,16 @@ dialog .pd:focus{outline:0}
  .v3 .sp-img{margin-bottom:0}
 }
 @media(max-width:860px){.sp-t{font-size:clamp(36px,10.5vw,72px)!important;overflow-wrap:anywhere}}
+/* logo in de stijl van de site: zelfde vette, strakke letter, gouden streep blijft */
+.logo{font-family:var(--f)!important;font-weight:600!important;text-transform:uppercase;letter-spacing:-.045em;line-height:.85;font-size:24px;align-items:flex-end}
+.logo i{width:.5em}
+.logo i::before{width:2px;top:-12%;bottom:-12%;transform:rotate(20deg)}
+.top .logo{font-size:24px}
+@media(max-width:860px){.top .logo{font-size:22px}}
+/* echt logo van Studio Pauw */
+.logo-img{grid-column:1/4;justify-self:start;display:block;line-height:0}
+.logo-img img{height:44px;width:auto;opacity:1}
+.top .g12{height:64px}
+html{scroll-padding-top:72px}
+@media(max-width:860px){.logo-img{grid-column:1/7}.logo-img img{height:40px}}
+.logo-img img{height:52px}@media(max-width:860px){.logo-img img{height:46px}}
