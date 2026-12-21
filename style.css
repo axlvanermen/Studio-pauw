@@ -422,3 +422,28 @@ dialog .nav2{gap:22px}
  .spread.v0{padding:18px 0 36px}.spread.v1{padding:44px 0 20px}.spread.v2{padding:28px 0 52px}.spread.v3{padding:16px 0 34px}
  .say2{padding:64px 0 44px}.index{padding-top:56px}
 }
+/* Sluiten: geen rand, gewoon onderlijnd */
+dialog .x,dialog .x:focus,dialog .x:focus-visible{outline:0;border:0;box-shadow:none;background:transparent}
+dialog .x:focus-visible{text-decoration-thickness:3px}
+dialog .pd:focus{outline:0}
+
+/* namen: of half op de foto, of er helemaal naast */
+/* Ring P-20: half over de foto (zijwaarts) */
+.v0 .sp-t{grid-column:1/10}
+/* Oorbellen Lune: helemaal naast de foto */
+.v1 .sp-t{grid-column:8/13;margin-top:2vh;color:var(--ink);mix-blend-mode:normal}
+/* Spiegel: helemaal boven de foto */
+.v2 .sp-img{margin-top:1.1em}
+.v2 .sp-t{color:var(--ink);mix-blend-mode:normal}
+/* Apogee: onderste regel half op de foto, half eronder */
+.v3 .sp-t{color:var(--ink);mix-blend-mode:normal;text-shadow:none;align-self:end;margin-bottom:-.46em;margin-left:0}
+.v3 .sp-img{margin-bottom:.5em}
+.v3 .sp-meta{align-self:end}
+@media(max-width:860px){
+ .sp-t{color:var(--ink)!important;mix-blend-mode:normal!important;text-shadow:none!important}
+ /* telefoon: Ring en Apogee half op de foto, Lune en Spiegel erboven */
+ .v0 .sp-t,.v3 .sp-t{margin-bottom:-.46em!important}
+ .v1 .sp-t,.v2 .sp-t{margin-bottom:.25em!important}
+ .v3 .sp-img{margin-bottom:0}
+}
+@media(max-width:860px){.sp-t{font-size:clamp(36px,10.5vw,72px)!important;overflow-wrap:anywhere}}
