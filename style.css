@@ -335,3 +335,22 @@ dialog .nav2{gap:8px}
 .v0 .sp-t{grid-column:1/10}
 .v2 .sp-img{margin-top:1em}
 @media(max-width:860px){.v2 .sp-img{margin-top:0}}
+/* 'Over het atelier' op de werkbank */
+.bl{position:relative;display:block;color:#fff;overflow:hidden}
+.bl .ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,0) 60%);pointer-events:none}
+.bl .ph img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1),filter .7s,opacity .7s}
+.bl:hover .ph img{transform:scale(1.03)}
+.bl-t{position:absolute;left:var(--pad);bottom:calc(4vh + .86em);z-index:2;display:block;overflow:hidden;font-weight:600;text-transform:uppercase;letter-spacing:-.035em;line-height:.88;font-size:clamp(46px,8.4vw,150px);padding-bottom:.04em}
+.bl-t2{bottom:4vh}
+.bl-t span{display:block;transform:translateY(110%);transition:transform 1.2s cubic-bezier(.2,.75,.2,1)}
+.bl-t2 span{transition-delay:.12s}
+.bl.in .bl-t span{transform:none}
+@media(prefers-reduced-motion:reduce){.bl-t span{transform:none;transition:none}}
+@media(max-width:860px){.bl .ph{--r:4/5}}
+/* paginatitels: groot en zwart bovenaan */
+.ptitle{padding:110px 0 clamp(36px,6vh,70px)}
+.ptitle h1{max-width:none}
+.at .copy{grid-column:1/5;font-size:clamp(15px,1.15vw,18px);line-height:1.45}
+.at .copy+.copy{grid-column:5/9}
+.at .pic{grid-column:1/-1;margin-top:clamp(36px,6vh,60px)}
+@media(max-width:860px){.at .copy,.at .copy+.copy{grid-column:1/-1}}

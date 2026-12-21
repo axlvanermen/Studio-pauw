@@ -29,7 +29,7 @@
 
 <section class="say2"><div class="w g12"><p class="mid">Alles met de hand. Alles één keer. Wat verkocht is, komt niet terug.</p></div></section>
 
-<section class="bleed"><div class="w"><a href="atelier.html" class="work"><div class="ph"><img src="img/workbench.jpg" alt="De werkbank in het atelier" loading="lazy"></div><div class="cap"><span class="lab b">Atelier, Hasselt</span><span class="chip">Over het atelier</span></div></a></div></section>
+<section class="bleed"><div class="w"><a href="atelier.html" class="bl" id="bl"><div class="ph"><img src="img/workbench.jpg" alt="" loading="lazy"></div><span class="bl-t" aria-hidden="true"><span>Over het</span></span><span class="bl-t bl-t2"><span>atelier</span></span><span class="sr">Over het atelier</span></a></div></section>
 
 <section class="index"><div class="w"><span class="lab b">Collectie</span><nav aria-label="Afdelingen" id="idx"></nav></div></section>
 <section class="sec"><div class="w g12 reach"><span class="lab b">Contact</span>
@@ -62,6 +62,8 @@ $('spreads').innerHTML=picks.map((x,i)=>{const [id,f,t,m,,d]=x;const v=i%4;
  </div></article>`}).join('');
 $('idx').innerHTML=[['Juwelen',J],['Objecten',P],['Edities',E],['Kunstwerken',W]].map(([t,a])=>{const n=live(a).length;return n?`<a href="collectie.html?f=${KEY[t]}"><span class="mid arr">${t}</span><span class="lab">${String(n).padStart(2,'0')} ${n===1?'stuk':'stukken'}</span></a>`:''}).join('');
 fadeIn();
+// 'Over het atelier' schuift van onder naar boven in beeld
+const bl=$('bl');if(RM){bl.classList.add('in')}else{new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){bl.classList.add('in');o.disconnect()}}),{threshold:.45}).observe(bl)}
 </script>
 </body>
 </html>
