@@ -270,3 +270,8 @@ dialog .nav2{gap:8px}
 .home-hero .about .copy{grid-column:1/7}
 .sel .head h2{grid-column:1/9}
 @media(max-width:860px){.home-hero .about .copy{grid-column:1/-1}}
+/* tekst links onder het portret */
+.home-hero .port{display:flex;flex-direction:column}
+.home-hero .portcap{margin-top:16px;text-align:left;font-size:clamp(15px,1.15vw,18px);line-height:1.4;max-width:34ch}
+.home-hero .g12{align-items:start}
+.home-hero h1{align-self:start;margin-top:4vh}
