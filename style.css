@@ -505,3 +505,11 @@ dialog .dt{grid-column:5/13}
 dialog .im img{width:100%;max-width:100%}
 @media(max-width:860px){dialog .dt{margin:10px 0 0;transform:translateY(.46em)}}
 dialog .im{position:relative;top:0}
+/* nooit opzij schuiven: alles blijft binnen de breedte van het scherm */
+html,body{overflow-x:hidden;max-width:100%}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+main,footer,.top{max-width:100vw}
+dialog,dialog .pd{overflow-x:hidden;max-width:100vw}
+img{max-width:100%}
+.big,.mid,.sp-t,.dt,.reach .links a,.index a .mid,.bl-t{overflow-wrap:break-word;hyphens:manual}
+input,select,textarea{font-size:16px}
