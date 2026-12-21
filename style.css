@@ -247,3 +247,12 @@ dialog .nav2{gap:8px}
 @media(min-width:861px) and (max-width:1100px){.sel .row .work:nth-child(n) .ph{--r:1/1}}
 .home-hero .about .copy{font-size:clamp(16px,1.35vw,20px);line-height:1.35;max-width:32ch}
 .home-hero .about .copy{grid-column:4/9}
+/* knoppen: licht omhoog en iets lichter bij erover hangen */
+.chip,.btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .25s,color .25s,border-color .25s,box-shadow .25s}
+.chip:hover{background:#e2e1dc;color:var(--ink);transform:translateY(-2px)}
+.chip.fill,.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chip.fill:hover,.chip[aria-pressed="true"]:hover{background:#3d3c39;color:var(--bg);border-color:#3d3c39;transform:translateY(-2px)}
+.btn:hover{opacity:1;background:#3d3c39;transform:translateY(-2px)}
+.btn.ln:hover{background:#e2e1dc;color:var(--ink)}
+.chip:active,.btn:active{transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.chip:hover,.btn:hover,.chip.fill:hover{transform:none}}
