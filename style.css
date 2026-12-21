@@ -275,3 +275,10 @@ dialog .nav2{gap:8px}
 .home-hero .portcap{margin-top:16px;text-align:left;font-size:clamp(15px,1.15vw,18px);line-height:1.4;max-width:34ch}
 .home-hero .g12{align-items:start}
 .home-hero h1{align-self:start;margin-top:4vh}
+/* een werk past altijd in één keer op het scherm: nooit hoger dan het venster */
+.sel .row .work{--r:4/5}
+.list.art .work{--r:5/4}
+.home-hero .port{--r:4/5}
+.work .ph,.work .cap{max-width:calc((100vh - 160px) * (var(--r,4/3)))}
+@supports (height:100svh){.work .ph,.work .cap{max-width:calc((100svh - 160px) * (var(--r,4/3)))}}
+.home-hero .port .ph,.home-hero .portcap{max-width:calc((100svh - 220px) * (4/5))}
