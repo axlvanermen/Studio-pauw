@@ -55,7 +55,7 @@ const picks=[...pickIds.map(i=>ALL.find(x=>x[0]===i)).filter(x=>x&&!SOLD.include
 const RAT=['4/5','5/4','3/4','21/9'];
 $('spreads').innerHTML=picks.map((x,i)=>{const [id,f,t,m,,d]=x;const v=i%4;
  return`<article class="spread v${v}"><div class="w g12">
- <button class="work sp-img${i===0?' color':''}" data-id="${id}" style="--r:${RAT[v]}"><div class="ph${i===0?' color':''}"><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy" decoding="async"></div></button>
+ <button class="work sp-img${i===0?' color':''}" data-id="${id}" style="--r:${RAT[v]}"><div class="ph${i===0?' color':''}"><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy" decoding="async"><span class="see" aria-hidden="true"><span>Bekijk</span></span></div></button>
  <h3 class="sp-t">${esc(t)}</h3>
  <div class="sp-meta"><span class="lab">${esc(x[7])}, ${esc(m.split(',')[0])}</span><p class="copy">${esc(d)}</p><button class="chip" data-id="${id}">Bekijk dit stuk</button></div>
  <span class="lab sp-n">${String(i+1).padStart(2,'0')} / ${String(picks.length).padStart(2,'0')}</span>

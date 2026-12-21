@@ -36,7 +36,7 @@ const TY={p20:'ring',pli:'ring',ligne:'ring',drape:'ring',lune:'oor',hexa:'oor'}
 const $=id=>document.getElementById(id);
 const live=a=>a.filter(x=>!SOLD.includes(x[0]));
 const KEY={Juwelen:'juwelen',Objecten:'objecten',Edities:'edities',Kunstwerken:'kunstwerken'};
-const card=(x,r,cls='')=>{const [id,f,t,m]=x;return`<button class="work ${cls}" data-id="${id}" data-k="${KEY[x[7]]||''}"${r?` style="--r:${r}"`:''}><div class="ph${cls.includes('color')?' color':''}"><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy" decoding="async"></div><div class="cap"><span class="lab b">${esc(t)}</span><span class="lab">${esc(m.split(',')[0])}</span></div></button>`};
+const card=(x,r,cls='')=>{const [id,f,t,m]=x;return`<button class="work ${cls}" data-id="${id}" data-k="${KEY[x[7]]||''}"${r?` style="--r:${r}"`:''}><div class="ph${cls.includes('color')?' color':''}"><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy" decoding="async"><span class="see" aria-hidden="true"><span>Bekijk</span></span></div><div class="cap"><span class="lab b">${esc(t)}</span><span class="lab">${esc(m.split(',')[0])}</span></div></button>`};
 const fadeIn=()=>document.querySelectorAll('.ph img:not(.ld)').forEach(im=>{const on=()=>im.classList.add('ld');im.complete&&im.naturalWidth?on():im.addEventListener('load',on,{once:true});im.addEventListener('error',on,{once:true})});
 // klok en menu
 const ck=$('clock');if(ck){const tick=()=>{ck.textContent='Hasselt '+new Intl.DateTimeFormat('nl-BE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Brussels'}).format(new Date())};tick();setInterval(tick,20000)}
