@@ -354,3 +354,11 @@ dialog .nav2{gap:8px}
 .at .copy+.copy{grid-column:5/9}
 .at .pic{grid-column:1/-1;margin-top:clamp(36px,6vh,60px)}
 @media(max-width:860px){.at .copy,.at .copy+.copy{grid-column:1/-1}}
+/* tekst bij de stukken iets groter */
+.sp-meta{gap:16px}
+.sp-meta .lab{font-size:13px}
+.sp-meta .copy{font-size:clamp(17px,1.45vw,22px);line-height:1.35;max-width:28ch}
+.sp-meta .chip{min-height:42px;padding:0 18px;font-size:12px}
+.v0 .sp-meta{grid-column:1/4}
+.v1 .sp-meta{grid-column:9/13}
+.v2 .sp-meta{grid-column:9/13}
