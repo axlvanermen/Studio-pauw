@@ -257,3 +257,10 @@ dialog .nav2{gap:8px}
 .chip:active,.btn:active{transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.chip:hover,.btn:hover,.chip.fill:hover{transform:none}}
 .arr::after{content:none!important}
+/* titel links */
+.sec .intro.left .lab{grid-column:1/-1;padding-top:0;margin-bottom:14px}
+.sec .intro.left h2{grid-column:1/10}
+/* contactlinks in het midden */
+.reach{justify-items:center;text-align:center}
+.reach .lab{grid-column:1/-1;margin-bottom:22px}
+.reach .links{grid-column:1/-1;align-items:center}
