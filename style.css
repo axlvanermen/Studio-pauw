@@ -282,3 +282,56 @@ dialog .nav2{gap:8px}
 .work .ph,.work .cap{max-width:calc((100vh - 160px) * (var(--r,4/3)))}
 @supports (height:100svh){.work .ph,.work .cap{max-width:calc((100svh - 160px) * (var(--r,4/3)))}}
 .home-hero .port .ph,.home-hero .portcap{max-width:calc((100svh - 220px) * (4/5))}
+
+/* ===== redactionele opmaak, zoals een tijdschrift ===== */
+.spread{padding:clamp(70px,13vh,150px) 0;position:relative}
+.spread .g12{align-items:start;position:relative}
+.sp-t{position:relative;z-index:2;font-weight:600;letter-spacing:-.04em;line-height:.88;font-size:clamp(48px,7.6vw,132px);color:#fff;mix-blend-mode:difference;pointer-events:none;text-wrap:balance}
+.sp-meta{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.sp-meta .lab{color:var(--grey)}
+.sp-meta .copy{max-width:34ch}
+.sp-n{color:var(--grey)}
+.sp-img{position:relative;z-index:1}
+/* 1: titel loopt over de foto, tekst linksonder */
+.v0 .sp-img{grid-column:6/11;grid-row:1/4}
+.v0 .sp-t{grid-column:1/9;grid-row:1;margin-top:10vh}
+.v0 .sp-meta{grid-column:1/5;grid-row:3;align-self:end}
+.v0 .sp-n{grid-column:12/13;grid-row:1;justify-self:end}
+/* 2: foto tot tegen de linkerrand, titel en tekst rechts */
+.v1 .sp-img{grid-column:1/8;grid-row:1/3;margin-left:calc(-1 * var(--pad))}
+.v1 .sp-t{grid-column:7/13;grid-row:1;margin-top:4vh}
+.v1 .sp-meta{grid-column:9/13;grid-row:2;align-self:end}
+.v1 .sp-n{grid-column:8/9;grid-row:2;align-self:end}
+/* 3: titel groot over de volle breedte, foto schuift erover */
+.v2 .sp-t{grid-column:1/13;grid-row:1;text-align:center}
+.v2 .sp-img{grid-column:5/9;grid-row:1/3;margin-top:.45em;font-size:clamp(48px,7.6vw,132px)}
+.v2 .sp-img .ph{font-size:15px}
+.v2 .sp-meta{grid-column:10/13;grid-row:2;align-self:end}
+.v2 .sp-n{grid-column:1/3;grid-row:2;align-self:end}
+/* 4: brede foto over de volle breedte, titel erin */
+.v3 .sp-img{grid-column:1/13;grid-row:1;margin:0 calc(-1 * var(--pad))}
+.v3 .sp-img .ph{max-width:none}
+.v3 .sp-t{grid-column:1/9;grid-row:1;align-self:end;margin-bottom:3vh;color:#fff;mix-blend-mode:normal;text-shadow:0 1px 30px rgba(0,0,0,.25)}
+.v3 .sp-meta{grid-column:1/5;grid-row:2;margin-top:22px}
+.v3 .sp-n{grid-column:12/13;grid-row:2;justify-self:end;margin-top:22px}
+@media(max-width:860px){
+ .spread .g12>*{grid-column:1/-1!important;grid-row:auto!important;margin-left:0!important;margin-right:0!important;margin-top:0!important}
+ .sp-t{order:1;font-size:clamp(44px,13vw,72px);margin-bottom:-.35em!important;text-align:left!important}
+ .sp-img{order:2}.sp-meta{order:3;margin-top:18px}.sp-n{order:0}
+ .v1 .sp-img,.v3 .sp-img{margin-left:calc(-1 * var(--pad))!important;margin-right:calc(-1 * var(--pad))!important}
+ .v3 .sp-t{color:#fff;mix-blend-mode:difference;text-shadow:none}
+}
+
+/* collectie als tijdschrift: verschillende groottes en verspringende posities */
+.ed{row-gap:clamp(30px,6vh,70px);align-items:start}
+.ed .work:nth-child(6n+1){grid-column:1/7}
+.ed .work:nth-child(6n+2){grid-column:8/12;margin-top:22vh}
+.ed .work:nth-child(6n+3){grid-column:3/7}
+.ed .work:nth-child(6n+4){grid-column:8/13;margin-top:12vh}
+.ed .work:nth-child(6n+5){grid-column:1/5;margin-top:-6vh}
+.ed .work:nth-child(6n+6){grid-column:6/11;margin-top:10vh}
+@media(max-width:860px){.ed .work:nth-child(n){grid-column:1/-1;margin-top:0}.ed .work:nth-child(even){grid-column:3/-1}}
+.v0 .sp-img{grid-column:4/9}
+.v0 .sp-t{grid-column:1/10}
+.v2 .sp-img{margin-top:1em}
+@media(max-width:860px){.v2 .sp-img{margin-top:0}}
