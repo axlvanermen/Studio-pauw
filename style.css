@@ -362,3 +362,4 @@ dialog .nav2{gap:8px}
 .v0 .sp-meta{grid-column:1/4}
 .v1 .sp-meta{grid-column:9/13}
 .v2 .sp-meta{grid-column:9/13}
+.sel .head h2{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
