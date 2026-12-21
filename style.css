@@ -256,3 +256,4 @@ dialog .nav2{gap:8px}
 .btn.ln:hover{background:#e2e1dc;color:var(--ink)}
 .chip:active,.btn:active{transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.chip:hover,.btn:hover,.chip.fill:hover{transform:none}}
+.arr::after{content:none!important}
