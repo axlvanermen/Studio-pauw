@@ -235,3 +235,15 @@ dialog .nav2{gap:8px}
 .spec2 a,.copy a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 #mb{display:none}@media(max-width:860px){#mb{display:inline-flex}}
 .top .rt{align-items:center}
+/* selectie: groot en strak, twee op twee */
+.sel .head{margin-bottom:clamp(28px,5vh,50px)}
+.sel .head .lab{grid-column:1/4;align-self:end;padding-bottom:.5em}
+.sel .head h2{grid-column:4/10}
+.sel .head a{grid-column:10/13;justify-self:end;align-self:end}
+.sel .row{row-gap:clamp(36px,6vh,64px);align-items:start}
+.sel .row .work:nth-child(n){grid-column:span 6;margin-top:0}
+.sel .row .work:nth-child(n) .ph{--r:4/5}
+@media(max-width:860px){.sel .head .lab,.sel .head h2,.sel .head a{grid-column:1/-1;justify-self:start}.sel .head{row-gap:14px}.sel .row .work:nth-child(n){grid-column:1/-1}}
+@media(min-width:861px) and (max-width:1100px){.sel .row .work:nth-child(n) .ph{--r:1/1}}
+.home-hero .about .copy{font-size:clamp(16px,1.35vw,20px);line-height:1.35;max-width:32ch}
+.home-hero .about .copy{grid-column:4/9}
