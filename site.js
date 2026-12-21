@@ -39,7 +39,7 @@ const KEY={Juwelen:'juwelen',Objecten:'objecten',Edities:'edities',Kunstwerken:'
 const card=(x,r,cls='')=>{const [id,f,t,m]=x;return`<button class="work ${cls}" data-id="${id}" data-k="${KEY[x[7]]||''}"><div class="ph${cls.includes('color')?' color':''}"${r?` style="--r:${r}"`:''}><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy" decoding="async"></div><div class="cap"><span class="lab b">${esc(t)}</span><span class="lab">${esc(m.split(',')[0])}</span></div></button>`};
 const fadeIn=()=>document.querySelectorAll('.ph img:not(.ld)').forEach(im=>{const on=()=>im.classList.add('ld');im.complete&&im.naturalWidth?on():im.addEventListener('load',on,{once:true});im.addEventListener('error',on,{once:true})});
 // klok en menu
-const ck=$('clock');if(ck){const tick=()=>{ck.textContent='Hasselt [ '+new Intl.DateTimeFormat('nl-BE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Brussels'}).format(new Date())+' ]'};tick();setInterval(tick,20000)}
+const ck=$('clock');if(ck){const tick=()=>{ck.textContent='Hasselt '+new Intl.DateTimeFormat('nl-BE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Brussels'}).format(new Date())};tick();setInterval(tick,20000)}
 const mb=$('mb'),mm=$('mm');if(mb){mb.addEventListener('click',()=>{const o=!mm.classList.contains('open');mm.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Sluiten':'Menu'})}
 // detail (alleen op pagina's met werken)
 const lb=$('lb');let cur=0;
