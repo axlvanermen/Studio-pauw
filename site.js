@@ -52,7 +52,7 @@ const obj=k==='Objecten',ed=k==='Edities';const sp=ed?[['Techniek','Druk op papi
 $('pspec').innerHTML=sp.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
 $('ptrust').innerHTML=(ed?['Gesigneerd','Beperkte oplage','Verzekerde levering']:jew?['Handgemaakt','Verzekerde levering','Onderhoud in het atelier']:obj?['Handgemaakt','Uniek stuk','Verzekerde levering']:['Uniek werk','Certificaat van echtheid','Verzekerd transport']).map(x=>`<span>${x}</span>`).join('');
 const rel=ALL.map((x,i)=>[x,i]).filter(([x,i])=>x[7]===k&&i!==cur).slice(0,3);
-$('prel').innerHTML=rel.map(([x,i])=>`<button data-i="${i}"><img src="img/${esc(x[1])}.jpg" alt="">${esc(x[2])}</button>`).join('');
+$('prel').innerHTML=rel.map(([x,i])=>`<button data-i="${i}" class="work"><div class="ph"><img class="ld" src="img/${esc(x[1])}.jpg" alt=""><span class="see" aria-hidden="true"><span>Bekijk</span></span></div><div class="cap"><span class="lab">${esc(x[2])}</span></div></button>`).join('');const pn=$('pnum');if(pn)pn.textContent=String(cur+1).padStart(2,'0')+' / '+String(ALL.length).padStart(2,'0');
 $('prel').closest('.rel').style.display=rel.length?'':'none';
 const sold=SOLD.includes(id),canBuy=(id in PAY)&&!sold;$('pbuy').style.display=canBuy?'':'none';$('pbuy').href=PAY[id]||'#';
 $('pask').style.display=sold?'none':'';$('pp').textContent=sold?'Verkocht':eur(p);
