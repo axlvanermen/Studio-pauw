@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Edities | Studio Pauw</title>
-<meta name="description" content="Posters, spiegels en porselein van Studio Pauw, online te koop.">
+<meta name="description" content="Posters, juwelen, objecten en kunstwerken van Studio Pauw, te koop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -46,8 +46,8 @@
 <script>
 const ratios=['4/5','3/4','1/1','5/4','3/4','4/5'];
 const items=shopItems();
-const draw=k=>{$('all').innerHTML=(k?items.filter(x=>shopType(x)===k):items).map((x,i)=>shopCard(x,ratios[i%6])).join('');fadeIn()};
-const T=[['','Alles',items.length],...['Posters','Spiegels','Porselein'].map(c=>[c,c,items.filter(x=>shopType(x)===c).length]).filter(x=>x[2])];
+const draw=k=>{$('all').innerHTML=(k?items.filter(x=>x[7]===k):items).map((x,i)=>shopCard(x,ratios[i%6])).join('');fadeIn()};
+const T=[['','Alles',items.length],...['Posters','Juwelen','Objecten','Kunstwerken'].map(c=>[c,c,items.filter(x=>x[7]===c).length]).filter(x=>x[2])];
 $('tabs').innerHTML=T.map(([k,l,n])=>`<button class="chip" aria-pressed="false" data-f="${k}">${t(l)}<span class="n">${String(n).padStart(2,'0')}</span></button>`).join('');
 const setF=k=>{document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));draw(k)};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)setF(b.dataset.f)});
