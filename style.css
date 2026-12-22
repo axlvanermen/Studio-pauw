@@ -550,3 +550,4 @@ footer .g12 .foot-ig{grid-column:7/10;justify-self:start}
 #spreads div.work{cursor:default}#spreads div.work .ph::before{display:none}
 /* lange woorden passen op de telefoon op een regel */
 @media(max-width:860px){#mm a{font-size:min(7.6vw,44px)}.ptitle h1.long{font-size:min(8.2vw,64px);line-height:1}}
+@media(max-width:860px){.index a{display:flex;justify-content:space-between;gap:12px}.index a .mid{font-size:min(7.6vw,48px);white-space:nowrap}.index a .lab{white-space:nowrap}}
