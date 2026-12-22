@@ -551,3 +551,11 @@ footer .g12 .foot-ig{grid-column:7/10;justify-self:start}
 /* lange woorden passen op de telefoon op een regel */
 @media(max-width:860px){#mm a{font-size:min(7.6vw,44px)}.ptitle h1.long{font-size:min(8.2vw,64px);line-height:1}}
 @media(max-width:860px){.index a{display:flex;justify-content:space-between;gap:12px}.index a .mid{font-size:min(7.6vw,48px);white-space:nowrap}.index a .lab{white-space:nowrap}}
+/* onderzoek: titels nooit op een donkere foto */
+@media(min-width:861px){
+.rs .v0 .sp-t{grid-row:1;margin:0 0 .3em;color:var(--ink);mix-blend-mode:normal}.rs .v0 .sp-img{grid-row:2/4}
+.rs .v3 .sp-t{grid-row:2;margin:.3em 0 0;align-self:start}.rs .v3 .sp-img{margin-bottom:0}}
+@media(max-width:860px){.rs .sp-t{margin-bottom:.25em!important}}
+/* detail: titel naast donkere of drukke foto's */
+@media(min-width:861px){dialog.vrij .dt{grid-column:8/13;font-size:clamp(38px,4.7vw,92px);line-height:.94}}
+@media(max-width:860px){dialog.vrij .dt{grid-column:1/-1;margin:10px 0 .35em!important;padding-left:0!important;transform:none;font-size:clamp(34px,10vw,64px)}}

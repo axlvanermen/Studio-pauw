@@ -136,8 +136,10 @@ if(lb){
 // detail
 const SET=(SHOP?shopItems():live(ALL).filter(x=>x[7]!=='Posters')).map(x=>BY[x[0]]);
 const step=n=>{const p=SET.indexOf(cur);show(p<0?SET[0]:SET[(p+n+SET.length)%SET.length])};
+// donkere of drukke foto's: hier staat de titel naast de foto in plaats van erover
+const VRIJ=['drape','horizon','sp-rood','sp-blauw','apogee','unfolds','wand','drawn','groen-l'];
 const show=i=>{cur=i;const [id,f,tt,m,p,d,,k]=ALL[cur];
-lb.classList.toggle('dk',k.startsWith('Kunst'));$('pi').src='img/'+f+'.jpg';$('pi').alt=tt;$('pk').textContent=t(k);$('pt').textContent=tt;$('pm').textContent=m;$('pp').textContent=eur(p);
+lb.classList.toggle('vrij',VRIJ.includes(id));lb.classList.toggle('dk',k.startsWith('Kunst'));$('pi').src='img/'+f+'.jpg';$('pi').alt=tt;$('pk').textContent=t(k);$('pt').textContent=tt;$('pm').textContent=m;$('pp').textContent=eur(p);
 const jew=k==='Juwelen';$('pa').textContent=t('incl. btw');$('pdsc').textContent=d;
 const obj=k==='Objecten',ed=k==='Posters';const sp=ed?[['Techniek','Druk op papier'],['Kader','Eik, klaar om op te hangen'],['Oplage','Beperkt, genummerd en gesigneerd'],['Levering','Verzekerd']]:jew?[['Materiaal',m],['Gemaakt','Met de hand, studio Hasselt'],['Levering','Verzekerd, in eiken etui']]:obj?[['Materiaal',m],['Gemaakt','Met de hand, studio Hasselt'],['Levering','Zorgvuldig verpakt en verzekerd']]:[['Techniek',m.split(',')[0]],['Jaar',(m.match(/\d{4}/)||['—'])[0]],['Bij aankoop','Gesigneerd, met certificaat van echtheid'],['Levering','Verzekerd transport']];
 $('pspec').innerHTML=sp.map(([a,b])=>`<dt>${esc(t(a))}</dt><dd>${esc(t(b))}</dd>`).join('');
