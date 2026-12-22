@@ -526,3 +526,27 @@ input,select,textarea{font-size:16px}
 .lang a[aria-current="true"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;font-weight:600}
 .lang a:hover{color:#8a8984;transform:translateY(-2px)}
 @media(max-width:860px){.lang{font-size:12px;gap:6px}.top .rt{gap:16px}}
+
+/* ===== menu met zes pagina's, zelfde balk ===== */
+.logo-img{grid-column:1/3}.top nav{grid-column:3/11;justify-content:center;gap:clamp(12px,2vw,30px);white-space:nowrap}.top .rt{grid-column:11/13}
+@media(max-width:860px){.logo-img{grid-column:1/7}.top .rt{grid-column:7/13}#mm a{font-size:clamp(30px,9vw,44px)}}
+footer .g12 .foot-ig{grid-column:7/10;justify-self:start}
+@media(max-width:860px){footer .g12>*{grid-column:1/-1!important;justify-self:start!important}}
+/* museumbordje onder elk werk */
+.mus{display:block;margin-top:8px;font-size:clamp(14px,1.1vw,17px);line-height:1.4;max-width:min(36ch,calc((100vh - 160px)*(var(--r,4/3))))}
+/* edities: zelfde verspringende opmaak, met prijs */
+.ed .sh:nth-child(6n+1){grid-column:1/7}.ed .sh:nth-child(6n+2){grid-column:8/12;margin-top:22vh}.ed .sh:nth-child(6n+3){grid-column:3/7}.ed .sh:nth-child(6n+4){grid-column:8/13;margin-top:12vh}.ed .sh:nth-child(6n+5){grid-column:1/5;margin-top:-6vh}.ed .sh:nth-child(6n+6){grid-column:6/11;margin-top:10vh}
+.ed .sh .work{margin-top:0}
+@media(max-width:860px){.ed .sh:nth-child(n){grid-column:1/-1;margin-top:0}.ed .sh:nth-child(even){grid-column:3/-1}}
+.sh-t,.sh-b{display:flex;justify-content:space-between;align-items:baseline;gap:14px;max-width:calc((100vh - 160px)*(var(--r,4/3)))}
+.sh-t{margin-top:10px;font-size:clamp(16px,1.25vw,20px);letter-spacing:-.02em;line-height:1.15}.sh-n{font-weight:600}.sh-p{white-space:nowrap}
+.sh-b{margin-top:6px}.sh-b .lab{color:var(--grey)}
+/* tentoonstellingen */
+.ex{display:grid;grid-template-columns:1fr 6fr 5fr;gap:var(--g);padding:16px 0;border-top:1px solid var(--rule);font-size:clamp(16px,1.4vw,22px);letter-spacing:-.015em}.ex span:nth-child(2){font-weight:600}
+@media(max-width:860px){.ex{grid-template-columns:4em 1fr}.ex span:nth-child(3){grid-column:2}}
+.ex-none{font-size:clamp(17px,1.45vw,22px);line-height:1.35;max-width:32ch}
+.ex-pic{margin-top:clamp(36px,6vh,60px)}.ex-cap{margin-top:8px}
+.svc.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#spreads div.work{cursor:default}#spreads div.work .ph::before{display:none}
+/* lange woorden passen op de telefoon op een regel */
+@media(max-width:860px){#mm a{font-size:min(7.6vw,44px)}.ptitle h1.long{font-size:min(8.2vw,64px);line-height:1}}

@@ -13,7 +13,7 @@ module.exports = async (req, res) => {
       if (!r.ok) throw new Error('Mollie ' + r.status);
       const j = await r.json();
       for (const l of (j._embedded && j._embedded.payment_links) || []) {
-        if (l.paidAt && l._links && l._links.paymentLink) paid.push(l._links.paymentLink.href);
+        if (l.paidAt && !l.reusable && l._links && l._links.paymentLink) paid.push(l._links.paymentLink.href);
       }
       url = j._links && j._links.next ? j._links.next.href : null;
     }

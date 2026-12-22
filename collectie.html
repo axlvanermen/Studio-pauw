@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Collectie | Studio Pauw</title>
-<meta name="description" content="Alle juwelen, objecten, edities en kunstwerken van Studio Pauw.">
+<title>Museum | Studio Pauw</title>
+<meta name="description" content="Juwelen, objecten en kunstwerken van Veerle De Pauw, getoond als in een museum.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,12 +13,12 @@
 <body>
 <header class="top"><div class="w g12">
 <a class="logo-img" href="index.html" aria-label="Studio Pauw, startpagina"><img src="img/logo.png" alt="Studio Pauw" width="481" height="371"></a>
-<nav aria-label="Hoofdmenu"><a class="lab ul" href="collectie.html" aria-current="true">Collectie</a><a class="lab ul" href="atelier.html">Studio</a></nav>
-<div class="rt"><a class="chip fill" href="contact.html">Afspraak</a><button class="chip" id="mb" aria-expanded="false" aria-controls="mm">Menu</button></div>
+<nav aria-label="Hoofdmenu"><a class="lab ul" href="collectie.html" aria-current="true">Museum</a><a class="lab ul" href="onderzoek.html">Onderzoek</a><a class="lab ul" href="tentoonstellingen.html">Tentoonstellingen</a><a class="lab ul" href="edities.html">Edities</a><a class="lab ul" href="atelier.html">Over de studio</a><a class="lab ul" href="contact.html">Contact</a></nav>
+<div class="rt"><button class="chip" id="mb" aria-expanded="false" aria-controls="mm">Menu</button></div>
 </div></header>
-<div id="mm"><a href="index.html">Start</a><a href="collectie.html">Collectie</a><a href="atelier.html">Studio</a><a href="contact.html">Contact</a></div>
+<div id="mm"><a href="index.html">Start</a><a href="collectie.html">Museum</a><a href="onderzoek.html">Onderzoek</a><a href="tentoonstellingen.html">Tentoonstellingen</a><a href="edities.html">Edities</a><a href="atelier.html">Over de studio</a><a href="contact.html">Contact</a></div>
 <main>
-<section class="ptitle"><div class="w"><h1 class="big">Alle stukken</h1></div></section>
+<section class="ptitle"><div class="w"><h1 class="big">Museum</h1></div></section>
 <section><div class="w">
 <div class="tabs" role="group" aria-label="Toon afdeling" id="tabs"></div>
 <div class="g12 ed" id="all"></div>
@@ -28,7 +28,7 @@
 <div class="g12 list" id="arch"></div>
 </div></section>
 </main>
-<footer><div class="w g12"><span class="lab">Studio Pauw, Hasselt '26. Voorbeeldsite: prijzen en teksten zijn voorbeelden</span><span class="lab">Alle rechten voorbehouden</span></div></footer>
+<footer><div class="w g12"><span class="lab">Studio Pauw, Hasselt '26. Voorbeeldsite: prijzen en teksten zijn voorbeelden</span><a class="lab ul foot-ig" href="https://www.instagram.com/studio_pauw">Instagram</a><span class="lab">Alle rechten voorbehouden</span></div></footer>
 <dialog id="lb" aria-label="Detail"><button class="chip x" id="lbx">Sluiten</button>
 <div class="pd" tabindex="-1" autofocus>
 <div class="im"><img id="pi" alt=""></div>
@@ -37,7 +37,7 @@
 <span class="lab" id="pk"></span><span class="lab" id="pm"></span>
 <p class="ds" id="pdsc"></p>
 <div class="price"><span id="pp"></span><small id="pa"></small></div>
-<div class="acts"><a class="btn buy" id="pbuy" href="#" target="_blank" rel="noopener">Online kopen</a><button class="btn ln" id="pask">Afspraak voor dit stuk</button></div>
+<div class="acts"><a class="btn buy" id="pbuy" href="#" target="_blank" rel="noopener">Online kopen</a><button class="btn ln" id="pask">Vraag over dit stuk</button></div>
 <p class="paynote" id="pnote"></p>
 <dl class="spec" id="pspec"></dl>
 <p id="ptrust"></p>
@@ -48,10 +48,10 @@
 <script src="site.js"></script>
 <script>
 const ratios=['4/5','3/4','1/1','5/4','3/4','4/5'];
-const items=live(ALL);
-const draw=k=>{const list=k?items.filter(x=>KEY[x[7]]===k):items;$('all').innerHTML=list.map((x,i)=>card(x,ratios[i%6])).join('');fadeIn()};
-const T=[['',LANG==='en'?'All':'Alles',items.length],...['Juwelen','Objecten','Edities','Kunstwerken'].map(t=>[KEY[t],t,items.filter(x=>x[7]===t).length]).filter(x=>x[2])];
-$('tabs').innerHTML=T.map(([k,t,n])=>`<button class="chip" aria-pressed="false" data-f="${k}">${t}<span class="n">${String(n).padStart(2,'0')}</span></button>`).join('');
+const items=live(ALL).filter(x=>x[7]!=='Posters');
+const draw=k=>{const list=k?items.filter(x=>KEY[x[7]]===k):items;$('all').innerHTML=list.map((x,i)=>card(x,ratios[i%6],'',true)).join('');fadeIn()};
+const T=[['',t('Alles'),items.length],...['Juwelen','Objecten','Kunstwerken'].map(c=>[KEY[c],t(c),items.filter(x=>x[7]===c).length]).filter(x=>x[2])];
+$('tabs').innerHTML=T.map(([k,l,n])=>`<button class="chip" aria-pressed="false" data-f="${k}">${l}<span class="n">${String(n).padStart(2,'0')}</span></button>`).join('');
 const setF=k=>{document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));
  draw(k);
  history.replaceState(null,'',k?'?f='+k:location.pathname)};

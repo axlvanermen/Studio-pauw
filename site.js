@@ -1,5 +1,6 @@
-// BETAALLINKS: elk stuk in deze lijst krijgt een knop Online kopen. Plak per stuk de link uit Stripe of Mollie tussen de aanhalingstekens.
-const PAY={"groen-l":"","groen-s":"","sp-blauw":"","sp-rood":""};
+// EDITIES (de winkel): elk stuk in deze lijst staat op de pagina Edities, met prijs. Een stuk toevoegen of weghalen doe je hier.
+// Plak per stuk de Mollie-betaallink tussen de aanhalingstekens.
+const PAY={"groen-l":"","groen-s":"","sp-blauw":"","sp-rood":"","pli2":"","dentelle":"","brisure":""};
 // VERKOCHT: zet hier de code van elk verkocht uniek stuk, bv. ["p20","pli"]. Het verdwijnt uit de collectie en komt in het Archief.
 const SOLD=[];
 // AUTOMATISCH VERKOCHT: de site vraagt aan Mollie welke betaallinks betaald zijn (api/sold.js).
@@ -36,8 +37,8 @@ const W=[
 ["folds","pink-3d","A line that folds into structure","Ingelijste digitale studie, 2025",1200,"Tussen digitaal spoor en ruimte: een lijn die zich plooit tot structuur."],
 ["wand","walls","Wandobjecten","Keramiek en gaas, 2023",3900,"Een reeks wandobjecten in donker geglazuurde keramiek, aangevuld met fijn metalen gaas."]];
 const E=[
-["groen-l","ed-groen-liggend","Editie Groen, liggend","Druk op papier, eiken kader",450,"Groene en gele penseelstreken over gefragmenteerde cirkels: een beeld dat plooit en verschuift, ingelijst in licht eiken.","w3"],
-["groen-s","ed-groen-staand","Editie Groen, staand","Druk op papier, eiken kader",450,"Dezelfde beweging, rechtop gezet: groen dat opstijgt naar een grijze cirkel. Te combineren met de liggende versie.","w3 off"]];
+["groen-l","ed-groen-liggend","Poster Groen, liggend","Druk op papier, eiken kader",450,"Groene en gele penseelstreken over gefragmenteerde cirkels: een beeld dat plooit en verschuift, ingelijst in licht eiken.","w3"],
+["groen-s","ed-groen-staand","Poster Groen, staand","Druk op papier, eiken kader",450,"Dezelfde beweging, rechtop gezet: groen dat opstijgt naar een grijze cirkel. Te combineren met de liggende versie.","w3 off"]];
 
 // ===== TAAL / LANGUAGE: Nederlands of Engels =====
 const LANG=(()=>{let l=new URLSearchParams(location.search).get('lang');try{if(l)localStorage.setItem('sp-lang',l);else l=localStorage.getItem('sp-lang')}catch(_){}return l==='en'?'en':'nl'})();
@@ -62,41 +63,40 @@ pressure:["Between pressure and breath","Print on paper, 2025","A print between 
 unfolds:["Time Unfolds Its Folds","Drawing, 2023","Layers of lines in graphite and red sliding over one another like the folds of time."],
 folds:["A line that folds into structure","Framed digital study, 2025","Between digital trace and space: a line that folds into structure."],
 wand:["Wall objects","Ceramics and mesh, 2023","A series of wall objects in dark glazed ceramics, completed with fine metal mesh."],
-"groen-l":["Edition Green, landscape","Print on paper, oak frame","Green and yellow brushstrokes over fragmented circles: an image that folds and shifts, framed in light oak."],
-"groen-s":["Edition Green, portrait","Print on paper, oak frame","The same movement, set upright: green rising towards a grey circle. Pairs with the landscape version."]};
+"groen-l":["Poster Green, landscape","Print on paper, oak frame","Green and yellow brushstrokes over fragmented circles: an image that folds and shifts, framed in light oak."],
+"groen-s":["Poster Green, portrait","Print on paper, oak frame","The same movement, set upright: green rising towards a grey circle. Pairs with the landscape version."]};
 if(LANG==='en')for(const arr of [J,P,E,W])for(const x of arr){const e=EN_PIECES[x[0]];if(e){x[2]=e[0];x[3]=e[1];x[5]=e[2]}}
 // vaste teksten
-const EN={"Collectie":"Collection","Studio":"Studio","Afspraak":"Appointment","Menu":"Menu","Start":"Home","Contact":"Contact","Juwelen":"Jewellery","Objecten":"Objects","Edities":"Editions","Kunstwerken":"Artworks","Kunst":"Art","Studio Pauw":"Studio Pauw",
+const EN={"Museum":"Museum","Onderzoek":"Research","Tentoonstellingen":"Exhibitions","Posters":"Posters","Spiegels":"Mirrors","Porselein":"Porcelain","Alles":"All","Naar het museum":"Visit the museum","Kopen":"Buy","Binnenkort online":"Online soon","Te koop bij Edities":"Available in Editions","Vraag over dit stuk":"Ask about this piece","Zorgvuldig verpakt en verzekerd":"Carefully packed and insured","Jaar":"Year","Bij aankoop":"With purchase","Gesigneerd, met certificaat van echtheid":"Signed, with certificate of authenticity","Verzekerd transport":"Insured transport","Online kopen kan binnenkort. Stuur intussen gerust een bericht.":"Buying online will be possible soon. In the meantime, feel free to send a message.","Verstuur per e-mail":"Send by e-mail","Vul uw naam en een bericht in.":"Please enter your name and a message.","Uw e-mailprogramma opent met het bericht. Opent er niets? Mail dan naar info@studiopauw.be.":"Your e-mail program opens with the message. Nothing happening? Then write to info@studiopauw.be.","Een vraag over een stuk of over het werk? Schrijf via het formulier of stuur een e-mail.":"A question about a piece or about the work? Write using the form or send an e-mail.","Veerle De Pauw werkt tussen beeldende kunst, objectontwerp en ruimtelijk onderzoek, van heel klein tot heel groot.":"Veerle De Pauw works between visual art, object design and spatial research, from very small to very large.","Ze vertrekt van het materiaal en kijkt hoe vorm en ruimte ontstaan door beweging, ritme en verandering.":"She starts from the material and looks at how form and space arise through movement, rhythm and change.","Lijn en plooi":"Line and fold","Lijnen die plooien en verschuiven keren in al haar werk terug, op papier en in metaal.":"Lines that fold and shift return throughout her work, on paper and in metal.","Detail en landschap":"Detail and landscape","Van dichtbij een huid, van ver een landschap. Dezelfde vorm werkt op elke schaal.":"A skin up close, a landscape from afar. The same form works at every scale.","Ritme en herhaling":"Rhythm and repetition","Een vorm die zich herhaalt, komt in beweging en wordt een nieuw lichaam.":"A form that repeats itself starts to move and becomes a new body.","Waarneming en projectie":"Perception and projection","Wat zien we, en wat denken we te zien? Een beeld dat kantelt, laat anders kijken.":"What do we see, and what do we think we see? An image that tilts makes us look differently.","Nieuwe tentoonstellingen worden hier aangekondigd.":"New exhibitions will be announced here.","Wandobjecten":"Wall objects","Museum | Studio Pauw":"Museum | Studio Pauw","Edities | Studio Pauw":"Editions | Studio Pauw","Onderzoek | Studio Pauw":"Research | Studio Pauw","Tentoonstellingen | Studio Pauw":"Exhibitions | Studio Pauw","Over de studio | Studio Pauw":"About the studio | Studio Pauw","Juwelen, objecten en kunstwerken van Veerle De Pauw. Studio in Hasselt.":"Jewellery, objects and artworks by Veerle De Pauw. Studio in Hasselt.","Juwelen, objecten en kunstwerken van Veerle De Pauw, getoond als in een museum.":"Jewellery, objects and artworks by Veerle De Pauw, shown as in a museum.","Posters, spiegels en porselein van Studio Pauw, online te koop.":"Posters, mirrors and porcelain by Studio Pauw, available online.","De studio van Veerle De Pauw in Hasselt.":"The studio of Veerle De Pauw in Hasselt.","Het onderzoek van Veerle De Pauw naar lijn, plooi, vorm en ruimte.":"Veerle De Pauw's research into line, fold, form and space.","Tentoonstellingen met werk van Veerle De Pauw.":"Exhibitions with work by Veerle De Pauw.","Stuur Studio Pauw een bericht via de website of per e-mail.":"Send Studio Pauw a message through the website or by e-mail.",
+"Collectie":"Collection","Studio":"Studio","Menu":"Menu","Start":"Home","Contact":"Contact","Juwelen":"Jewellery","Objecten":"Objects","Edities":"Editions","Kunstwerken":"Artworks","Kunst":"Art","Studio Pauw":"Studio Pauw",
 "Portret in zwart-wit":"Black and white portrait",
 "Veerle De Pauw maakt juwelen, objecten en kunstwerken in haar studio in Hasselt. Alles met de hand, alles één keer.":"Veerle De Pauw makes jewellery, objects and artworks in her studio in Hasselt, Belgium. Everything by hand, everything once.",
 "Uit de collectie":"From the collection","Bekijk alle stukken":"View all pieces",
 "Een lijn die plooit, een vorm die blijft. Ergens tussen tekening en voorwerp.":"A line that folds, a form that stays. Somewhere between drawing and object.",
 "Over de":"About the","studio":"studio","Over de studio":"About the studio","Afdelingen":"Departments","Instagram":"Instagram","E-mail":"E-mail",
 "Studio Pauw, Hasselt '26. Voorbeeldsite: prijzen en teksten zijn voorbeelden":"Studio Pauw, Hasselt '26. Sample site: prices and texts are examples",
-"Alle rechten voorbehouden":"All rights reserved","Detail":"Detail","Sluiten":"Close","Online kopen":"Buy online","Afspraak voor dit stuk":"Appointment for this piece",
+"Alle rechten voorbehouden":"All rights reserved","Detail":"Detail","Sluiten":"Close","Online kopen":"Buy online",
 "Vorige":"Previous","Volgende":"Next","Ook in deze afdeling":"Also in this department","Alle stukken":"All pieces","Toon afdeling":"Show department",
 "Archief":"Archive","Eerder werk, verkocht":"Earlier work, sold",
 "Veerle De Pauw werkt alleen. Elk stuk gaat door haar handen, van de eerste schets tot de laatste polijstbeurt.":"Veerle De Pauw works alone. Every piece passes through her hands, from the first sketch to the final polish.",
 "De oplages zijn klein en de stukken uniek. Wat verkocht is, wordt niet opnieuw gemaakt.":"Editions are small and the pieces unique. What is sold is not made again.",
 "De werkbank in de studio":"The workbench in the studio","Diensten":"Services","Wat de studio voor u doet":"What the studio does for you",
-"Bezichtiging":"Private viewing","Bekijk en pas de stukken in alle rust in de studio, op afspraak.":"See and try on the pieces at your leisure in the studio, by appointment.",
-"Videoconsult":"Video consultation","Veerle De Pauw toont de stukken van dichtbij, waar u ook bent.":"Veerle De Pauw shows the pieces up close, wherever you are.",
+
+"Veerle De Pauw toont de stukken van dichtbij, waar u ook bent.":"Veerle De Pauw shows the pieces up close, wherever you are.",
 "Onderhoud":"Care","Uw juweel kan altijd terug naar de studio om te reinigen of na te kijken.":"Your jewel can always return to the studio to be cleaned or checked.",
 "Geschenk":"Gift","In een eiken etui, verzekerd verstuurd, met een handgeschreven kaart.":"In an oak case, sent insured, with a handwritten card.",
-"Vraag een bezichtiging in de studio of een videoconsult aan. U krijgt persoonlijk antwoord van Veerle De Pauw.":"Request a viewing in the studio or a video consultation. You will receive a personal reply from Veerle De Pauw.",
-"Hasselt, op afspraak":"Hasselt, by appointment","Naam":"Name","Soort afspraak":"Type of appointment","In de studio, Hasselt":"In the studio, Hasselt","Stuk":"Piece","Bericht":"Message","Verstuur":"Send",
+
+"Naam":"Name","In de studio, Hasselt":"In the studio, Hasselt","Stuk":"Piece","Bericht":"Message","Verstuur":"Send",
 "Studio Pauw, startpagina":"Studio Pauw, home","Hoofdmenu":"Main menu",
 "Collectie | Studio Pauw":"Collection | Studio Pauw","Studio | Studio Pauw":"Studio | Studio Pauw","Contact | Studio Pauw":"Contact | Studio Pauw",
 "Bekijk":"View","Bekijk dit stuk":"View this piece","incl. btw":"incl. VAT","Verkocht":"Sold","stuk":"piece","stukken":"pieces","Nog geen keuze":"No choice yet",
 "Techniek":"Technique","Druk op papier":"Print on paper","Kader":"Frame","Eik, klaar om op te hangen":"Oak, ready to hang","Oplage":"Edition","Beperkt, genummerd en gesigneerd":"Limited, numbered and signed",
-"Levering":"Delivery","Verzekerd":"Insured","Materiaal":"Material","Gemaakt":"Made","Met de hand, studio Hasselt":"By hand, studio Hasselt","Verzekerd, in eiken etui":"Insured, in an oak case","Te passen in de studio":"Can be tried on in the studio",
+"Levering":"Delivery","Verzekerd":"Insured","Materiaal":"Material","Gemaakt":"Made","Met de hand, studio Hasselt":"By hand, studio Hasselt","Verzekerd, in eiken etui":"Insured, in an oak case",
 "Veilig betalen met Bancontact of kaart. Je wordt doorgestuurd naar de betaalpagina.":"Pay securely with Bancontact or card. You will be taken to the payment page.",
-"Online kopen is binnenkort mogelijk. Vraag intussen een afspraak aan.":"Buying online will be possible soon. In the meantime, request an appointment.",
+
 "Vul uw naam en een geldig e-mailadres in.":"Please enter your name and a valid e-mail address.",
-"Juwelen, objecten en kunstwerken van Veerle De Pauw. Studio in Hasselt, op afspraak.":"Jewellery, objects and artworks by Veerle De Pauw. Studio in Hasselt, by appointment.",
-"Alle juwelen, objecten, edities en kunstwerken van Studio Pauw.":"All jewellery, objects, editions and artworks by Studio Pauw.",
-"De studio van Veerle De Pauw in Hasselt, bezoek op afspraak.":"The studio of Veerle De Pauw in Hasselt, visits by appointment.",
-"Vraag een afspraak aan in de studio van Studio Pauw in Hasselt of een videoconsult.":"Request an appointment in the Studio Pauw studio in Hasselt or a video consultation."};
+
+"Alle juwelen, objecten, edities en kunstwerken van Studio Pauw.":"All jewellery, objects, editions and artworks by Studio Pauw."};
 const t=s=>LANG==='en'&&EN[s]!=null?EN[s]:s;
 function translateTree(root){if(LANG!=='en')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)?2:1});const ns=[];while(w.nextNode())ns.push(w.currentNode);
  for(const n of ns){const v=n.nodeValue,k=v.trim();if(k&&EN[k]!=null)n.nodeValue=v.replace(k,EN[k])}
@@ -105,53 +105,64 @@ if(LANG==='en'){document.title=t(document.title);const md=document.querySelector
 document.addEventListener('DOMContentLoaded',()=>{translateTree(document.body);
  // taalkeuze in de balk
  const rt=document.querySelector('.top .rt');if(rt&&!rt.querySelector('.lang')){rt.insertAdjacentHTML('afterbegin',`<span class="lang lab"><a href="?lang=nl" ${LANG==='nl'?'aria-current="true"':''} lang="nl">NL</a><span aria-hidden="true">/</span><a href="?lang=en" ${LANG==='en'?'aria-current="true"':''} lang="en">EN</a></span>`)}});
-const ALL=[...J.map(x=>[...x,'Juwelen']),...P.map(x=>[...x,'Objecten']),...E.map(x=>[...x,'Edities']),...W.map(x=>[...x,'','Kunstwerken'])];
+const ALL=[...J.map(x=>[...x,'Juwelen']),...P.map(x=>[...x,'Objecten']),...E.map(x=>[...x,'Posters']),...W.map(x=>[...x,'','Kunstwerken'])];
 const BY=Object.fromEntries(ALL.map((x,i)=>[x[0],i]));
 const eur=n=>'€ '+n.toLocaleString(LANG==='en'?'en-GB':'nl-BE');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TY={p20:'ring',pli:'ring',ligne:'ring',drape:'ring',lune:'oor',hexa:'oor'};
 const $=id=>document.getElementById(id);
 const live=a=>a.filter(x=>!SOLD.includes(x[0]));
-const KEY={Juwelen:'juwelen',Objecten:'objecten',Edities:'edities',Kunstwerken:'kunstwerken'};
-const card=(x,r,cls='')=>{const [id,f,tt,m]=x;return`<button class="work ${cls}" data-id="${id}" data-k="${KEY[x[7]]||''}"${r?` style="--r:${r}"`:''}><div class="ph${cls.includes('color')?' color':''}"><img src="img/${f}.jpg" alt="${esc(tt)}" loading="lazy" decoding="async"><span class="see" aria-hidden="true"><span>${t('Bekijk')}</span></span></div><div class="cap"><span class="lab b">${esc(tt)}</span><span class="lab">${esc(m.split(',')[0])}</span></div></button>`};
+const KEY={Juwelen:'juwelen',Objecten:'objecten',Posters:'posters',Kunstwerken:'kunstwerken'};
+const card=(x,r,cls='',desc=false)=>{const [id,f,tt,m,,d]=x;return`<button class="work ${cls}" data-id="${id}" data-k="${KEY[x[7]]||''}"${r?` style="--r:${r}"`:''}><div class="ph${cls.includes('color')?' color':''}"><img src="img/${f}.jpg" alt="${esc(tt)}" loading="lazy" decoding="async"><span class="see" aria-hidden="true"><span>${t('Bekijk')}</span></span></div><div class="cap"><span class="lab b">${esc(tt)}</span><span class="lab">${esc(desc?m:m.split(',')[0])}</span></div>${desc?`<span class="mus">${esc(d)}</span>`:''}</button>`};
+// winkel op de pagina Edities
+const shopItems=()=>ALL.filter(x=>(x[0] in PAY)&&!SOLD.includes(x[0]));
+const shopType=x=>x[7]==='Posters'?'Posters':x[0].startsWith('sp-')?'Spiegels':'Porselein';
+const shopCard=(x,r)=>{const [id,f,tt,m,p]=x,link=PAY[id];return`<article class="sh" style="--r:${r}"><button class="work" data-id="${id}"><div class="ph"><img src="img/${f}.jpg" alt="${esc(tt)}" loading="lazy" decoding="async"><span class="see" aria-hidden="true"><span>${t('Bekijk')}</span></span></div></button><div class="sh-t"><span class="sh-n">${esc(tt)}</span><span class="sh-p">${eur(p)}</span></div><div class="sh-b"><span class="lab">${esc(m.split(',')[0])}</span>${link?`<a class="chip" href="${esc(link)}" target="_blank" rel="noopener">${t('Kopen')}</a>`:`<span class="lab">${t('Binnenkort online')}</span>`}</div></article>`};
+const SHOP=/edities(\.html)?$/.test(location.pathname);
 const fadeIn=()=>document.querySelectorAll('.ph img:not(.ld)').forEach(im=>{const on=()=>im.classList.add('ld');im.complete&&im.naturalWidth?on():im.addEventListener('load',on,{once:true});im.addEventListener('error',on,{once:true})});
-// klok en menu
-const ck=$('clock');if(ck){const tick=()=>{ck.textContent='Hasselt '+new Intl.DateTimeFormat('nl-BE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Brussels'}).format(new Date())};tick();setInterval(tick,20000)}
+// menu
 const mb=$('mb'),mm=$('mm');if(mb){mb.addEventListener('click',()=>{const o=!mm.classList.contains('open');mm.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=t(o?'Sluiten':'Menu')})}
 // detail (alleen op pagina's met werken)
 const lb=$('lb');let cur=0;
 if(lb){
 // detail
-const show=i=>{cur=(i+ALL.length)%ALL.length;const [id,f,tt,m,p,d,,k]=ALL[cur];
+const SET=(SHOP?shopItems():live(ALL).filter(x=>x[7]!=='Posters')).map(x=>BY[x[0]]);
+const step=n=>{const p=SET.indexOf(cur);show(p<0?SET[0]:SET[(p+n+SET.length)%SET.length])};
+const show=i=>{cur=i;const [id,f,tt,m,p,d,,k]=ALL[cur];
 lb.classList.toggle('dk',k.startsWith('Kunst'));$('pi').src='img/'+f+'.jpg';$('pi').alt=tt;$('pk').textContent=t(k);$('pt').textContent=tt;$('pm').textContent=m;$('pp').textContent=eur(p);
 const jew=k==='Juwelen';$('pa').textContent=t('incl. btw');$('pdsc').textContent=d;
-const obj=k==='Objecten',ed=k==='Edities';const sp=ed?[['Techniek','Druk op papier'],['Kader','Eik, klaar om op te hangen'],['Oplage','Beperkt, genummerd en gesigneerd'],['Levering','Verzekerd']]:jew?[['Materiaal',m],['Gemaakt','Met de hand, studio Hasselt'],['Levering','Verzekerd, in eiken etui'],['Afspraak','Te passen in de studio']]:obj?[['Materiaal',m],['Gemaakt','Met de hand, studio Hasselt'],['Levering','Zorgvuldig verpakt en verzekerd']]:[['Techniek',m.split(',')[0]],['Jaar',(m.match(/\d{4}/)||['—'])[0]],['Bij aankoop','Gesigneerd, met certificaat van echtheid'],['Levering','Verzekerd transport']];
+const obj=k==='Objecten',ed=k==='Posters';const sp=ed?[['Techniek','Druk op papier'],['Kader','Eik, klaar om op te hangen'],['Oplage','Beperkt, genummerd en gesigneerd'],['Levering','Verzekerd']]:jew?[['Materiaal',m],['Gemaakt','Met de hand, studio Hasselt'],['Levering','Verzekerd, in eiken etui']]:obj?[['Materiaal',m],['Gemaakt','Met de hand, studio Hasselt'],['Levering','Zorgvuldig verpakt en verzekerd']]:[['Techniek',m.split(',')[0]],['Jaar',(m.match(/\d{4}/)||['—'])[0]],['Bij aankoop','Gesigneerd, met certificaat van echtheid'],['Levering','Verzekerd transport']];
 $('pspec').innerHTML=sp.map(([a,b])=>`<dt>${esc(t(a))}</dt><dd>${esc(t(b))}</dd>`).join('');
 $('ptrust').innerHTML=(ed?['Gesigneerd','Beperkte oplage','Verzekerde levering']:jew?['Handgemaakt','Verzekerde levering','Onderhoud in de studio']:obj?['Handgemaakt','Uniek stuk','Verzekerde levering']:['Uniek werk','Certificaat van echtheid','Verzekerd transport']).map(x=>`<span>${x}</span>`).join('');
-const rel=ALL.map((x,i)=>[x,i]).filter(([x,i])=>x[7]===k&&i!==cur).slice(0,3);
-$('prel').innerHTML=rel.map(([x,i])=>`<button data-i="${i}" class="work"><div class="ph"><img class="ld" src="img/${esc(x[1])}.jpg" alt=""><span class="see" aria-hidden="true"><span>${t('Bekijk')}</span></span></div><div class="cap"><span class="lab">${esc(x[2])}</span></div></button>`).join('');const pn=$('pnum');if(pn)pn.textContent=String(cur+1).padStart(2,'0')+' / '+String(ALL.length).padStart(2,'0');
+const rel=SET.filter(i=>i!==cur&&(SHOP||ALL[i][7]===k)).slice(0,3).map(i=>[ALL[i],i]);
+$('prel').innerHTML=rel.map(([x,i])=>`<button data-i="${i}" class="work"><div class="ph"><img class="ld" src="img/${esc(x[1])}.jpg" alt=""><span class="see" aria-hidden="true"><span>${t('Bekijk')}</span></span></div><div class="cap"><span class="lab">${esc(x[2])}</span></div></button>`).join('');const pn=$('pnum');if(pn){const p=SET.indexOf(cur);pn.textContent=p<0?'':String(p+1).padStart(2,'0')+' / '+String(SET.length).padStart(2,'0')};
 $('prel').closest('.rel').style.display=rel.length?'':'none';
-const sold=SOLD.includes(id),canBuy=(id in PAY)&&!sold;$('pbuy').style.display=canBuy?'':'none';$('pbuy').href=PAY[id]||'#';
-$('pask').style.display=sold?'none':'';$('pp').textContent=sold?t('Verkocht'):eur(p);
-$('pnote').textContent=canBuy?t(PAY[id]?'Veilig betalen met Bancontact of kaart. Je wordt doorgestuurd naar de betaalpagina.':'Online kopen is binnenkort mogelijk. Vraag intussen een afspraak aan.'):'';
+const sold=SOLD.includes(id),canBuy=(id in PAY)&&!sold,buy=$('pbuy');
+document.querySelector('dialog .price').style.display=SHOP||sold?'':'none';$('pp').textContent=sold?t('Verkocht'):eur(p);$('pa').style.display=sold?'none':'';
+buy.style.display=canBuy?'':'none';
+if(SHOP){buy.textContent=t('Online kopen');buy.target='_blank';buy.href=PAY[id]||'#';if(!PAY[id])buy.style.display='none'}
+else{buy.textContent=t('Te koop bij Edities');buy.removeAttribute('target');buy.href='edities.html#'+id}
+$('pask').style.display=sold?'none':'';
+$('pnote').textContent=SHOP&&canBuy?t(PAY[id]?'Veilig betalen met Bancontact of kaart. Je wordt doorgestuurd naar de betaalpagina.':'Online kopen kan binnenkort. Stuur intussen gerust een bericht.'):'';
 lb.scrollTop=0};
-$('pbuy').addEventListener('click',e=>{if(!PAY[ALL[cur][0]])e.preventDefault()});
 $('prel').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)});
-document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(!c||lb.contains(c))return;show(BY[c.dataset.id]);if(!lb.open){try{lb.showModal()}catch(_){lb.setAttribute('open','')}}});
+var openPiece=id=>{show(BY[id]);if(!lb.open){try{lb.showModal()}catch(_){lb.setAttribute('open','')}}};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c&&!lb.contains(c))openPiece(c.dataset.id)});
 $('lbx').addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
-$('pprev').addEventListener('click',()=>show(cur-1));$('pnext').addEventListener('click',()=>show(cur+1));
-lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+$('pprev').addEventListener('click',()=>step(-1));$('pnext').addEventListener('click',()=>step(1));
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 $('pask').addEventListener('click',()=>{location.href='contact.html?stuk='+encodeURIComponent(ALL[cur][2])});
 
 new MutationObserver(()=>{if(lb.open)requestAnimationFrame(()=>lb.classList.add('in'));else lb.classList.remove('in')}).observe(lb,{attributes:true,attributeFilter:['open']});
 }
-// afspraakformulier (alleen op de contactpagina)
+// contactformulier (alleen op de contactpagina)
 if($('f')){
 $('s').innerHTML='<option>'+t('Nog geen keuze')+'</option>'+ALL.filter(x=>!SOLD.includes(x[0])).map(x=>`<option>${esc(x[2])}</option>`).join('');
 const want=new URLSearchParams(location.search).get('stuk');if(want)$('s').value=want;
-// form
-const f=$('f'),ok=$('ok');
-f.addEventListener('submit',e=>{e.preventDefault();const n=$('n').value.trim(),m=$('e').value.trim();ok.style.display='block';
-if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.textContent=t('Vul uw naam en een geldig e-mailadres in.');return}
-ok.textContent=LANG==='en'?'Thank you, '+n+'. This is a sample form: on the live site your request goes straight to the studio.':'Dank u, '+n+'. Dit is een voorbeeldformulier: op de echte site komt uw aanvraag rechtstreeks bij de studio terecht.';f.reset()});
+// het bericht opent in het mailprogramma van de bezoeker, klaar om te versturen
+const MAIL='info@studiopauw.be',f=$('f'),ok=$('ok');
+f.addEventListener('submit',e=>{e.preventDefault();const n=$('n').value.trim(),m=$('m').value.trim(),i=$('s').selectedIndex,p=i>0?$('s').value:'';ok.style.display='block';
+if(!n||!m){ok.textContent=t('Vul uw naam en een bericht in.');return}
+location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Studio Pauw'+(p?': '+p:''))+'&body='+encodeURIComponent(m+'\n\n'+n);
+ok.textContent=t('Uw e-mailprogramma opent met het bericht. Opent er niets? Mail dan naar info@studiopauw.be.')});
 }

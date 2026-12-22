@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onderzoek | Studio Pauw</title>
+<meta name="description" content="Het onderzoek van Veerle De Pauw naar lijn, plooi, vorm en ruimte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="w g12">
+<a class="logo-img" href="index.html" aria-label="Studio Pauw, startpagina"><img src="img/logo.png" alt="Studio Pauw" width="481" height="371"></a>
+<nav aria-label="Hoofdmenu"><a class="lab ul" href="collectie.html">Museum</a><a class="lab ul" href="onderzoek.html" aria-current="true">Onderzoek</a><a class="lab ul" href="tentoonstellingen.html">Tentoonstellingen</a><a class="lab ul" href="edities.html">Edities</a><a class="lab ul" href="atelier.html">Over de studio</a><a class="lab ul" href="contact.html">Contact</a></nav>
+<div class="rt"><button class="chip" id="mb" aria-expanded="false" aria-controls="mm">Menu</button></div>
+</div></header>
+<div id="mm"><a href="index.html">Start</a><a href="collectie.html">Museum</a><a href="onderzoek.html">Onderzoek</a><a href="tentoonstellingen.html">Tentoonstellingen</a><a href="edities.html">Edities</a><a href="atelier.html">Over de studio</a><a href="contact.html">Contact</a></div>
+<main>
+<section class="ptitle"><div class="w"><h1 class="big">Onderzoek</h1></div></section>
+<section><div class="w g12 at">
+<p class="copy">Veerle De Pauw werkt tussen beeldende kunst, objectontwerp en ruimtelijk onderzoek, van heel klein tot heel groot.</p>
+<p class="copy">Ze vertrekt van het materiaal en kijkt hoe vorm en ruimte ontstaan door beweging, ritme en verandering.</p>
+</div></section>
+<div id="spreads"></div>
+<section class="sec"><div class="w g12 reach"><span class="lab b">Contact</span>
+<div class="links"><a href="contact.html"><span class="arr">Bericht</span></a><a href="mailto:info@studiopauw.be"><span class="arr">E-mail</span></a></div></div></section>
+</main>
+<footer><div class="w g12"><span class="lab">Studio Pauw, Hasselt '26. Voorbeeldsite: prijzen en teksten zijn voorbeelden</span><a class="lab ul foot-ig" href="https://www.instagram.com/studio_pauw">Instagram</a><span class="lab">Alle rechten voorbehouden</span></div></footer>
+<script src="site.js"></script>
+<script>
+// ONDERZOEK: [foto, titel, bijschrift, tekst]. Pas de teksten hier aan; de Engelse versie staat in site.js bij EN.
+const R=[['drawing-red','Lijn en plooi','Time Unfolds Its Folds, 2023','Lijnen die plooien en verschuiven keren in al haar werk terug, op papier en in metaal.'],
+['sculpt-concrete','Detail en landschap','Drawn Through Time, 2024','Van dichtbij een huid, van ver een landschap. Dezelfde vorm werkt op elke schaal.'],
+['sculpt-blue','Ritme en herhaling','Apogee Morphogenesis, 2025','Een vorm die zich herhaalt, komt in beweging en wordt een nieuw lichaam.'],
+['reversed-horizon','Waarneming en projectie','Reversed Horizon, 2025','Wat zien we, en wat denken we te zien? Een beeld dat kantelt, laat anders kijken.']];
+const RAT=['4/5','5/4','3/4','16/10'];
+$('spreads').innerHTML=R.map(([f,h,c,d],i)=>`<article class="spread v${i%4}"><div class="w g12"><div class="work sp-img" style="--r:${RAT[i%4]}"><div class="ph"><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy" decoding="async"></div></div><h2 class="sp-t">${esc(t(h))}</h2><div class="sp-meta"><span class="lab">${esc(c)}</span><p class="copy">${esc(t(d))}</p></div></div></article>`).join('');
+fadeIn();
+</script>
+</body>
+</html>
