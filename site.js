@@ -1,5 +1,6 @@
 // BETAALLINKS: elk stuk in deze lijst krijgt een knop Online kopen. Plak per stuk de link uit Stripe of Mollie tussen de aanhalingstekens.
-const PAY={"groen-l":"","groen-s":"","sp-blauw":"","sp-rood":""};
+// SHOP: alles in deze lijst staat in de shop en kan online gekocht worden. Plak per stuk de Mollie-betaallink tussen de aanhalingstekens.
+const PAY={"groen-l":"","groen-s":"","sp-blauw":"","sp-rood":"","pli2":"","dentelle":"","brisure":""};
 // VERKOCHT: zet hier de code van elk verkocht uniek stuk, bv. ["p20","pli"]. Het verdwijnt uit de collectie en komt in het Archief.
 const SOLD=[];
 // AUTOMATISCH VERKOCHT: de site vraagt aan Mollie welke betaallinks betaald zijn (api/sold.js).
@@ -87,7 +88,7 @@ const EN={"Collectie":"Collection","Studio":"Studio","Afspraak":"Appointment","M
 "Hasselt, op afspraak":"Hasselt, by appointment","Naam":"Name","Soort afspraak":"Type of appointment","In de studio, Hasselt":"In the studio, Hasselt","Stuk":"Piece","Bericht":"Message","Verstuur":"Send",
 "Studio Pauw, startpagina":"Studio Pauw, home","Hoofdmenu":"Main menu",
 "Collectie | Studio Pauw":"Collection | Studio Pauw","Studio | Studio Pauw":"Studio | Studio Pauw","Contact | Studio Pauw":"Contact | Studio Pauw",
-"Bekijk":"View","Bekijk dit stuk":"View this piece","incl. btw":"incl. VAT","Verkocht":"Sold","stuk":"piece","stukken":"pieces","Nog geen keuze":"No choice yet",
+"Bekijk":"View","Kopen":"Buy","Zorgvuldig verpakt en verzekerd":"Carefully packed and insured","Jaar":"Year","Bij aankoop":"With purchase","Gesigneerd, met certificaat van echtheid":"Signed, with certificate of authenticity","Verzekerd transport":"Insured transport","Binnenkort online":"Online soon","Prijs op aanvraag":"Price on request","Te koop in de shop":"Available in the shop","Naar de shop":"Go to the shop","Shop":"Shop","Edities, spiegels en porselein die je meteen online kunt kopen.":"Editions, mirrors and porcelain you can buy online straight away.","Shop | Studio Pauw":"Shop | Studio Pauw","Edities, spiegels, porselein en andere stukken van Studio Pauw, meteen online te koop.":"Editions, mirrors, porcelain and other pieces by Studio Pauw, available to buy online.","Prijzen inclusief btw. Veilig betalen met Bancontact of kaart.":"Prices include VAT. Pay securely with Bancontact or card.","Alles":"All","Bekijk dit stuk":"View this piece","incl. btw":"incl. VAT","Verkocht":"Sold","stuk":"piece","stukken":"pieces","Nog geen keuze":"No choice yet",
 "Techniek":"Technique","Druk op papier":"Print on paper","Kader":"Frame","Eik, klaar om op te hangen":"Oak, ready to hang","Oplage":"Edition","Beperkt, genummerd en gesigneerd":"Limited, numbered and signed",
 "Levering":"Delivery","Verzekerd":"Insured","Materiaal":"Material","Gemaakt":"Made","Met de hand, studio Hasselt":"By hand, studio Hasselt","Verzekerd, in eiken etui":"Insured, in an oak case","Te passen in de studio":"Can be tried on in the studio",
 "Veilig betalen met Bancontact of kaart. Je wordt doorgestuurd naar de betaalpagina.":"Pay securely with Bancontact or card. You will be taken to the payment page.",
@@ -114,6 +115,9 @@ const $=id=>document.getElementById(id);
 const live=a=>a.filter(x=>!SOLD.includes(x[0]));
 const KEY={Juwelen:'juwelen',Objecten:'objecten',Edities:'edities',Kunstwerken:'kunstwerken'};
 const card=(x,r,cls='')=>{const [id,f,tt,m]=x;return`<button class="work ${cls}" data-id="${id}" data-k="${KEY[x[7]]||''}"${r?` style="--r:${r}"`:''}><div class="ph${cls.includes('color')?' color':''}"><img src="img/${f}.jpg" alt="${esc(tt)}" loading="lazy" decoding="async"><span class="see" aria-hidden="true"><span>${t('Bekijk')}</span></span></div><div class="cap"><span class="lab b">${esc(tt)}</span><span class="lab">${esc(m.split(',')[0])}</span></div></button>`};
+const shopItems=()=>ALL.filter(x=>(x[0] in PAY)&&!SOLD.includes(x[0]));
+const shopCard=x=>{const [id,f,tt,m,p]=x;const link=PAY[id];return`<article class="sh"><button class="work" data-id="${id}" style="--r:4/5"><div class="ph"><img src="img/${f}.jpg" alt="${esc(tt)}" loading="lazy" decoding="async"><span class="see" aria-hidden="true"><span>${t('Bekijk')}</span></span></div></button><div class="sh-t"><span class="sh-n">${esc(tt)}</span><span class="sh-p">${eur(p)}</span></div><div class="sh-b"><span class="lab">${esc(m.split(',')[0])}</span>${link?`<a class="chip" href="${esc(link)}" target="_blank" rel="noopener">${t('Kopen')}</a>`:`<span class="lab sh-soon">${t('Binnenkort online')}</span>`}</div></article>`};
+const SHOPMODE=/shop\.html$/.test(location.pathname);
 const fadeIn=()=>document.querySelectorAll('.ph img:not(.ld)').forEach(im=>{const on=()=>im.classList.add('ld');im.complete&&im.naturalWidth?on():im.addEventListener('load',on,{once:true});im.addEventListener('error',on,{once:true})});
 // klok en menu
 const ck=$('clock');if(ck){const tick=()=>{ck.textContent='Hasselt '+new Intl.DateTimeFormat('nl-BE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Brussels'}).format(new Date())};tick();setInterval(tick,20000)}
@@ -132,10 +136,11 @@ const rel=ALL.map((x,i)=>[x,i]).filter(([x,i])=>x[7]===k&&i!==cur).slice(0,3);
 $('prel').innerHTML=rel.map(([x,i])=>`<button data-i="${i}" class="work"><div class="ph"><img class="ld" src="img/${esc(x[1])}.jpg" alt=""><span class="see" aria-hidden="true"><span>${t('Bekijk')}</span></span></div><div class="cap"><span class="lab">${esc(x[2])}</span></div></button>`).join('');const pn=$('pnum');if(pn)pn.textContent=String(cur+1).padStart(2,'0')+' / '+String(ALL.length).padStart(2,'0');
 $('prel').closest('.rel').style.display=rel.length?'':'none';
 const sold=SOLD.includes(id),canBuy=(id in PAY)&&!sold;$('pbuy').style.display=canBuy?'':'none';$('pbuy').href=PAY[id]||'#';
-$('pask').style.display=sold?'none':'';$('pp').textContent=sold?t('Verkocht'):eur(p);
-$('pnote').textContent=canBuy?t(PAY[id]?'Veilig betalen met Bancontact of kaart. Je wordt doorgestuurd naar de betaalpagina.':'Online kopen is binnenkort mogelijk. Vraag intussen een afspraak aan.'):'';
+$('pask').style.display=sold?'none':'';$('pp').textContent=sold?t('Verkocht'):((id in PAY)?eur(p):t('Prijs op aanvraag'));$('pa').style.display=(!sold&&(id in PAY))?'':'none';
+if(!SHOPMODE&&canBuy){$('pbuy').style.display='';$('pbuy').href='shop.html#'+id;$('pbuy').removeAttribute('target');$('pbuy').textContent=t('Te koop in de shop')}else{$('pbuy').setAttribute('target','_blank');$('pbuy').textContent=t('Online kopen')}
+$('pnote').textContent=(canBuy&&SHOPMODE)?t(PAY[id]?'Veilig betalen met Bancontact of kaart. Je wordt doorgestuurd naar de betaalpagina.':'Online kopen is binnenkort mogelijk. Vraag intussen een afspraak aan.'):'';
 lb.scrollTop=0};
-$('pbuy').addEventListener('click',e=>{if(!PAY[ALL[cur][0]])e.preventDefault()});
+$('pbuy').addEventListener('click',e=>{if(SHOPMODE&&!PAY[ALL[cur][0]])e.preventDefault()});
 $('prel').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)});
 document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(!c||lb.contains(c))return;show(BY[c.dataset.id]);if(!lb.open){try{lb.showModal()}catch(_){lb.setAttribute('open','')}}});
 $('lbx').addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
