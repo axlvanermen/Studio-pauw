@@ -24,10 +24,9 @@
 </div></section>
 
 <section class="sel"><div class="w">
-<div class="g12 head"><h2 class="mid">Uit de collectie</h2><a class="chip" href="collectie.html">Bekijk alle stukken</a></div>
-</div><div id="spreads"></div></section>
+<div class="g12 head"><h2 class="mid">Uit de collectie</h2><a class="chip" href="collectie.html">Bekijk de hele collectie</a></div>
+</div><div id="museum"></div></section>
 
-<section class="index"><div class="w"><span class="lab b">Collectie</span><nav aria-label="Afdelingen" id="idx"></nav></div></section>
 <section class="say2"><div class="w g12"><p class="mid">Een lijn die plooit, een vorm die blijft. Ergens tussen tekening en voorwerp.</p></div></section>
 
 <section class="bleed"><div class="w"><a href="atelier.html" class="bl" id="bl"><div class="ph"><img src="img/workbench.jpg" alt="" loading="lazy"></div><span class="bl-t" aria-hidden="true"><span>Over de</span></span><span class="bl-t bl-t2"><span>studio</span></span><span class="sr">Over de studio</span></a></div></section>
@@ -58,19 +57,14 @@
 </div></dialog>
 <script src="site.js"></script>
 <script>
-const pickIds=['p20','lune','sp-blauw'];const W0=live(W)[0];
-const picks=[...pickIds.map(i=>ALL.find(x=>x[0]===i)).filter(x=>x&&!SOLD.includes(x[0]))];if(W0)picks.push(ALL.find(x=>x[0]===W0[0]));
-// redactionele spreads: elke foto krijgt een eigen 'pagina' met titel over het beeld
-const RAT=['4/5','5/4','3/4','16/10'];
-$('spreads').innerHTML=picks.map((x,i)=>{const [id,f,tt,m,,d]=x;const v=i%4;
- return`<article class="spread v${v}"><div class="w g12">
- <button class="work sp-img${i===0?' color':''}" data-id="${id}" style="--r:${RAT[v]}"><div class="ph${i===0?' color':''}"><img src="img/${f}.jpg" alt="${esc(tt)}" loading="lazy" decoding="async"><span class="see" aria-hidden="true"><span>Bekijk</span></span></div></button>
- <h3 class="sp-t">${esc(tt)}</h3>
- <div class="sp-meta"><span class="lab">${esc(t(x[7]))}, ${esc(m.split(',')[0])}</span><p class="copy">${esc(d)}</p><button class="chip" data-id="${id}">Bekijk dit stuk</button></div>
- <span class="lab sp-n">${String(i+1).padStart(2,'0')} / ${String(picks.length).padStart(2,'0')}</span>
+// museum: een foto van het werk met de uitleg ernaast, zoals een bordje in een museum
+const BEST=['p20','apogee','lune','drawn','pli','horizon','unfolds','drape'];
+const works=BEST.map(id=>ALL[BY[id]]).filter(x=>x&&!SOLD.includes(x[0]));
+$('museum').innerHTML=works.map((x,i)=>{const [id,f,tt,m,,d,,k]=x;const side=i%2?'r':'l';
+ return`<article class="mu mu-${side}"><div class="w g12">
+ <button class="work mu-img" data-id="${id}"><div class="ph"><img src="img/${f}.jpg" alt="${esc(tt)}" loading="lazy" decoding="async"><span class="see" aria-hidden="true"><span>${t('Bekijk')}</span></span></div></button>
+ <div class="mu-c"><span class="lab mu-n">${String(i+1).padStart(2,'0')}</span><h3 class="mu-t">${esc(tt)}</h3><span class="lab">${esc(t(k))}</span><span class="lab mu-m">${esc(m)}</span><p class="copy">${esc(d)}</p><button class="chip" data-id="${id}">${t('Bekijk dit stuk')}</button></div>
  </div></article>`}).join('');
-$('idx').innerHTML=[['Juwelen',J],['Objecten',P],['Edities',E],['Kunstwerken',W]].map(([c,a])=>{const n=live(a).length;return n?`<a href="collectie.html?f=${KEY[c]}"><span class="mid arr">${t(c)}</span><span class="lab">${String(n).padStart(2,'0')} ${t(n===1?'stuk':'stukken')}</span></a>`:''}).join('');
-$('shopt').innerHTML=shopItems().slice(0,4).map(x=>shopCard(x)).join('');
 fadeIn();
 // 'Over de studio' schuift van onder naar boven in beeld
 const bl=$('bl');if(RM){bl.classList.add('in')}else{new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){bl.classList.add('in');o.disconnect()}}),{threshold:.45}).observe(bl)}

@@ -578,3 +578,25 @@ input,select,textarea{font-size:16px}
 #shopt.cab .sh:nth-child(3){grid-column:10/13;margin-top:4vh}
 #shopt.cab .sh:nth-child(4){display:none}
 @media(max-width:860px){.cab .sh:nth-child(n),#shopt.cab .sh:nth-child(n){grid-column:1/-1;margin-top:0;display:block}.cab .sh:nth-child(even){grid-column:3/-1}}
+
+/* ===== museum op de startpagina: foto met de uitleg ernaast ===== */
+.mu{padding:clamp(36px,7vh,90px) 0}
+.mu .g12{align-items:center}
+.mu-img{grid-column:1/8}
+.mu-c{grid-column:9/13;display:flex;flex-direction:column;align-items:flex-start;gap:6px;border-top:1px solid var(--ink);padding-top:14px}
+.mu-r .mu-img{grid-column:6/13;order:2}
+.mu-r .mu-c{grid-column:1/5;order:1}
+.mu-img .ph{--r:5/4}
+.mu:nth-child(3n+2) .mu-img .ph{--r:4/5}
+.mu:nth-child(3n+2) .mu-img{grid-column:2/7}.mu-r:nth-child(3n+2) .mu-img{grid-column:7/12}
+.mu-img .ph{max-width:calc((100svh - 140px) * (var(--r)))}
+.mu-n{color:var(--grey)}
+.mu-t{font-weight:600;letter-spacing:-.04em;line-height:.92;font-size:clamp(34px,3.8vw,64px);margin:6px 0 10px}
+.mu-c>.lab{color:var(--ink)}
+.mu-c .mu-m{color:var(--grey)}
+.mu-c .copy{font-size:clamp(16px,1.3vw,20px);line-height:1.38;max-width:30ch;margin:14px 0 16px}
+@media(max-width:860px){
+ .mu-img,.mu-c,.mu-r .mu-img,.mu-r .mu-c,.mu:nth-child(n) .mu-img{grid-column:1/-1!important;order:0}
+ .mu-c{margin-top:16px}
+ .mu-r .mu-img{order:0}.mu-r .mu-c{order:1}
+}
