@@ -60,7 +60,7 @@ const EN={"Collectie":"Collection","Studio":"Studio","Afspraak":"Appointment","M
 "Portret in zwart-wit":"Black and white portrait",
 "Veerle De Pauw maakt juwelen, objecten en kunstwerken in haar studio in Hasselt. Alles met de hand, alles één keer.":"Veerle De Pauw makes jewellery, objects and artworks in her studio in Hasselt, Belgium. Everything by hand, everything once.",
 "Uit de collectie":"From the collection","Bekijk alle stukken":"View all pieces",
-"Alles met de hand. Alles één keer. Wat verkocht is, komt niet terug.":"Everything by hand. Everything once. What is sold does not come back.",
+"Een lijn die plooit, een vorm die blijft. Ergens tussen tekening en voorwerp.":"A line that folds, a form that stays. Somewhere between drawing and object.",
 "Over de":"About the","studio":"studio","Over de studio":"About the studio","Afdelingen":"Departments","Instagram":"Instagram","E-mail":"E-mail",
 "Studio Pauw, Hasselt '26. Voorbeeldsite: prijzen en teksten zijn voorbeelden":"Studio Pauw, Hasselt '26. Sample site: prices and texts are examples",
 "Alle rechten voorbehouden":"All rights reserved","Detail":"Detail","Sluiten":"Close","Online kopen":"Buy online","Afspraak voor dit stuk":"Appointment for this piece",
