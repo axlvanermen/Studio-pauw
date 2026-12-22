@@ -13,19 +13,16 @@
 <body>
 <header class="top"><div class="w g12">
 <a class="logo-img" href="index.html" aria-label="Studio Pauw, startpagina"><img src="img/logo.png" alt="Studio Pauw" width="481" height="371"></a>
-<nav aria-label="Hoofdmenu"><a class="lab ul" href="collectie.html" aria-current="true">Collectie</a><a class="lab ul" href="atelier.html">Studio</a><a class="lab ul" href="shop.html">Shop</a></nav>
-<div class="rt"><a class="chip fill" href="contact.html">Afspraak</a><button class="chip" id="mb" aria-expanded="false" aria-controls="mm">Menu</button></div>
+<nav aria-label="Hoofdmenu"><a class="lab ul" href="collectie.html" aria-current="true">Collectie</a><a class="lab ul" href="atelier.html">Studio</a><a class="lab ul" href="cabinet.html">Cabinet</a></nav>
+<div class="rt"><a class="chip fill" href="atelier.html#afspraak">Afspraak</a><button class="chip" id="mb" aria-expanded="false" aria-controls="mm">Menu</button></div>
 </div></header>
-<div id="mm"><a href="index.html">Start</a><a href="collectie.html">Collectie</a><a href="atelier.html">Studio</a><a href="shop.html">Shop</a><a href="contact.html">Contact</a></div>
+<div id="mm"><a href="index.html">Start</a><a href="collectie.html">Collectie</a><a href="atelier.html">Studio</a><a href="cabinet.html">Cabinet</a><a href="atelier.html#afspraak">Afspraak</a></div>
 <main>
-<section class="ptitle"><div class="w"><h1 class="big">Alle stukken</h1></div></section>
-<section><div class="w">
-<div class="tabs" role="group" aria-label="Toon afdeling" id="tabs"></div>
-<div class="g12 ed" id="all"></div>
-</div></section>
+<section class="ptitle"><div class="w"><h1 class="big">Collectie</h1><p class="copy col-intro">Een selectie van haar beste werk, als in een museum. De stukken in het Cabinet zijn te koop.</p></div></section>
+<div id="rooms"></div>
 <section class="sec" id="archief" hidden><div class="w">
-<div class="g12 intro"><span class="lab b">Archief</span><span></span><h2 class="mid ttl">Eerder werk, verkocht</h2></div>
-<div class="g12 list" id="arch"></div>
+<div class="g12 intro left"><span class="lab b">Archief</span><h2 class="mid">Eerder werk, verkocht</h2></div>
+<div class="g12 ed" id="arch"></div>
 </div></section>
 </main>
 <footer><div class="w g12"><span class="lab">Studio Pauw, Hasselt '26. Voorbeeldsite: prijzen en teksten zijn voorbeelden</span><span class="lab">Alle rechten voorbehouden</span></div></footer>
@@ -48,17 +45,13 @@
 <script src="site.js"></script>
 <script>
 const ratios=['4/5','3/4','1/1','5/4','3/4','4/5'];
-const items=live(ALL);
-const draw=k=>{const list=k?items.filter(x=>KEY[x[7]]===k):items;$('all').innerHTML=list.map((x,i)=>card(x,ratios[i%6])).join('');fadeIn()};
-const T=[['',LANG==='en'?'All':'Alles',items.length],...['Juwelen','Objecten','Edities','Kunstwerken'].map(t=>[KEY[t],t,items.filter(x=>x[7]===t).length]).filter(x=>x[2])];
-$('tabs').innerHTML=T.map(([k,t,n])=>`<button class="chip" aria-pressed="false" data-f="${k}">${t}<span class="n">${String(n).padStart(2,'0')}</span></button>`).join('');
-const setF=k=>{document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));
- draw(k);
- history.replaceState(null,'',k?'?f='+k:location.pathname)};
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)setF(b.dataset.f)});
-const q=new URLSearchParams(location.search).get('f')||'';setF(T.some(x=>x[0]===q)?q:'');
+const ROOMS=[['Juwelen',J],['Objecten',P],['Edities',E],['Kunstwerken',W]];
+$('rooms').innerHTML=ROOMS.map(([c,a],ri)=>{const list=live(a).map(x=>ALL[BY[x[0]]]);if(!list.length)return'';
+ return`<section class="room" id="${KEY[c]}"><div class="w"><div class="g12 room-h"><span class="lab">${['I','II','III','IV'][ri]}</span><h2 class="mid">${t(c)}</h2><span class="lab room-n">${String(list.length).padStart(2,'0')} ${t(list.length===1?'stuk':'stukken')}</span></div>
+ <div class="g12 ed">${list.map((x,i)=>card(x,ratios[i%6])).join('')}</div></div></section>`}).join('');
 const sold=ALL.filter(x=>SOLD.includes(x[0]));if(sold.length){$('archief').hidden=false;$('arch').innerHTML=sold.map(x=>card(x,'4/5')).join('')}
 fadeIn();
+const h=new URLSearchParams(location.search).get('f');if(h&&$(h))setTimeout(()=>$(h).scrollIntoView(),50);
 </script>
 </body>
 </html>
