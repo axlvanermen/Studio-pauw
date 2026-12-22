@@ -2,6 +2,16 @@
 const PAY={"groen-l":"","groen-s":"","sp-blauw":"","sp-rood":""};
 // VERKOCHT: zet hier de code van elk verkocht uniek stuk, bv. ["p20","pli"]. Het verdwijnt uit de collectie en komt in het Archief.
 const SOLD=[];
+// AUTOMATISCH VERKOCHT: de site vraagt aan Mollie welke betaallinks betaald zijn (api/sold.js).
+// Een stuk waarvan de betaallink betaald is, gaat vanzelf naar het archief. Hieronder hoef je niets aan te passen.
+(()=>{const mark=list=>{for(const [id,link] of Object.entries(PAY)){if(link&&list.includes(link)&&!SOLD.includes(id))SOLD.push(id)}};
+ let cached=[];try{cached=JSON.parse(localStorage.getItem('sp-paid')||'[]')}catch(_){}mark(cached);
+ if(!Object.values(PAY).some(Boolean))return;
+ fetch('/api/sold',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!Array.isArray(d.paid))return;
+  const fresh=d.paid.filter(h=>Object.values(PAY).includes(h));try{localStorage.setItem('sp-paid',JSON.stringify(fresh))}catch(_){}
+  const changed=fresh.some(h=>!cached.includes(h))||cached.some(h=>!fresh.includes(h));
+  let done=false;try{done=sessionStorage.getItem('sp-paid-reload')==='1'}catch(_){}
+  if(changed&&!done){try{sessionStorage.setItem('sp-paid-reload','1')}catch(_){}location.reload()}}).catch(()=>{})})();
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
 // [id, img, titel, materiaal, prijs, beschrijving, layout]
 const J=[
