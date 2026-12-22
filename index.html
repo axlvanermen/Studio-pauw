@@ -65,10 +65,10 @@ $('spreads').innerHTML=picks.map((x,i)=>{const [id,f,tt,m,,d]=x;const v=i%4;
  <div class="sp-meta"><span class="lab">${esc(t(x[7]))}, ${esc(m.split(',')[0])}</span><p class="copy">${esc(d)}</p><button class="chip" data-id="${id}">${t('Bekijk dit stuk')}</button></div>
  <span class="lab sp-n">${String(i+1).padStart(2,'0')} / ${String(picks.length).padStart(2,'0')}</span>
  </div></article>`}).join('');
-// alle pagina's uit het menu bovenaan, met de afdelingen onder Collectie
+// alle pagina's uit het menu bovenaan, met de afdelingen onder Edities
 const row=(h,l,n)=>`<a href="${h}"><span class="mid arr">${t(l)}</span><span class="lab">${n?String(n).padStart(2,'0')+' '+t(n===1?'stuk':'stukken'):''}</span></a>`;
 const deps=[['Juwelen',J],['Objecten',P],['Kunstwerken',W]].map(([c,a])=>[c,live(a).length]).filter(x=>x[1]);
-$('idx').innerHTML=row('collectie.html','Collectie',deps.reduce((s,x)=>s+x[1],0))+deps.map(([c,n])=>row('collectie.html?f='+KEY[c],c,n)).join('')+row('onderzoek.html','Onderzoek')+row('tentoonstellingen.html','Tentoonstellingen')+row('edities.html','Edities',shopItems().length)+row('atelier.html','Over de studio')+row('contact.html','Contact');
+$('idx').innerHTML=row('collectie.html','Collectie',deps.reduce((s,x)=>s+x[1],0))+row('onderzoek.html','Onderzoek')+row('tentoonstellingen.html','Tentoonstellingen')+row('edities.html','Edities',shopItems().length)+deps.map(([c,n])=>row('collectie.html?f='+KEY[c],c,n)).join('')+row('atelier.html','Over de studio')+row('contact.html','Contact');
 fadeIn();
 // 'Over de studio' schuift van onder naar boven in beeld
 const bl=$('bl');if(RM){bl.classList.add('in')}else{new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){bl.classList.add('in');o.disconnect()}}),{threshold:.45}).observe(bl)}
