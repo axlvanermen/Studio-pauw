@@ -50,7 +50,7 @@
 const ratios=['4/5','3/4','1/1','5/4','3/4','4/5'];
 const items=live(ALL);
 const draw=k=>{const list=k?items.filter(x=>KEY[x[7]]===k):items;$('all').innerHTML=list.map((x,i)=>card(x,ratios[i%6])).join('');fadeIn()};
-const T=[['','Alles',items.length],...['Juwelen','Objecten','Edities','Kunstwerken'].map(t=>[KEY[t],t,items.filter(x=>x[7]===t).length]).filter(x=>x[2])];
+const T=[['',LANG==='en'?'All':'Alles',items.length],...['Juwelen','Objecten','Edities','Kunstwerken'].map(t=>[KEY[t],t,items.filter(x=>x[7]===t).length]).filter(x=>x[2])];
 $('tabs').innerHTML=T.map(([k,t,n])=>`<button class="chip" aria-pressed="false" data-f="${k}">${t}<span class="n">${String(n).padStart(2,'0')}</span></button>`).join('');
 const setF=k=>{document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));
  draw(k);

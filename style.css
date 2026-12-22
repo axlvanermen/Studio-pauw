@@ -513,3 +513,9 @@ dialog,dialog .pd{overflow-x:hidden;max-width:100vw}
 img{max-width:100%}
 .big,.mid,.sp-t,.dt,.reach .links a,.index a .mid,.bl-t{overflow-wrap:break-word;hyphens:manual}
 input,select,textarea{font-size:16px}
+/* taalkeuze NL / EN */
+.lang{display:inline-flex;gap:5px;align-items:center;color:var(--grey)}
+.lang a{color:var(--grey);transition:color .2s}
+.lang a[aria-current="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;font-weight:600}
+.lang a:hover{color:var(--ink)}
+.top .rt{gap:clamp(12px,1.6vw,22px)}
