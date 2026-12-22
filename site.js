@@ -56,37 +56,37 @@ wand:["Wall objects","Ceramics and mesh, 2023","A series of wall objects in dark
 "groen-s":["Edition Green, portrait","Print on paper, oak frame","The same movement, set upright: green rising towards a grey circle. Pairs with the landscape version."]};
 if(LANG==='en')for(const arr of [J,P,E,W])for(const x of arr){const e=EN_PIECES[x[0]];if(e){x[2]=e[0];x[3]=e[1];x[5]=e[2]}}
 // vaste teksten
-const EN={"Collectie":"Collection","Atelier":"Studio","Afspraak":"Appointment","Menu":"Menu","Start":"Home","Contact":"Contact","Juwelen":"Jewellery","Objecten":"Objects","Edities":"Editions","Kunstwerken":"Artworks","Kunst":"Art","Studio Pauw":"Studio Pauw",
+const EN={"Collectie":"Collection","Studio":"Studio","Afspraak":"Appointment","Menu":"Menu","Start":"Home","Contact":"Contact","Juwelen":"Jewellery","Objecten":"Objects","Edities":"Editions","Kunstwerken":"Artworks","Kunst":"Art","Studio Pauw":"Studio Pauw",
 "Portret in zwart-wit":"Black and white portrait",
-"Veerle De Pauw maakt juwelen, objecten en kunstwerken in haar atelier in Hasselt. Alles met de hand, alles één keer.":"Veerle De Pauw makes jewellery, objects and artworks in her studio in Hasselt, Belgium. Everything by hand, everything once.",
+"Veerle De Pauw maakt juwelen, objecten en kunstwerken in haar studio in Hasselt. Alles met de hand, alles één keer.":"Veerle De Pauw makes jewellery, objects and artworks in her studio in Hasselt, Belgium. Everything by hand, everything once.",
 "Uit de collectie":"From the collection","Bekijk alle stukken":"View all pieces",
 "Alles met de hand. Alles één keer. Wat verkocht is, komt niet terug.":"Everything by hand. Everything once. What is sold does not come back.",
-"Over het":"About the","atelier":"studio","Over het atelier":"About the studio","Afdelingen":"Departments","Instagram":"Instagram","E-mail":"E-mail",
+"Over de":"About the","studio":"studio","Over de studio":"About the studio","Afdelingen":"Departments","Instagram":"Instagram","E-mail":"E-mail",
 "Studio Pauw, Hasselt '26. Voorbeeldsite: prijzen en teksten zijn voorbeelden":"Studio Pauw, Hasselt '26. Sample site: prices and texts are examples",
 "Alle rechten voorbehouden":"All rights reserved","Detail":"Detail","Sluiten":"Close","Online kopen":"Buy online","Afspraak voor dit stuk":"Appointment for this piece",
 "Vorige":"Previous","Volgende":"Next","Ook in deze afdeling":"Also in this department","Alle stukken":"All pieces","Toon afdeling":"Show department",
 "Archief":"Archive","Eerder werk, verkocht":"Earlier work, sold",
 "Veerle De Pauw werkt alleen. Elk stuk gaat door haar handen, van de eerste schets tot de laatste polijstbeurt.":"Veerle De Pauw works alone. Every piece passes through her hands, from the first sketch to the final polish.",
 "De oplages zijn klein en de stukken uniek. Wat verkocht is, wordt niet opnieuw gemaakt.":"Editions are small and the pieces unique. What is sold is not made again.",
-"De werkbank in het atelier":"The workbench in the studio","Diensten":"Services","Wat het atelier voor u doet":"What the studio does for you",
-"Bezichtiging":"Private viewing","Bekijk en pas de stukken in alle rust in het atelier, op afspraak.":"See and try on the pieces at your leisure in the studio, by appointment.",
+"De werkbank in de studio":"The workbench in the studio","Diensten":"Services","Wat de studio voor u doet":"What the studio does for you",
+"Bezichtiging":"Private viewing","Bekijk en pas de stukken in alle rust in de studio, op afspraak.":"See and try on the pieces at your leisure in the studio, by appointment.",
 "Videoconsult":"Video consultation","Veerle De Pauw toont de stukken van dichtbij, waar u ook bent.":"Veerle De Pauw shows the pieces up close, wherever you are.",
-"Onderhoud":"Care","Uw juweel kan altijd terug naar het atelier om te reinigen of na te kijken.":"Your jewel can always return to the studio to be cleaned or checked.",
+"Onderhoud":"Care","Uw juweel kan altijd terug naar de studio om te reinigen of na te kijken.":"Your jewel can always return to the studio to be cleaned or checked.",
 "Geschenk":"Gift","In een eiken etui, verzekerd verstuurd, met een handgeschreven kaart.":"In an oak case, sent insured, with a handwritten card.",
-"Vraag een bezichtiging in het atelier of een videoconsult aan. U krijgt persoonlijk antwoord van Veerle De Pauw.":"Request a viewing in the studio or a video consultation. You will receive a personal reply from Veerle De Pauw.",
-"Hasselt, op afspraak":"Hasselt, by appointment","Naam":"Name","Soort afspraak":"Type of appointment","In het atelier, Hasselt":"In the studio, Hasselt","Stuk":"Piece","Bericht":"Message","Verstuur":"Send",
+"Vraag een bezichtiging in de studio of een videoconsult aan. U krijgt persoonlijk antwoord van Veerle De Pauw.":"Request a viewing in the studio or a video consultation. You will receive a personal reply from Veerle De Pauw.",
+"Hasselt, op afspraak":"Hasselt, by appointment","Naam":"Name","Soort afspraak":"Type of appointment","In de studio, Hasselt":"In the studio, Hasselt","Stuk":"Piece","Bericht":"Message","Verstuur":"Send",
 "Studio Pauw, startpagina":"Studio Pauw, home","Hoofdmenu":"Main menu",
-"Collectie | Studio Pauw":"Collection | Studio Pauw","Atelier | Studio Pauw":"Studio | Studio Pauw","Contact | Studio Pauw":"Contact | Studio Pauw",
+"Collectie | Studio Pauw":"Collection | Studio Pauw","Studio | Studio Pauw":"Studio | Studio Pauw","Contact | Studio Pauw":"Contact | Studio Pauw",
 "Bekijk":"View","Bekijk dit stuk":"View this piece","incl. btw":"incl. VAT","Verkocht":"Sold","stuk":"piece","stukken":"pieces","Nog geen keuze":"No choice yet",
 "Techniek":"Technique","Druk op papier":"Print on paper","Kader":"Frame","Eik, klaar om op te hangen":"Oak, ready to hang","Oplage":"Edition","Beperkt, genummerd en gesigneerd":"Limited, numbered and signed",
-"Levering":"Delivery","Verzekerd":"Insured","Materiaal":"Material","Gemaakt":"Made","Met de hand, atelier Hasselt":"By hand, studio Hasselt","Verzekerd, in eiken etui":"Insured, in an oak case","Te passen in het atelier":"Can be tried on in the studio",
+"Levering":"Delivery","Verzekerd":"Insured","Materiaal":"Material","Gemaakt":"Made","Met de hand, studio Hasselt":"By hand, studio Hasselt","Verzekerd, in eiken etui":"Insured, in an oak case","Te passen in de studio":"Can be tried on in the studio",
 "Veilig betalen met Bancontact of kaart. Je wordt doorgestuurd naar de betaalpagina.":"Pay securely with Bancontact or card. You will be taken to the payment page.",
 "Online kopen is binnenkort mogelijk. Vraag intussen een afspraak aan.":"Buying online will be possible soon. In the meantime, request an appointment.",
 "Vul uw naam en een geldig e-mailadres in.":"Please enter your name and a valid e-mail address.",
-"Juwelen, objecten en kunstwerken van Veerle De Pauw. Atelier in Hasselt, op afspraak.":"Jewellery, objects and artworks by Veerle De Pauw. Studio in Hasselt, by appointment.",
+"Juwelen, objecten en kunstwerken van Veerle De Pauw. Studio in Hasselt, op afspraak.":"Jewellery, objects and artworks by Veerle De Pauw. Studio in Hasselt, by appointment.",
 "Alle juwelen, objecten, edities en kunstwerken van Studio Pauw.":"All jewellery, objects, editions and artworks by Studio Pauw.",
-"Het atelier van Veerle De Pauw in Hasselt, bezoek op afspraak.":"The studio of Veerle De Pauw in Hasselt, visits by appointment.",
-"Vraag een afspraak aan in het atelier van Studio Pauw in Hasselt of een videoconsult.":"Request an appointment in the Studio Pauw studio in Hasselt or a video consultation."};
+"De studio van Veerle De Pauw in Hasselt, bezoek op afspraak.":"The studio of Veerle De Pauw in Hasselt, visits by appointment.",
+"Vraag een afspraak aan in de studio van Studio Pauw in Hasselt of een videoconsult.":"Request an appointment in the Studio Pauw studio in Hasselt or a video consultation."};
 const t=s=>LANG==='en'&&EN[s]!=null?EN[s]:s;
 function translateTree(root){if(LANG!=='en')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)?2:1});const ns=[];while(w.nextNode())ns.push(w.currentNode);
  for(const n of ns){const v=n.nodeValue,k=v.trim();if(k&&EN[k]!=null)n.nodeValue=v.replace(k,EN[k])}
@@ -115,9 +115,9 @@ if(lb){
 const show=i=>{cur=(i+ALL.length)%ALL.length;const [id,f,tt,m,p,d,,k]=ALL[cur];
 lb.classList.toggle('dk',k.startsWith('Kunst'));$('pi').src='img/'+f+'.jpg';$('pi').alt=tt;$('pk').textContent=t(k);$('pt').textContent=tt;$('pm').textContent=m;$('pp').textContent=eur(p);
 const jew=k==='Juwelen';$('pa').textContent=t('incl. btw');$('pdsc').textContent=d;
-const obj=k==='Objecten',ed=k==='Edities';const sp=ed?[['Techniek','Druk op papier'],['Kader','Eik, klaar om op te hangen'],['Oplage','Beperkt, genummerd en gesigneerd'],['Levering','Verzekerd']]:jew?[['Materiaal',m],['Gemaakt','Met de hand, atelier Hasselt'],['Levering','Verzekerd, in eiken etui'],['Afspraak','Te passen in het atelier']]:obj?[['Materiaal',m],['Gemaakt','Met de hand, atelier Hasselt'],['Levering','Zorgvuldig verpakt en verzekerd']]:[['Techniek',m.split(',')[0]],['Jaar',(m.match(/\d{4}/)||['—'])[0]],['Bij aankoop','Gesigneerd, met certificaat van echtheid'],['Levering','Verzekerd transport']];
+const obj=k==='Objecten',ed=k==='Edities';const sp=ed?[['Techniek','Druk op papier'],['Kader','Eik, klaar om op te hangen'],['Oplage','Beperkt, genummerd en gesigneerd'],['Levering','Verzekerd']]:jew?[['Materiaal',m],['Gemaakt','Met de hand, studio Hasselt'],['Levering','Verzekerd, in eiken etui'],['Afspraak','Te passen in de studio']]:obj?[['Materiaal',m],['Gemaakt','Met de hand, studio Hasselt'],['Levering','Zorgvuldig verpakt en verzekerd']]:[['Techniek',m.split(',')[0]],['Jaar',(m.match(/\d{4}/)||['—'])[0]],['Bij aankoop','Gesigneerd, met certificaat van echtheid'],['Levering','Verzekerd transport']];
 $('pspec').innerHTML=sp.map(([a,b])=>`<dt>${esc(t(a))}</dt><dd>${esc(t(b))}</dd>`).join('');
-$('ptrust').innerHTML=(ed?['Gesigneerd','Beperkte oplage','Verzekerde levering']:jew?['Handgemaakt','Verzekerde levering','Onderhoud in het atelier']:obj?['Handgemaakt','Uniek stuk','Verzekerde levering']:['Uniek werk','Certificaat van echtheid','Verzekerd transport']).map(x=>`<span>${x}</span>`).join('');
+$('ptrust').innerHTML=(ed?['Gesigneerd','Beperkte oplage','Verzekerde levering']:jew?['Handgemaakt','Verzekerde levering','Onderhoud in de studio']:obj?['Handgemaakt','Uniek stuk','Verzekerde levering']:['Uniek werk','Certificaat van echtheid','Verzekerd transport']).map(x=>`<span>${x}</span>`).join('');
 const rel=ALL.map((x,i)=>[x,i]).filter(([x,i])=>x[7]===k&&i!==cur).slice(0,3);
 $('prel').innerHTML=rel.map(([x,i])=>`<button data-i="${i}" class="work"><div class="ph"><img class="ld" src="img/${esc(x[1])}.jpg" alt=""><span class="see" aria-hidden="true"><span>${t('Bekijk')}</span></span></div><div class="cap"><span class="lab">${esc(x[2])}</span></div></button>`).join('');const pn=$('pnum');if(pn)pn.textContent=String(cur+1).padStart(2,'0')+' / '+String(ALL.length).padStart(2,'0');
 $('prel').closest('.rel').style.display=rel.length?'':'none';
@@ -143,5 +143,5 @@ const want=new URLSearchParams(location.search).get('stuk');if(want)$('s').value
 const f=$('f'),ok=$('ok');
 f.addEventListener('submit',e=>{e.preventDefault();const n=$('n').value.trim(),m=$('e').value.trim();ok.style.display='block';
 if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.textContent=t('Vul uw naam en een geldig e-mailadres in.');return}
-ok.textContent=LANG==='en'?'Thank you, '+n+'. This is a sample form: on the live site your request goes straight to the studio.':'Dank u, '+n+'. Dit is een voorbeeldformulier: op de echte site komt uw aanvraag rechtstreeks bij het atelier terecht.';f.reset()});
+ok.textContent=LANG==='en'?'Thank you, '+n+'. This is a sample form: on the live site your request goes straight to the studio.':'Dank u, '+n+'. Dit is een voorbeeldformulier: op de echte site komt uw aanvraag rechtstreeks bij de studio terecht.';f.reset()});
 }
