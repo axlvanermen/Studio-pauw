@@ -128,6 +128,27 @@ const shopItems=()=>Object.keys(PAY).filter(id=>id in BY&&!SOLD.includes(id)).ma
 const shopCard=(x,r)=>{const [id,f,tt,m,p]=x,link=PAY[id];return`<article class="sh" style="--r:${r}"><button class="work" data-id="${id}"><div class="ph"><img src="img/${f}.jpg" alt="${esc(tt)}" loading="lazy" decoding="async"><span class="see" aria-hidden="true"><span>${t('Bekijk')}</span></span></div></button><div class="sh-t"><span class="sh-n">${esc(tt)}</span><span class="sh-p">${eur(p)}</span></div><div class="sh-b"><span class="lab">${esc(m.split(',')[0])}</span>${link?`<a class="chip" href="${esc(link)}" target="_blank" rel="noopener">${t('Kopen')}</a>`:`<span class="lab">${t('Binnenkort online')}</span>`}</div></article>`};
 const SHOP=/edities(\.html)?$/.test(location.pathname);
 const fadeIn=()=>document.querySelectorAll('.ph img:not(.ld)').forEach(im=>{const on=()=>im.classList.add('ld');im.complete&&im.naturalWidth?on():im.addEventListener('load',on,{once:true});im.addEventListener('error',on,{once:true})});
+// TITELS OVER FOTO'S: meet de foto onder de titel en kies witte of zwarte letters, met een zachte schaduw of waas waar nodig
+const readable=(ti,im)=>{if(!ti||!im||!im.complete||!im.naturalWidth)return;ti.classList.add('tt');
+ const T=ti.getBoundingClientRect(),B=im.getBoundingClientRect();if(!T.width||!B.width)return;
+ const cs=getComputedStyle(im),cover=cs.objectFit==='cover',nw=im.naturalWidth,nh=im.naturalHeight,k=(cover?Math.max:Math.min)(B.width/nw,B.height/nh);
+ const pos=cs.objectPosition.split(' ').map(v=>v.endsWith('%')?parseFloat(v)/100:.5),ox=B.left+(B.width-nw*k)*pos[0],oy=B.top+(B.height-nh*k)*pos[1];
+ const box=im.closest('.ph'),C=box?box.getBoundingClientRect():B;
+ const L=Math.max(C.left,ox),R=Math.min(C.right,ox+nw*k),U=Math.max(C.top,oy),D=Math.min(C.bottom,oy+nh*k);
+ const rg=document.createRange();rg.selectNodeContents(ti);const G=rg.getBoundingClientRect();
+ const l=Math.max(G.left,L),r=Math.min(G.right,R),u=Math.max(T.top,U),d=Math.min(T.bottom,D);
+ const par=box||im.parentElement;let v=par.querySelector(':scope>.veil');
+ if(r-l<2||d-u<2){ti.style.setProperty('--tw','0px');if(v)v.remove();return}
+ let m=128,s=40,lo=88,hi=168;try{const c=document.createElement('canvas');c.width=48;c.height=24;const x=c.getContext('2d');x.drawImage(im,(l-ox)/k,(u-oy)/k,(r-l)/k,(d-u)/k,0,0,48,24);const p=x.getImageData(0,0,48,24).data,q=[];for(let i=0;i<p.length;i+=4)q.push(.2126*p[i]+.7152*p[i+1]+.0722*p[i+2]);m=q.reduce((a,b)=>a+b,0)/q.length;s=Math.sqrt(q.reduce((a,b)=>a+(b-m)**2,0)/q.length);lo=255;hi=0;for(let c0=0;c0<48;c0+=8){const w=q.filter((_,i)=>(i%48)>=c0&&(i%48)<c0+8),a=w.reduce((a,b)=>a+b,0)/w.length,z=Math.sqrt(w.reduce((n,b)=>n+(b-a)**2,0)/w.length);lo=Math.min(lo,a-z);hi=Math.max(hi,a+z)}}catch(_){}
+ const white=m<165,e=white?Math.min(255,hi):Math.max(0,lo),al=Math.min(.78,Math.max(0,white?1-95/e:(196-e)/(242-e)));
+ const st=ti.style;st.setProperty('--tc',white?'#fff':'#141414');st.setProperty('--tx',(L-T.left)+'px');st.setProperty('--ty',(U-T.top)+'px');st.setProperty('--tw',(R-L)+'px');st.setProperty('--th',(D-U)+'px');
+ if(al<.04){if(v)v.remove();return}
+ if(!v){v=document.createElement('span');v.className='veil';v.setAttribute('aria-hidden','true');v.innerHTML='<i></i>';par.appendChild(v)}
+ const P=par.getBoundingClientRect(),f=v.firstChild.style;v.style.cssText=`left:${L-P.left}px;top:${U-P.top}px;width:${R-L}px;height:${D-U}px`;
+ f.left=(l-L-34)+'px';f.top=(u-U-34)+'px';f.width=(r-l+68)+'px';f.height=(d-u+68)+'px';f.background=white?`rgba(0,0,0,${al})`:`rgba(242,241,237,${al})`};
+const fitTitles=()=>{document.querySelectorAll('.spread').forEach(a=>readable(a.querySelector('.sp-t'),a.querySelector('.sp-img img')));const q=$('lb');if(q&&q.open)readable($('pt'),$('pi'))};
+addEventListener('resize',fitTitles);addEventListener('load',fitTitles);document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.closest('.spread,#lb .im'))fitTitles()},true);
+if(document.fonts)document.fonts.ready.then(fitTitles);document.addEventListener('transitionend',e=>{if(e.target.closest&&e.target.closest('#lb'))fitTitles()});
 // menu
 const mb=$('mb'),mm=$('mm');if(mb){mb.addEventListener('click',()=>{const o=!mm.classList.contains('open');mm.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=t(o?'Sluiten':'Menu')})}
 // detail (alleen op pagina's met werken)
@@ -136,10 +157,8 @@ if(lb){
 // detail
 const SET=(SHOP?shopItems():live(ALL).filter(x=>x[7]!=='Posters')).map(x=>BY[x[0]]);
 const step=n=>{const p=SET.indexOf(cur);show(p<0?SET[0]:SET[(p+n+SET.length)%SET.length])};
-// donkere of drukke foto's: hier staat de titel naast de foto in plaats van erover
-const VRIJ=['drape','horizon','sp-rood','sp-blauw','apogee','unfolds','wand','drawn','groen-l'];
 const show=i=>{cur=i;const [id,f,tt,m,p,d,,k]=ALL[cur];
-lb.classList.toggle('vrij',VRIJ.includes(id));lb.classList.toggle('dk',k.startsWith('Kunst'));$('pi').src='img/'+f+'.jpg';$('pi').alt=tt;$('pk').textContent=t(k);$('pt').textContent=tt;$('pm').textContent=m;$('pp').textContent=eur(p);
+lb.classList.toggle('dk',k.startsWith('Kunst'));$('pi').src='img/'+f+'.jpg';$('pi').alt=tt;$('pk').textContent=t(k);$('pt').textContent=tt;$('pm').textContent=m;$('pp').textContent=eur(p);
 const jew=k==='Juwelen';$('pa').textContent=t('incl. btw');$('pdsc').textContent=d;
 const obj=k==='Objecten',ed=k==='Posters';const sp=ed?[['Techniek','Druk op papier'],['Kader','Eik, klaar om op te hangen'],['Oplage','Beperkt, genummerd en gesigneerd'],['Levering','Verzekerd']]:jew?[['Materiaal',m],['Gemaakt','Met de hand, studio Hasselt'],['Levering','Verzekerd, in eiken etui']]:obj?[['Materiaal',m],['Gemaakt','Met de hand, studio Hasselt'],['Levering','Zorgvuldig verpakt en verzekerd']]:[['Techniek',m.split(',')[0]],['Jaar',(m.match(/\d{4}/)||['—'])[0]],['Bij aankoop','Gesigneerd, met certificaat van echtheid'],['Levering','Verzekerd transport']];
 $('pspec').innerHTML=sp.map(([a,b])=>`<dt>${esc(t(a))}</dt><dd>${esc(t(b))}</dd>`).join('');
@@ -154,9 +173,9 @@ if(SHOP){buy.textContent=t('Online kopen');buy.target='_blank';buy.href=PAY[id]|
 else{buy.textContent=t('Te koop bij Edities');buy.removeAttribute('target');buy.href='edities.html#'+id}
 $('pask').style.display=sold?'none':'';
 $('pnote').textContent=SHOP&&canBuy?t(PAY[id]?'Veilig betalen met Bancontact of kaart. Je wordt doorgestuurd naar de betaalpagina.':'Online kopen kan binnenkort. Stuur intussen gerust een bericht.'):'';
-lb.scrollTop=0};
+lb.scrollTop=0;requestAnimationFrame(fitTitles)};
 $('prel').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)});
-var openPiece=id=>{show(BY[id]);if(!lb.open){try{lb.showModal()}catch(_){lb.setAttribute('open','')}}};
+var openPiece=id=>{show(BY[id]);if(!lb.open){try{lb.showModal()}catch(_){lb.setAttribute('open','')}}requestAnimationFrame(fitTitles)};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c&&!lb.contains(c))openPiece(c.dataset.id)});
 $('lbx').addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 $('pprev').addEventListener('click',()=>step(-1));$('pnext').addEventListener('click',()=>step(1));
